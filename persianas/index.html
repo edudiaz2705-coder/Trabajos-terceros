@@ -2537,7 +2537,7 @@ function shrink(file,cb){var fr=new FileReader();fr.onload=function(){var im=new
 function secondWed(y,m){var d=new Date(y,m,1),c=0;while(true){if(d.getDay()===3){c++;if(c===2)break;}d.setDate(d.getDate()+1);}return d;}
 function defCrono(){
  var out=[],now=new Date();now.setHours(0,0,0,0);
- for(var i=0;i<7;i++){
+ for(var i=0;i<13;i++){
   var y=2026+Math.floor((11+i)/12),m=(11+i)%12,d=secondWed(y,m);
   if(d<=now){d=new Date(now);do{d.setDate(d.getDate()+1);}while(d.getDay()!==3);}
   while(d.getDay()===0||isHoliday(d))d.setDate(d.getDate()+1);
@@ -2545,7 +2545,13 @@ function defCrono(){
  }
  return out;
 }
-function crono(){return (S.cache.crono&&S.cache.crono.length)?S.cache.crono:defCrono();}
+function crono(){
+ var sv=(S.cache.crono&&S.cache.crono.length)?S.cache.crono.slice():null,def=defCrono();
+ if(!sv)return def;
+ var mx=sv.reduce(function(a,c){return c.ref>a?c.ref:a;},"");
+ def.forEach(function(c){if(c.ref>mx)sv.push(c);});
+ return sv;
+}
 function saveCrono(arr){
  S.cache.crono=arr;
  S.queue=S.queue.filter(function(q){return q.action!=="cronoSave";});
