@@ -44,6 +44,28 @@ a.chip:hover{border-color:var(--navy);background:#f0f3fa}
 .note{background:#fff8e6;border:1px solid #f0d9a0;border-radius:10px;padding:10px 12px;font-size:13px;margin-top:18px}
 footer{max-width:1040px;margin:26px auto 40px;padding:0 18px;color:var(--mut);font-size:12px}
 @media(max-width:560px){.card{grid-template-columns:1fr}.ico{grid-row:auto;width:46px;height:46px}}
+
+nav.sn{position:sticky;top:0;z-index:10;background:#fff;border-bottom:1px solid var(--line)}
+nav.sn .wrap{display:flex;gap:4px;overflow-x:auto;padding:0 12px}
+nav.sn a{padding:12px 14px;font-weight:600;font-size:14px;color:var(--navy);white-space:nowrap;border-bottom:3px solid transparent}
+nav.sn a:hover{border-bottom-color:var(--gold)}
+.tw{overflow-x:auto;background:#fff;border:1px solid var(--line);border-radius:12px}
+table.raci{border-collapse:collapse;width:100%;min-width:720px;font-size:13.5px}
+.raci th{background:var(--navy);color:#fff;text-align:center;padding:9px 8px;font-weight:600;font-size:12.5px;vertical-align:bottom}
+.raci th small{display:block;font-weight:400;color:#c5cde0;font-size:11px}
+.raci th:first-child,.raci td:first-child{text-align:left}
+.raci td{padding:8px;border-top:1px solid var(--line);text-align:center}
+.raci td:first-child{font-weight:600;color:var(--ink);min-width:230px}
+.rc{display:inline-block;min-width:34px;border-radius:6px;padding:2px 6px;font-weight:700;font-size:12px}
+.rc.R{background:#dbe7ff;color:#1d4ba8}.rc.A{background:#1B2A4A;color:#fff}.rc.AR{background:#1B2A4A;color:#fff}
+.rc.C{background:#fdf1d9;color:#9a6700}.rc.I{background:#eceef3;color:#5b6479}
+.leg{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:13px;color:var(--mut);margin:10px 0}
+details.ins{background:#fff;border:1px solid var(--line);border-radius:12px;margin-bottom:8px;padding:0 14px}
+details.ins summary{cursor:pointer;padding:12px 0;font-weight:700;color:var(--navy)}
+details.ins ol,details.ins ul{margin:0 0 12px;padding-left:22px}
+details.ins li{margin:3px 0}
+.btn{display:inline-block;border:1px solid var(--navy);color:var(--navy);background:#fff;border-radius:8px;padding:7px 14px;font-weight:600;font-size:13px;cursor:pointer}
+@media print{nav.sn,.hero,.how,#segs,.note,.noprint{display:none!important}details.ins{break-inside:avoid}details.ins:not([open])>*:not(summary){display:block}}
 </style>
 </head>
 <body>
@@ -54,6 +76,7 @@ footer{max-width:1040px;margin:26px auto 40px;padding:0 18px;color:var(--mut);fo
  <span class="tag">DPO · Pilar Seguridad</span>
 </div></div>
 
+<nav class="sn"><div class="wrap"><a href="#segs">Seguimientos</a><a href="#raci">RACI</a><a href="#instructivo">Instructivo</a></div></nav>
 <div class="wrap" style="padding:0 18px">
  <div class="how">
   <div class="step"><b class="n">1</b><h3>Escaneá el QR</h3><p>Cada equipo tiene su etiqueta. Abre directo su ficha de control.</p></div>
@@ -62,10 +85,63 @@ footer{max-width:1040px;margin:26px auto 40px;padding:0 18px;color:var(--mut);fo
   <div class="step"><b class="n">4</b><h3>Seguí el cronograma</h3><p>Fechas de control con aviso previo, sin domingos ni feriados.</p></div>
  </div>
 
- <h2 class="sec">Seguimientos</h2>
+ <h2 class="sec" id="segs">Seguimientos</h2>
  <p class="sub">Elegí un seguimiento y entrá por el menú que necesites.</p>
  <div class="list" id="list"></div>
 
+
+ <h2 class="sec" id="raci">RACI · quién hace qué</h2>
+ <p class="sub">Matriz de responsabilidades de los seguimientos (vale para persianas, hidrantes y matafuegos, racks y tableros). Propuesta inicial: confirmá nombres y roles.</p>
+ <div class="leg"><span><span class="rc AR">A/R</span> Responsable y aprobador</span><span><span class="rc R">R</span> Responsable: lo hace</span><span><span class="rc A">A</span> Aprobador: responde por el resultado (uno solo por tarea)</span><span><span class="rc C">C</span> Consultado</span><span><span class="rc I">I</span> Informado</span></div>
+ <div class="tw"><table class="raci"><thead><tr><th>Actividad</th><th>Controlador<small>quien escanea y carga el check</small></th><th>Seguridad e Higiene<small>Edu Díaz</small></th><th>Mantenimiento y terceros<small>Mansilla · Chazarreta</small></th><th>Jefatura<small>Javier Whelan</small></th><th>Sistemas<small>Matías Delafosse</small></th></tr></thead><tbody id="rb"></tbody></table></div>
+ <div class="note noprint">Los controladores habituales son Juan Manuel Díaz y quienes designe Seguridad e Higiene. Cada fila tiene una sola persona o área con <b>A</b>: quien responde por que se haga.</div>
+
+ <h2 class="sec" id="instructivo">Instructivo de uso</h2>
+ <p class="sub">Paso a paso para quien controla y para quien administra. <span class="noprint"><button class="btn" onclick="document.querySelectorAll('details.ins').forEach(function(d){d.open=true});window.print()">Imprimir RACI e instructivo</button></span></p>
+ <details class="ins" open><summary>1. Para quien controla un equipo</summary><ol>
+  <li>Abrí la cámara del celular y <b>escaneá el QR</b> pegado en el equipo. Se abre la ficha de ese equipo.</li>
+  <li>En <b>¿Quién controla?</b> elegí tu nombre. Si no estás en la lista, elegí "Otro" y escribí nombre y apellido.</li>
+  <li>Leé la <b>OPL</b> (qué tener en cuenta) y controlá con el equipo quieto. No abras gabinetes ni toques cables: solo se mira.</li>
+  <li>Marcá cada punto como <b>Cumple</b>, <b>No cumple</b> o <b>N/A</b> (solo si realmente no existe en ese equipo).</li>
+  <li>Si algo <b>No cumple</b>, agregá una <b>observación</b> y una <b>foto</b> del desvío.</li>
+  <li>Tocá <b>Guardar control</b>. Si no hay señal, queda guardado en el celular y se envía solo cuando vuelva la conexión.</li>
+ </ol></details>
+ <details class="ins"><summary>2. Qué pasa cuando hay un "No cumple"</summary><ul>
+  <li>La app crea un <b>PDA</b> (plan de acción) en el <b>Registro Central de Drive</b>, con número, descripción, responsable y fecha límite.</li>
+  <li>Plazos: <b>7 días</b> para puntos críticos (por ejemplo cubremotor, instalación eléctrica, amurado, parada de emergencia) y <b>30 días</b> para el resto.</li>
+  <li>El equipo queda en <b>rojo en el plano</b> hasta que el PDA se cierre.</li>
+  <li>Si el desvío se repite en el siguiente control, no se crea otro PDA: se suma una <b>reincidencia</b> al que ya está abierto.</li>
+  <li>En los puntos críticos: <b>no uses el equipo</b> hasta que se corrija y avisá a Seguridad e Higiene.</li>
+ </ul></details>
+ <details class="ins"><summary>3. Para Seguridad e Higiene: seguir y cerrar los PDA</summary><ol>
+  <li>Entrá a la solapa <b>PDA</b> del seguimiento. Ves los abiertos, en curso y vencidos.</li>
+  <li>Asigná <b>responsable</b> y <b>fecha límite</b>; pasá el estado a <b>En curso</b> cuando se empiece a trabajar.</li>
+  <li>Cuando se corrige, cargá la <b>evidencia</b> (descripción y foto del cierre) y pasá el estado a <b>Cerrado</b>.</li>
+  <li>Podés imprimir la hoja del PDA desde el mismo botón del PDA para el archivo del auditor.</li>
+ </ol></details>
+ <details class="ins"><summary>4. Cronograma y avisos</summary><ul>
+  <li>La solapa <b>Cronograma</b> muestra la fecha de cada control (persianas: segundo miércoles de cada mes; sin domingos ni feriados) y el responsable.</li>
+  <li>Podés cambiar una fecha o un responsable tocando sobre ella.</li>
+  <li>Con <b>Descargar calendario (.ics)</b> importás las fechas a Outlook o Google con aviso previo.</li>
+  <li>Los avisos dentro de la app solo funcionan con la app abierta. Para recordatorios con la app cerrada usá el calendario.</li>
+ </ul></details>
+ <details class="ins"><summary>5. Plano y recorrido</summary><ul>
+  <li><b>Plano:</b> muestra todos los equipos del depósito. Verde: controlado este mes. Gris: pendiente. Rojo: con desvío. Tocá un pin para abrir su control.</li>
+  <li><b>Recorrido:</b> activá el GPS o tocá "Marcar dónde estoy" y la app te sugiere el orden más corto para los equipos que faltan. Al escanear un QR, la app toma ese punto como tu posición exacta.</li>
+  <li>Adentro de las naves el GPS puede fallar: usá el QR como referencia.</li>
+ </ul></details>
+ <details class="ins"><summary>6. Etiquetas QR (administrador)</summary><ol>
+  <li>Abrí la solapa <b>Etiquetas QR</b> desde el link público de la app (no desde un archivo suelto).</li>
+  <li>Elegí qué etiquetas imprimir, una o varias, y desde qué posición de la hoja empezar si está usada.</li>
+  <li>Imprimí a <b>tamaño real (100 %)</b>, sin márgenes. Hoja A4 de 15 etiquetas de 70 × 50,8 mm.</li>
+  <li>Pegá cada etiqueta en su equipo, a la vista y protegida del roce.</li>
+ </ol></details>
+ <details class="ins"><summary>7. Conectar un celular con el Registro Central (administrador)</summary><ol>
+  <li>Abrí el seguimiento y entrá a la solapa <b>Datos</b>.</li>
+  <li>La dirección del servidor ya viene cargada. Pegá la <b>clave</b> que te pasó Seguridad e Higiene.</li>
+  <li>Tocá <b>Guardar y sincronizar</b>: debe decir "Conectado". La clave se pide una sola vez por celular.</li>
+  <li>No compartas la clave por fuera del equipo de controladores.</li>
+ </ol></details>
  <div class="note"><b>Estado:</b> persianas ya está funcionando. Los otros tres seguimientos están en armado: se activan a medida que carguemos sus equipos en el plano y sus puntos de control.</div>
 </div>
 <footer>Los controles y planes de acción se guardan en el Registro Central de PDA (planilla de Drive), no en cada celular.</footer>
@@ -98,6 +174,21 @@ SEG.forEach(function(s){
  h+='<div class="chips">'+MENU.map(function(m){return s.base?'<a class="chip" href="'+s.base+m[1]+'">'+m[0]+'</a>':'<span class="chip off" title="Disponible cuando se active este seguimiento">'+m[0]+'</span>';}).join("")+'</div></div>';
 });
 document.getElementById("list").innerHTML=h;
+var COLS=["Controlador","Seguridad e Higiene","Mantenimiento y terceros","Jefatura","Sistemas"];
+var RA=[
+ ["Realizar el control y cargar el check",["R","A","I","",""]],
+ ["Generar el PDA ante un “No cumple” (automático)",["R","A","I","","C"]],
+ ["Definir acción, responsable y fecha del PDA",["C","A/R","C","I",""]],
+ ["Ejecutar la acción correctiva",["I","C","A/R","I",""]],
+ ["Aprobar una inversión cuando hace falta",["","R","C","A",""]],
+ ["Cerrar el PDA con evidencia",["I","A/R","C","I",""]],
+ ["Mantener cronograma, fechas y avisos",["I","A/R","I","I",""]],
+ ["Imprimir y reponer etiquetas QR",["I","A/R","C","",""]],
+ ["Administrar la app, la clave y el Registro Central",["","A","","I","R"]],
+ ["Revisar el cumplimiento de PDA y presentarlo a la auditoría DPO",["","A/R","I","C",""]]
+];
+document.getElementById("rb").innerHTML=RA.map(function(r){return "<tr><td>"+r[0]+"</td>"+r[1].map(function(v){return "<td>"+(v?'<span class="rc '+v.replace("/","")+'">'+v+"</span>":"")+"</td>";}).join("")+"</tr>";}).join("");
+
 </script>
 </body>
 </html>
