@@ -93,8 +93,12 @@ details.ins li{margin:3px 0}
  <h2 class="sec" id="raci">RACI · quién hace qué</h2>
  <p class="sub">Matriz de responsabilidades de los seguimientos (vale para persianas, hidrantes y matafuegos, racks y tableros). Propuesta inicial: confirmá nombres y roles.</p>
  <div class="leg"><span><span class="rc AR">A/R</span> Responsable y aprobador</span><span><span class="rc R">R</span> Responsable: lo hace</span><span><span class="rc A">A</span> Aprobador: responde por el resultado (uno solo por tarea)</span><span><span class="rc C">C</span> Consultado</span><span><span class="rc I">I</span> Informado</span></div>
- <div class="tw"><table class="raci"><thead><tr><th>Actividad</th><th>Controlador<small>quien escanea y carga el check</small></th><th>Seguridad e Higiene<small>Edu Díaz</small></th><th>Mantenimiento y terceros<small>Mansilla · Chazarreta</small></th><th>Jefatura<small>Javier Whelan</small></th><th>Sistemas<small>Matías Delafosse</small></th></tr></thead><tbody id="rb"></tbody></table></div>
- <div class="note noprint">Los controladores habituales son Juan Manuel Díaz y quienes designe Seguridad e Higiene. Cada fila tiene una sola persona o área con <b>A</b>: quien responde por que se haga.</div>
+ <div class="tw"><table class="raci"><thead><tr><th>Actividad</th><th>Operario controlador</th><th>Referente de Seguridad e Higiene</th><th>Encargado de Mantenimiento</th><th>Jefe de Operaciones</th><th>Encargado de Sistemas</th></tr></thead><tbody id="rb"></tbody></table></div>
+ <div class="note noprint">Cada fila tiene una sola persona o área con <b>A</b>: quien responde por que se haga. Los nombres de cada cargo se definen en la tabla de abajo.</div>
+ <h3 style="margin:22px 0 6px;color:var(--navy)">Cargos y responsables</h3>
+ <p class="sub">Quién ocupa hoy cada cargo. Si cambia alguien, editá el nombre acá: se guarda en este navegador. Para dejarlo fijo para todos, pedime que lo cambie en la página.</p>
+ <div class="tw"><table class="raci" style="min-width:520px"><thead><tr><th>Cargo</th><th style="text-align:left">Responsable actual</th><th style="text-align:left">Alcance</th></tr></thead><tbody id="rl"></tbody></table></div>
+
 
  <h2 class="sec" id="instructivo">Instructivo de uso</h2>
  <p class="sub">Paso a paso para quien controla y para quien administra. <span class="noprint"><button class="btn" onclick="document.querySelectorAll('details.ins').forEach(function(d){d.open=true});window.print()">Imprimir RACI e instructivo</button></span></p>
@@ -151,11 +155,11 @@ var P="../persianas/";
 var MENU=[["Plano","#/"],["Recorrido","#/ruta"],["Cronograma","#/crono"],["PDA","#/pda"],["Etiquetas QR","#/qr"],["OPL","#/opl"],["Datos","#/datos"]];
 var SEG=[
  {ico:"🪟",nom:"Persianas (portones y cortinas)",est:"ok",txt:"Funcionando",
-  meta:[["Equipos","16 (15 motorizadas + 1 manual)"],["Frecuencia","Mensual · 2º miércoles"],["Responsable","Juan Manuel Díaz"],["DPO","3.7"]],
+  meta:[["Equipos","16 (15 motorizadas + 1 manual)"],["Frecuencia","Mensual · 2º miércoles"],["Responsable","Operario controlador"],["DPO","3.7"]],
   desc:"Check de 7 puntos por persiana (cubremotor, instalación eléctrica, amurado, parada de emergencia, entre otros), OPL con ejemplos Bien / Mal, recorrido sugerido por cercanía y PDA automático.",
   base:P},
  {ico:"🧯",nom:"Hidrantes y matafuegos",est:"wip",txt:"En armado",
-  meta:[["Frecuencia","Quincenal"],["Responsables","Mansilla · Chazarreta"]],
+  meta:[["Frecuencia","Quincenal"],["Responsable","Encargado de Mantenimiento"]],
   desc:"Control quincenal de matafuegos e hidrantes (carga, precinto, señalización, acceso libre, vencimiento). Se carga cada equipo en el plano."},
  {ico:"🏗️",nom:"Racks y estanterías",est:"wip",txt:"En armado",
   meta:[["Equipos","12 estanterías de 2,0 × 1 m + Nº 13 + cajonera, y los racks del depósito"],["Frecuencia","Mensual"]],
@@ -174,6 +178,18 @@ SEG.forEach(function(s){
  h+='<div class="chips">'+MENU.map(function(m){return s.base?'<a class="chip" href="'+s.base+m[1]+'">'+m[0]+'</a>':'<span class="chip off" title="Disponible cuando se active este seguimiento">'+m[0]+'</span>';}).join("")+'</div></div>';
 });
 document.getElementById("list").innerHTML=h;
+
+var ROLES=[
+ {c:"Operario controlador",n:"Juan Manuel Díaz",a:"Realiza los controles en el depósito; también quienes designe Seguridad e Higiene"},
+ {c:"Referente de Seguridad e Higiene",n:"Edu Díaz",a:"Administra los seguimientos, los PDA y el cronograma"},
+ {c:"Encargado de Mantenimiento",n:"Javier Mansilla",a:"Acciones correctivas; hidrantes y matafuegos junto con Gerardo Chazarreta"},
+ {c:"Jefe de Operaciones",n:"Guillermo Beccacece",a:"Aprueba inversiones y recibe el aviso de control completo"},
+ {c:"Encargado de Sistemas",n:"Matías Delafosse",a:"Soporte de la app, la clave y el Registro Central"}
+];
+var RK="seg_roles_v1",RS={};try{RS=JSON.parse(localStorage.getItem(RK)||"{}");}catch(e){}
+function esc(x){return String(x).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+document.getElementById("rl").innerHTML=ROLES.map(function(r,i){return '<tr><td style="font-weight:600">'+r.c+'</td><td style="text-align:left"><input data-r="'+i+'" value="'+esc(RS[i]!=null?RS[i]:r.n)+'" style="width:100%;min-width:180px;border:1px solid var(--line);border-radius:6px;padding:6px 8px;font:inherit"></td><td style="text-align:left;font-weight:400;color:var(--mut)">'+r.a+'</td></tr>';}).join("");
+document.getElementById("rl").addEventListener("input",function(e){var i=e.target.dataset.r;if(i==null)return;RS[i]=e.target.value;try{localStorage.setItem(RK,JSON.stringify(RS));}catch(x){}});
 var COLS=["Controlador","Seguridad e Higiene","Mantenimiento y terceros","Jefatura","Sistemas"];
 var RA=[
  ["Realizar el control y cargar el check",["R","A","I","",""]],
@@ -185,6 +201,7 @@ var RA=[
  ["Mantener cronograma, fechas y avisos",["I","A/R","I","I",""]],
  ["Imprimir y reponer etiquetas QR",["I","A/R","C","",""]],
  ["Administrar la app, la clave y el Registro Central",["","A","","I","R"]],
+ ["Informar a la Jefatura que se completó el control mensual",["I","A/R","I","I",""]],
  ["Revisar el cumplimiento de PDA y presentarlo a la auditoría DPO",["","A/R","I","C",""]]
 ];
 document.getElementById("rb").innerHTML=RA.map(function(r){return "<tr><td>"+r[0]+"</td>"+r[1].map(function(v){return "<td>"+(v?'<span class="rc '+v.replace("/","")+'">'+v+"</span>":"")+"</td>";}).join("")+"</tr>";}).join("");
