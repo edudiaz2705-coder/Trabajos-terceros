@@ -2841,12 +2841,17 @@ function vCrono(v){
  +'<div class="mut" style="margin-top:8px">Dentro de la app: aviso arriba en todas las pantallas cuando se acerca o vence el ciclo, con cuántas persianas faltan. Aviso aunque la app esté cerrada: lo da el calendario (.ics: alarma 1 día y 1 hora antes). Las notificaciones del navegador funcionan solo con la app abierta.</div></div>';
 }
 function labelsE15(){
- var L=S.settings.lab||{y:21.5,x:0,b:false},pages=[];
- for(var i=0;i<PINS.length;i+=15)pages.push(PINS.slice(i,i+15));
+ var L=S.settings.lab||{y:21.5,x:0,b:false},start=Math.max(1,Math.min(15,+L.start||1)),manT=(L.man!=null&&L.man!=="")?L.man:"POP";
+ var list=PINS.filter(function(p){return !L.sel||L.sel.indexOf(p.n)>=0;});
+ var slots=[];for(var z=1;z<start;z++)slots.push(null);
+ list.forEach(function(p){slots.push(p);});
+ var pages=[];for(var i=0;i<slots.length;i+=15)pages.push(slots.slice(i,i+15));
+ if(!pages.length)return '<div class="mut">No hay etiquetas elegidas.</div>';
  return pages.map(function(pg,k){
   return '<div class="labelsheet" style="padding-top:'+L.y+'mm;padding-left:'+L.x+'mm"><div class="lgrid'+(L.b?" lbord":"")+'">'+pg.map(function(p){
-   return '<div class="lb"><div class="q">'+qrSvg(urlFor(p.n))+'</div><div class="t"><span class="band">CONTROL MENSUAL</span><div class="tp">PERSIANA '+(p.manual?"MANUAL":"MOTORIZADA")+'</div><div class="num">Nº '+p.n+'</div><div class="sc">'+esc(sect(p.n))+'</div><div class="cta">Escaneá para cargar el check</div></div></div>';
-  }).join("")+'</div><div class="pgn noprint">Hoja '+(k+1)+' de '+pages.length+' · '+pg.length+' etiquetas</div></div>';
+   if(!p)return '<div class="lb"></div>';
+   return '<div class="lb"><div class="q">'+qrSvg(urlFor(p.n))+'</div><div class="t"><span class="band">CONTROL MENSUAL</span><div class="tp">PERSIANA '+(p.manual?esc(manT):"MOTORIZADA")+'</div><div class="num">Nº '+p.n+'</div><div class="sc">'+esc(sect(p.n))+'</div><div class="cta">Escaneá para cargar el check</div></div></div>';
+  }).join("")+'</div><div class="pgn noprint">Hoja '+(k+1)+' de '+pages.length+' · '+pg.filter(Boolean).length+' etiquetas</div></div>';
  }).join("");
 }
 function vQr(v){
@@ -2854,6 +2859,7 @@ function vQr(v){
  var L=S.settings.lab=S.settings.lab||{y:21.5,x:0,b:false};
  v.innerHTML='<div class="card noprint"><h2>Etiquetas QR · hoja de 15 (70 × 50,8 mm)</h2><label>Dirección donde está publicada esta página (los QR apuntan acá)</label><input id="base" value="'+esc(b)+'" placeholder="https://usuario.github.io/persianas/">'+(bad?'<div class="warn" style="margin-top:8px"><b>Ojo:</b> esta dirección es privada o temporal. Antes de imprimir, publicá la página en un link público (por ejemplo GitHub Pages), pegá acá ese link y recién ahí imprimí.</div>':'<div class="okbox" style="margin-top:8px">Los QR abren <b>'+esc(b)+'#/p/Nº</b>.</div>')
  +'<div class="row" style="margin-top:10px"><div><label style="margin:0">Margen superior (mm)</label><input type="number" step="0.5" id="laby" value="'+L.y+'" style="width:110px"></div><div><label style="margin:0">Margen izquierdo (mm)</label><input type="number" step="0.5" id="labx" value="'+L.x+'" style="width:110px"></div><label style="margin:18px 0 0"><input type="checkbox" id="labb" '+(L.b?"checked":"")+' style="width:auto"> Dibujar el contorno de cada etiqueta (para probar en hoja común)</label></div>'
+ +'<div class="card2" style="margin-top:12px"><b>Qué etiquetas imprimir</b><div class="row" style="margin-top:6px;gap:10px;flex-wrap:wrap">'+PINS.map(function(p){return '<label style="margin:0;display:flex;align-items:center;gap:4px"><input type="checkbox" data-lsel="'+p.n+'" '+((!L.sel||L.sel.indexOf(p.n)>=0)?"checked":"")+' style="width:auto">Nº '+p.n+(p.manual?" (manual)":"")+'</label>';}).join("")+'</div><div class="row" style="margin-top:8px"><button data-act="lall">Todas</button><button data-act="lsolo">Solo la 15 y la manual</button><div><label style="margin:0">Primera posición libre de la hoja (1 a 15)</label><input type="number" min="1" max="15" id="labs" value="'+(L.start||1)+'" style="width:90px"></div><div><label style="margin:0">Texto de la manual</label><input id="labm" value="'+esc(L.man!=null?L.man:"POP")+'" style="width:110px"></div></div></div>'
  +'<div class="row" style="margin-top:10px"><button class="pri" data-act="printqr">Imprimir / guardar PDF</button></div>'
  +'<div class="mut" style="margin-top:8px">Medidas: 3 columnas × 5 filas de 70 × 50,8 mm sobre A4 (210 × 297 mm). 16 persianas = 2 hojas: la segunda queda con 1 etiqueta y 14 libres. Al imprimir elegí <b>tamaño real / 100 %</b> (sin “ajustar a la página”) y <b>sin márgenes</b>. Probá primero en una hoja común y ponela contra la luz sobre la de etiquetas; si hay corrimiento, corregí los márgenes de arriba.</div></div>'
  +'<div class="sheets">'+labelsE15()+'</div>';
@@ -2921,6 +2927,8 @@ document.addEventListener("click",function(e){
  var act=a.dataset.act;
  if(act==="printqr"){document.body.className="print-qr";var st=document.createElement("style");st.id="pgstyle";st.textContent="@page{size:A4;margin:0}";document.head.appendChild(st);setTimeout(function(){window.print();},50);}
  else if(act==="printopl"){document.body.className="print-opl";window.print();}
+ else if(act==="lall"){(S.settings.lab=S.settings.lab||{}).sel=null;save();vQr($("#view"));}
+ else if(act==="lsolo"){var L2=S.settings.lab=S.settings.lab||{y:21.5,x:0,b:false};L2.sel=PINS.filter(function(p){return p.n===15||p.manual;}).map(function(p){return p.n;});L2.start=1;save();vQr($("#view"));}
  else if(act==="gpson"){gpsStart();}
  else if(act==="gpsoff"){gpsStop();rutaUpdate();}
  else if(act==="setpos"){R.setpos=true;toast("Tocá en el plano el lugar donde estás");}
@@ -2937,7 +2945,7 @@ document.addEventListener("click",function(e){
  else if(act==="notif"){Notification.requestPermission().then(function(){vCrono($("#view"));});}
  else if(act==="conn"){S.settings.url=$("#url").value.trim();S.settings.clave=$("#clave").value.trim();save();ST.err="";$("#connMsg").textContent="Conectando…";syncGet(function(ok){flush(function(){vDatos($("#view"));if(ok)toast("Conectado al Registro Central");});if(!ok)vDatos($("#view"));});}
 });
-document.addEventListener("change",function(e){var t=e.target;if(t.dataset&&t.dataset.oplk&&t.files&&t.files[0])oplFoto(t.dataset.oplk,t.files[0]);});
+document.addEventListener("change",function(e){var t=e.target;if(t.dataset&&t.dataset.lsel){var L=S.settings.lab=S.settings.lab||{y:21.5,x:0,b:false},sel=L.sel||PINS.map(function(p){return p.n;}),n=+t.dataset.lsel,i=sel.indexOf(n);if(t.checked&&i<0)sel.push(n);if(!t.checked&&i>=0)sel.splice(i,1);L.sel=sel.length===PINS.length?null:sel.sort(function(a,b){return a-b;});save();vQr($("#view"));return;}if(t.dataset&&t.dataset.oplk&&t.files&&t.files[0])oplFoto(t.dataset.oplk,t.files[0]);});
 document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-oplrm]");if(b){delete (S.settings.opl||{})[b.dataset.oplrm];save();vOpl($("#view"));}});
 document.addEventListener("input",function(e){
  var t=e.target;
@@ -2951,6 +2959,8 @@ document.addEventListener("change",function(e){
  if(t.id==="foto"&&t.files[0]){shrink(t.files[0],function(d){F.foto=d;$("#fotoPrev").innerHTML='<img src="'+d+'" style="max-height:90px;border-radius:8px" alt="">';});}
  else if(t.id==="base"){S.settings.base=t.value.trim();save();vQr($("#view"));}
  else if(t.id==="laby"||t.id==="labx"){S.settings.lab=S.settings.lab||{y:21.5,x:0,b:false};S.settings.lab[t.id==="laby"?"y":"x"]=+t.value||0;save();vQr($("#view"));}
+ else if(t.id==="labs"){S.settings.lab=S.settings.lab||{y:21.5,x:0,b:false};S.settings.lab.start=Math.max(1,Math.min(15,+t.value||1));save();vQr($("#view"));}
+ else if(t.id==="labm"){S.settings.lab=S.settings.lab||{y:21.5,x:0,b:false};S.settings.lab.man=t.value;save();$("#view .sheets").innerHTML=labelsE15();}
  else if(t.id==="labb"){S.settings.lab=S.settings.lab||{y:21.5,x:0,b:false};S.settings.lab.b=t.checked;save();vQr($("#view"));}
  else if(t.id==="lead"){S.settings.lead=Math.max(0,Math.min(14,+t.value||0));save();alerta();}
  else if(t.dataset.cr){var q=t.dataset.cr.split("|"),arr=crono().slice().sort(function(a,b){return a.fecha.localeCompare(b.fecha);}).map(function(c){return {ref:c.ref,fecha:c.fecha,resp:c.resp};});arr[+q[0]][q[1]]=t.value;saveCrono(arr);vCrono($("#view"));alerta();}
