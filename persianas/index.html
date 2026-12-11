@@ -2453,7 +2453,7 @@ var ITEMS=[
  {k:"amurado",t:"Amurado de la estructura",crit:true,man:true,hint:"Soportes y guías firmes, sin juego ni fisuras en la pared; bulones y anclajes completos y ajustados.",acc:"Reforzar el amurado: reponer bulones o anclajes y verificar la firmeza."},
  {k:"parada",t:"Parada de emergencia",crit:true,man:false,hint:"El pulsador está visible, accesible y sin obstáculos; al accionarlo la cortina se detiene y no arranca hasta rearmar.",acc:"Reparar o reponer el pulsador de parada de emergencia y probarlo."}
 ];
-var RESP=["Juan Manuel Díaz","Javier Mansilla","Lucas Medina","Edu Díaz","Otro"];
+var RESP=["Juan Manuel Díaz","Javier Mansilla","Lucas Medina","Eduardo Díaz","Otro"];
 var HOL=["01-01","24-03","02-04","01-05","25-05","20-06","09-07","08-12","25-12"];
 var MESES=["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
 
@@ -2798,7 +2798,7 @@ function guardarControl(){
  var n=F.n,items=itemsFor(n),rname=F.resp==="Otro"?F.otro.trim():F.resp,now=new Date();
  var c={id:"C"+now.getTime()+"-"+n,n:n,ts:now.getTime(),resp:rname,tipo:isMan(n)?"Manual":"Motorizada",sector:sect(n),items:F.items,obs:F.obs.trim(),foto:F.foto};
  var pdas=[];
- items.forEach(function(it){if(F.items[it.k]!=="no")return;pdas.push({n:n,item:it.k,origen:"Control mensual de persianas (DPO 3.7)",desvio:it.t+" — "+c.obs,accion:it.acc+(it.crit?" Hasta corregirlo: no usar la persiana y señalizarla.":""),resp:"Edu Díaz",vence:iso(addDays(now,it.crit?7:30)),ubic:"Persiana Nº "+n+" — "+sect(n),foto:F.foto});});
+ items.forEach(function(it){if(F.items[it.k]!=="no")return;pdas.push({n:n,item:it.k,origen:"Control mensual de persianas (DPO 3.7)",desvio:it.t+" — "+c.obs,accion:it.acc+(it.crit?" Hasta corregirlo: no usar la persiana y señalizarla.":""),resp:"Eduardo Díaz",vence:iso(addDays(now,it.crit?7:30)),ubic:"Persiana Nº "+n+" — "+sect(n),foto:F.foto});});
  S.queue.push({action:"control",ctrl:c,pdas:pdas});save();ST.lastRes=null;
  var nos=items.filter(function(it){return F.items[it.k]==="no";});
  var texto="Control persiana Nº "+n+" ("+sect(n)+") · "+fmt(now)+"\nResponsable: "+rname+"\nResultado: "+(nos.length?"CON DESVÍOS → "+nos.map(function(i){return i.t;}).join(", "):"todo OK")+(c.obs?"\nObs: "+c.obs:"");
@@ -2814,7 +2814,7 @@ function guardarControl(){
 function vPda(v){
  var list=allPda().sort(function(a,b){return (a.estado==="Cerrado")-(b.estado==="Cerrado")||String(a.vence).localeCompare(String(b.vence));});
  var filtro=vPda.f||"abiertos",shown=list.filter(function(p){return filtro==="todos"||p.estado!=="Cerrado";}),hoy=iso(new Date());
- var html='<div class="card"><h2>Plan de acción (PDA) de persianas</h2><div class="alert" style="background:#eef3fb;border-color:#b9c8e3"><b>Los PDA viven en el Registro Central de PDA.</b> Acá se ven y se actualizan; cada cambio se guarda en el registro.'+(S.cache.url?' <a href="'+esc(S.cache.url)+'" target="_blank" rel="noopener">Abrir el Registro Central</a>':'')+'</div><div class="row" style="margin-top:8px"><button class="'+(filtro==="abiertos"?"pri":"")+'" data-f="abiertos">Abiertos</button><button class="'+(filtro==="todos"?"pri":"")+'" data-f="todos">Todos</button></div><div class="mut" style="margin-top:6px">Responsable por defecto: Edu Díaz. Plazo: 7 días para cubremotor, instalación eléctrica, amurado y parada de emergencia; 30 para el resto (sin domingos ni feriados fijos).</div></div>';
+ var html='<div class="card"><h2>Plan de acción (PDA) de persianas</h2><div class="alert" style="background:#eef3fb;border-color:#b9c8e3"><b>Los PDA viven en el Registro Central de PDA.</b> Acá se ven y se actualizan; cada cambio se guarda en el registro.'+(S.cache.url?' <a href="'+esc(S.cache.url)+'" target="_blank" rel="noopener">Abrir el Registro Central</a>':'')+'</div><div class="row" style="margin-top:8px"><button class="'+(filtro==="abiertos"?"pri":"")+'" data-f="abiertos">Abiertos</button><button class="'+(filtro==="todos"?"pri":"")+'" data-f="todos">Todos</button></div><div class="mut" style="margin-top:6px">Responsable por defecto: Eduardo Díaz. Plazo: 7 días para cubremotor, instalación eléctrica, amurado y parada de emergencia; 30 para el resto (sin domingos ni feriados fijos).</div></div>';
  if(!shown.length)html+='<div class="card okbox">No hay PDA '+(filtro==="abiertos"?"abiertos":"")+'.</div>';
  shown.forEach(function(p){
   var cls=p.estado==="Cerrado"?"cer":(p.estado==="En curso"?"ambar":""),venc=p.estado!=="Cerrado"&&p.vence&&p.vence<hoy,dis=p.prov?" disabled":"";
