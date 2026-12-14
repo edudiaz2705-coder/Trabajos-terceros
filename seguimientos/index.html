@@ -174,10 +174,10 @@ var SEG=[
   meta:[["Equipos","5 gatos botella (GAT N° 1 a 5)"],["Frecuencia","Mensual · mismo día que persianas y racks"],["Pregunta DPO","4.2"]],
   desc:"Check de 9 puntos por gato (cuerpo y soldaduras, pérdidas de aceite, pistón, válvula, capacidad rotulada, mangueras, apoyo, caballetes y orden). Si falla un punto crítico, el gato se retira de servicio y se genera el PDA en el Registro Central. Los autoelevadores y las zorras se controlan en la rutina de la operación, no acá.",
   base:"../elevacion/"},
- {ico:"⚡",nom:"Tableros eléctricos",est:"wip",txt:"En armado",
-  meta:[["Puntos","40 instalaciones eléctricas"],["Frecuencia","Mensual"],["Extra","Verificación de SAM y LOTO donde aplica"]],
-  desc:"Relevamiento de las instalaciones eléctricas del depósito según el plano de tableros. Cada punto se ubica en el layout y se controla con su check.",
-  parts:[["#c0392b","Cámara transformadora",1,1],["#f39c12","Medidor de luz",2,1],["#2f5fb3","Tablero principal",3,1],["#4fb3e8","Tablero secundario",6,1],["#f1c40f","Llaves térmicas",10,0],["#7d3c98","Cajas eléctricas",1,0],["#2e9e4f","Puesta a tierra",17,0]]}
+ {ico:"⚡",nom:"Tableros eléctricos",est:"ok",txt:"En prueba",
+  meta:[["Equipos","12 tableros ubicados en el layout (según el plano eléctrico)"],["Frecuencia","Mensual · 2º miércoles"],["Responsables","Javier Mansilla y Eduardo Díaz"],["Pregunta DPO","2.4"]],
+  desc:"Check de 10 puntos por tablero, desde afuera y sin abrir con tensión (acceso despejado, puerta asegurada, señalización, tapa interna, cableado, disyuntor y termomagnéticas, puesta a tierra, estanco, orden y punto de bloqueo SAM y LOTO). Un QR por tablero, plano, OPL con ejemplos Bien / Mal y PDA automático en el Registro Central. Las llaves térmicas, cajas eléctricas y puestas a tierra del plano quedan como referencia.",
+  base:"../tableros/"}
 ];
 var h="";
 SEG.forEach(function(s){
