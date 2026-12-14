@@ -2628,12 +2628,25 @@ function toPlano(lat,lon){
  var z=[c.a[0]*w[0]-c.a[1]*w[1]+c.t[0],c.a[0]*w[1]+c.a[1]*w[0]+c.t[1]];
  return {x:z[0]/WX,y:z[1]/HY};
 }
+function heurRuta(f,pos){
+ var m=f.length,used=[],res=[],i,cur=pos||null,k;
+ for(k=0;k<m;k++){var bi=-1,bd=Infinity;for(i=0;i<m;i++){if(used[i])continue;var d=cur?dist(cur,f[i]):(k===0?0:0);if(!cur&&k===0){bi=0;break;}if(d<bd){bd=d;bi=i;}}used[bi]=1;res.push(f[bi]);cur=f[bi];}
+ var imp=true,it=0;
+ while(imp&&it<50){imp=false;it++;
+  for(var a=0;a<m-1;a++)for(var b=a+1;b<m;b++){
+   var p0=a>0?res[a-1]:pos,p1=res[a],p2=res[b],p3=b<m-1?res[b+1]:null;
+   var old=(p0?dist(p0,p1):0)+(p3?dist(p2,p3):0),nw=(p0?dist(p0,p2):0)+(p3?dist(p1,p3):0);
+   if(nw<old-1e-9){res=res.slice(0,a).concat(res.slice(a,b+1).reverse(),res.slice(b+1));imp=true;}
+  }}
+ return res;
+}
 function routeOrder(){
  var f=faltan(),m=f.length;if(!m)return [];
  var pos=curPos(),key=f.map(function(p){return p.n;}).join(",")+"|"+(pos?Math.round(pos.x)+","+Math.round(pos.y):"-");
  if(key===R.key)return R.order;
  var res;
  if(m===1)res=f;
+ else if(m>11){res=heurRuta(f,pos);}
  else{
   var D=[],i,j;for(i=0;i<m;i++){D[i]=[];for(j=0;j<m;j++)D[i][j]=dist(f[i],f[j]);}
   var FULL=1<<m,dp=new Float64Array(FULL*m),par=new Int8Array(FULL*m);dp.fill(Infinity);par.fill(-1);
