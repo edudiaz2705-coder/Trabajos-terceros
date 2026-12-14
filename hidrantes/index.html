@@ -2667,7 +2667,7 @@ function rutaPins(order,sel){
  return linesSvg()+PINS.map(function(p){
   var e=estadoP(p.n),idx=-1;order.forEach(function(o,i){if(o.n===p.n)idx=i;});
   var s=R.sim&&R.sim.at===p.n;
-  return '<div class="pin '+e+(p.manual?" manual":"")+(idx===0?" next":"")+(s?" big":"")+'" style="left:'+p.x+'%;top:'+p.y+'%" data-go="'+p.n+'" title="Nicho de manguera '+p.n+'">'+p.n+(p.manual?'<span class="m">M</span>':"")+(idx>=0?'<span class="o">'+(idx+1)+'</span>':"")+'</div>';
+  return '<div class="pin '+e+(p.manual?" manual":"")+(idx===0?" next":"")+(s?" big":"")+'" style="left:'+p.x+'%;top:'+p.y+'%" data-go="'+p.n+'" title="Nicho de manguera '+p.n+'">'+p.n+(p.manual?'<span class="m">M</span>':"")+'</div>';
  }).join("");
 }
 function rutaLayer(){
@@ -2675,7 +2675,7 @@ function rutaLayer(){
  var order=routeOrder(),pos=curPos(),pts=[];
  if(pos)pts.push(pos);order.forEach(function(p){pts.push(p);});
  var poly=pts.map(function(p){return p.x+","+p.y;}).join(" ");
- var h='<svg viewBox="0 0 100 100" preserveAspectRatio="none" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none"><polyline points="'+poly+'" fill="none" stroke="#1B2A4A" stroke-width="2.5" stroke-dasharray="6 5" stroke-linejoin="round" vector-effect="non-scaling-stroke" opacity=".85"/></svg>';
+ var h='';
  h+=rutaPins(order);
  if(pos){
   if(pos.src==="gps"&&pos.acc&&calOk()){var rr=Math.min(40,pos.acc*mpu()/WX);h+='<div class="acc" style="left:'+pos.x+'%;top:'+pos.y+'%;width:'+(rr*2)+'%"></div>';}
