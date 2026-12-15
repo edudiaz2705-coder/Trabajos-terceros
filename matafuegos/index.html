@@ -2476,7 +2476,7 @@ function fmt(d){if(typeof d==="string"&&/^\d{4}-\d\d-\d\d/.test(d))d=pd(d.slice(
 function iso(d){d=new Date(d);return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());}
 function refOf(d){d=new Date(d);return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+(d.getDate()<=15?"A":"B");}
 function toast(m){var t=$("#toast");t.textContent=m;t.style.display="block";clearTimeout(toast._t);toast._t=setTimeout(function(){t.style.display="none";},3400);}
-function cfgGet(){var l=S.settings.cfgLoc,r=S.cache.cfg,c=(l&&(l.ts||0)>=((r&&r.ts)||0))?l:(r||{});return {add:c.add||[],del:c.del||{},mov:c.mov||{},sect:c.sect||{},ts:c.ts||0};}
+function cfgGet(){var l=S.settings.cfgLoc,r=S.cache.cfg,c=(l&&(l.ts||0)>=((r&&r.ts)||0))?l:(r||{});return {add:c.add||[],del:c.del||{},mov:c.mov||{},sect:c.sect||{},ven:c.ven||{},ts:c.ts||0};}
 function allPins(){var c=cfgGet();return PINS_BASE.concat(c.add.map(function(a){return {n:a.n,x:a.x,y:a.y,manual:false,added:true};})).map(function(p){var m=c.mov[p.n];return m?Object.assign({},p,{x:m.x,y:m.y}):p;});}
 function applyCfg(){var c=cfgGet();PINS=allPins().filter(function(p){return !c.del[p.n];});}
 function cfgSave(c){c.ts=Date.now();S.settings.cfgLoc=c;S.queue=S.queue.filter(function(q){return q.action!=="cfgSave";});S.queue.push({action:"cfgSave",cfg:c});save();applyCfg();flush(function(){refreshView();});}
@@ -2786,8 +2786,8 @@ function legend(){return '<div class="leg"><span><i class="dot" style="backgroun
 function vPlano(v){
  var cnt={rojo:0,ambar:0,verde:0,gris:0};PINS.forEach(function(p){cnt[estadoP(p.n)]++;});
  var m=MESES[new Date().getMonth()];
- var lista=PINS.map(function(p){var e=estadoP(p.n),c=lastCtrl(p.n);return '<div class="it" data-go="'+p.n+'"><span class="n" style="background:var(--'+({rojo:"bad",ambar:"warn",verde:"ok",gris:"gris"}[e])+')">'+p.n+'</span><div style="flex:1"><div><b>Matafuego '+p.n+'</b>'+(p.manual?' <span class="mut">(manual)</span>':"")+'</div><div class="mut">'+esc(sect(p.n))+capShort(p.n)+' · '+(c?"último control "+fmt(c.ts):"sin controles")+'</div></div><span class="badge b-'+e+'">'+({rojo:"Desvío",ambar:"En curso",verde:"OK",gris:"Pendiente"}[e])+'</span></div>';}).join("");
- v.innerHTML='<div class="card"><h2>Plano del depósito · '+m+' '+new Date().getFullYear()+'</h2><div class="mut">Tocá un matafuego para abrir su control. Los que tienen desvío quedan en rojo hasta que el PDA se cierre en el Registro Central.</div>'+legend()
+ var lista=PINS.map(function(p){var e=estadoP(p.n),c=lastCtrl(p.n);return '<div class="it" data-go="'+p.n+'"><span class="n" style="background:var(--'+({rojo:"bad",ambar:"warn",verde:"ok",gris:"gris"}[e])+')">'+p.n+'</span><div style="flex:1"><div><b>Matafuego '+p.n+'</b>'+(p.manual?' <span class="mut">(manual)</span>':"")+'</div><div class="mut">'+esc(sect(p.n))+capShort(p.n)+venShort(p.n)+' · '+(c?"último control "+fmt(c.ts):"sin controles")+'</div></div><span class="badge b-'+e+'">'+({rojo:"Desvío",ambar:"En curso",verde:"OK",gris:"Pendiente"}[e])+'</span></div>';}).join("");
+ v.innerHTML='<div class="card"><h2>Plano del depósito · '+m+' '+new Date().getFullYear()+'</h2><div class="mut">Tocá un matafuego para abrir su control. Los que tienen desvío quedan en rojo hasta que el PDA se cierre en el Registro Central.</div>'+venBanner()+legend()
  +'<div class="row" style="margin:6px 0"><button data-pact="pgo">＋ Agregar o dar de baja matafuego</button></div>'
  +'<div class="grid2"><div class="plano"><img src="'+IMG+'" alt="Plano del depósito">'+pinsHtml()+'</div><div><div class="row" style="margin-bottom:8px"><span class="badge b-verde">'+cnt.verde+' OK</span><span class="badge b-gris">'+cnt.gris+' pendientes</span><span class="badge b-ambar">'+cnt.ambar+' en curso</span><span class="badge b-rojo">'+cnt.rojo+' con desvío</span></div><div class="lista">'+lista+'</div></div></div></div>'+gestionCard();
 }
@@ -2803,11 +2803,33 @@ function vFicha(n,v){
  var itemsHtml=items.map(function(it,idx){return '<div class="chk" id="chk-'+it.k+'"><div class="t">'+(idx+1)+'. '+it.t+'</div><div class="hint">'+it.hint+'</div><div class="opts" data-item="'+it.k+'"><button data-v="ok">✔ OK</button><button data-v="no">✖ No cumple</button><button data-v="na">N/A</button></div></div>';}).join("");
  var prev=op.length?'<div class="alert" style="margin-bottom:12px"><b>Este matafuego tiene '+op.length+' PDA sin cerrar:</b><ul style="margin:6px 0 0;padding-left:18px">'+op.map(function(x){return "<li>"+esc(x.id)+" — "+esc(x.itemT||itemT(x.item))+" ("+x.estado+(x.vence&&x.vence<iso(new Date())?' · <span class=venc>vencido</span>':'')+")</li>";}).join("")+'</ul></div>':"";
  v.innerHTML='<div class="card"><div class="row" style="justify-content:space-between"><div><div class="mut">MATAFUEGO</div><div style="font-size:34px;font-weight:800;color:var(--navy);line-height:1">Nº '+n+'</div><div>'+''+'<span class="badge b-'+e+'">'+ESTTXT[e]+'</span></div><div class="mut" style="margin-top:4px">'+esc(sect(n))+(c?' · último control '+fmt(c.ts)+' ('+esc(c.resp)+')':' · sin controles registrados')+'</div></div><div class="plano" style="width:200px"><img src="'+IMG+'" alt="">'+pinsHtml(n)+'</div></div></div>'
- +capBlock(n)+'<div class="card" id="fichaBody">'+prev+oplBlock(man)+'<h2>Control quincenal</h2><label>¿Quién controla?</label><select id="resp"><option value="">Elegí tu nombre…</option>'+RESP.map(function(r){return "<option>"+r+"</option>";}).join("")+'</select><input id="otro" placeholder="Nombre y apellido" style="display:none;margin-top:6px"><div style="margin-top:12px">'+itemsHtml+'</div>'
+ +capBlock(n)+venBlock(n)+'<div class="card" id="fichaBody">'+prev+oplBlock(man)+'<h2>Control quincenal</h2><label>¿Quién controla?</label><select id="resp"><option value="">Elegí tu nombre…</option>'+RESP.map(function(r){return "<option>"+r+"</option>";}).join("")+'</select><input id="otro" placeholder="Nombre y apellido" style="display:none;margin-top:6px"><div style="margin-top:12px">'+itemsHtml+'</div>'
  +'<label>Observaciones (qué viste, dónde, cuántos)</label><textarea id="obs" rows="3" placeholder="Opcional si todo está OK. Obligatorio si hay algún No cumple."></textarea><label>Foto del desvío (opcional)</label><input type="file" id="foto" accept="image/*" capture="environment"><div id="fotoPrev" style="margin-top:6px"></div><div class="row" style="margin-top:12px"><button class="pri" id="guardar">Guardar control</button><span class="mut" id="ayuda"></span></div></div><div id="resultado"></div>'+gestionFicha(n);
  updFicha();
 }
 function capOf(n){var p=pinOf(n);return p&&CAPS[p.cap];}
+
+/* ---------- Vencimientos de cada matafuego (carga y prueba hidráulica) ---------- */
+function venOf(n){var v=cfgGet().ven[n];return v||{};}
+function venDias(d){if(!d)return null;var a=new Date(d+"T12:00:00"),h=new Date();h.setHours(12,0,0,0);return Math.round((a-h)/864e5);}
+function venBadge(d,lbl){var k=venDias(d);if(k===null)return '<span class="badge b-gris">'+lbl+': sin dato</span>';
+ var f=d.split("-").reverse().join("/");
+ if(k<0)return '<span class="badge b-rojo">'+lbl+': VENCIDA '+f+'</span>';
+ if(k<=30)return '<span class="badge b-ambar">'+lbl+': vence '+f+' (en '+k+' d)</span>';
+ return '<span class="badge b-verde">'+lbl+': '+f+'</span>';}
+function venShort(n){var v=venOf(n),k=venDias(v.c);if(k===null)return "";return k<0?' · <span class="venc">carga vencida</span>':(k<=30?' · carga vence en '+k+' d':"");}
+function venSave(n,campo,val){var c=cfgGet();c.ven[n]=c.ven[n]||{};if(val)c.ven[n][campo]=val;else delete c.ven[n][campo];c.ts=Date.now();S.settings.cfgLoc=c;S.queue=S.queue.filter(function(q){return q.action!=="cfgSave";});S.queue.push({action:"cfgSave",cfg:c});save();flush(function(){});}
+function venBlock(n){var v=venOf(n);
+ return '<div class="card" id="venCard"><h2 style="margin-bottom:6px">Vencimientos</h2><div class="mut">Leélos de la tarjeta o la oblea del matafuego. Se guardan solos al elegir la fecha.</div>'
+ +'<div class="row" style="margin-top:8px"><div style="flex:1;min-width:150px"><label style="margin:0">Vencimiento de la carga</label><input type="date" data-ven="c" data-n="'+n+'" value="'+esc(v.c||"")+'"></div>'
+ +'<div style="flex:1;min-width:150px"><label style="margin:0">Vencimiento prueba hidráulica</label><input type="date" data-ven="p" data-n="'+n+'" value="'+esc(v.p||"")+'"></div></div>'
+ +'<div id="venEst" style="margin-top:8px">'+venBadge(v.c,"Carga")+' '+venBadge(v.p,"Prueba hidráulica")+'</div></div>';}
+function venBanner(){var vc=0,pr=0,sd=0;PINS.forEach(function(p){var v=venOf(p.n);[v.c,v.p].forEach(function(d){var k=venDias(d);if(k===null)return;if(k<0)vc++;else if(k<=30)pr++;});if(venDias(v.c)===null)sd++;});
+ if(!vc&&!pr&&!sd)return "";
+ return '<div class="'+(vc?'alert':'warn')+'" style="margin:8px 0">'+(vc?'<b>'+vc+' vencimiento'+(vc>1?'s':'')+' vencido'+(vc>1?'s':'')+'.</b> ':'')+(pr?pr+' por vencer en los próximos 30 días. ':'')+(sd?sd+' matafuego'+(sd>1?'s':'')+' sin fecha de vencimiento cargada (se carga en cada ficha o en <b>Datos</b>).':'')+'</div>';}
+function venTabla(){return '<div class="card"><h2>Vencimientos de los matafuegos</h2><div class="mut">Cargá la fecha de vencimiento de la carga y de la prueba hidráulica de cada matafuego. Se guardan solas y se sincronizan con el Registro Central.</div><div style="overflow:auto"><table><thead><tr><th>Nº</th><th>Sector</th><th>Carga</th><th>Prueba hidráulica</th></tr></thead><tbody>'
+ +PINS.map(function(p){var v=venOf(p.n);return '<tr><td><b>'+p.n+'</b></td><td>'+esc(sect(p.n))+'</td><td><input type="date" data-ven="c" data-n="'+p.n+'" value="'+esc(v.c||"")+'"></td><td><input type="date" data-ven="p" data-n="'+p.n+'" value="'+esc(v.p||"")+'"></td></tr>';}).join("")+'</tbody></table></div></div>';}
+document.addEventListener("change",function(e){var t=e.target;if(!t.dataset||!t.dataset.ven)return;var n=+t.dataset.n;venSave(n,t.dataset.ven,t.value);var el=document.getElementById("venEst");if(el){var v=venOf(n);el.innerHTML=venBadge(v.c,"Carga")+" "+venBadge(v.p,"Prueba hidráulica");}toast("Vencimiento guardado");});
 function capShort(n){var c=capOf(n);return c&&c.tn?" · "+c.tn+" t":"";}
 function capBlock(n){var c=capOf(n);if(!c)return "";return '<div class="card"><h2 style="margin-bottom:6px">Capacidad del gato</h2>'+(c.tn?'<div class="okbox" style="margin-bottom:8px"><b>Capacidad máxima: '+c.tn+' toneladas</b> ('+c.t+')</div><div class="mut">En el punto “Capacidad rotulada” verificá que la chapa del gato diga esto.</div>':'<div class="warn" style="margin-bottom:8px"><b>Capacidad sin dato.</b> Leé la chapa del gato y pasásela a Seguridad e Higiene para cargarla.</div>')+'</div>';}
 function oplBlock(man){
@@ -2961,7 +2983,7 @@ function vOpl(v){
 }
 function vDatos(v){
  var sec=PINS.map(function(p){return '<div class="row" style="margin-bottom:4px"><b style="width:70px">Nº '+p.n+(p.manual?" (M)":"")+'</b><input data-sect="'+p.n+'" value="'+esc(sect(p.n))+'" style="flex:1;min-width:200px"></div>';}).join("");
- v.innerHTML='<div class="card"><h2>Conexión con el Registro Central de PDA</h2><div class="mut">La app guarda los controles y los PDA en el Registro Central (planilla de Drive) y los lee de ahí: todos los celulares ven lo mismo.</div>'
+ v.innerHTML=venTabla()+'<div class="card"><h2>Conexión con el Registro Central de PDA</h2><div class="mut">La app guarda los controles y los PDA en el Registro Central (planilla de Drive) y los lee de ahí: todos los celulares ven lo mismo.</div>'
  +'<label>Dirección del servidor (la que termina en /exec)</label><input id="url" value="'+esc(S.settings.url||"")+'" placeholder="https://script.google.com/macros/s/…/exec">'
  +'<label>Clave</label><input id="clave" type="password" value="'+esc(S.settings.clave||"")+'" placeholder="La clave que te pasó Seguridad e Higiene">'
  +'<div class="row" style="margin-top:10px"><button class="pri" data-act="conn">Guardar y sincronizar</button>'+(S.cache.url?'<a class="btn" href="'+esc(S.cache.url)+'" target="_blank" rel="noopener">Abrir Registro Central</a>':'')+'</div>'
