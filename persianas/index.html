@@ -2523,7 +2523,7 @@ function flush(cb){
   syncGet(function(){refreshView();flush(cb);});
  }).catch(function(e){ST.busy=false;ST.err="No se pudo enviar: "+e.message+". Queda en cola.";if(cb)cb(false);refreshView();});
 }
-function refreshView(){var r=route[0];nav();alerta();if(r==="plano")vPlano($("#view"));else if(r==="pda")vPda($("#view"));else if(r==="crono")vCrono($("#view"));else if(r==="ruta")rutaUpdate();else if(r==="datos")vDatos($("#view"));}
+function refreshView(){var r=route[0];nav();alerta();if(r==="plano")vPlano($("#view"));else if(r==="pda")vPda($("#view"));else if(r==="crono")vCrono($("#view"));else if(r==="hist")vHist($("#view"));else if(r==="ruta")rutaUpdate();else if(r==="datos")vDatos($("#view"));}
 
 /* ---------- QR ---------- */
 function qrSvg(text){var q=qrcode(0,"M");q.addData(text);q.make();var n=q.getModuleCount(),m=4,sz=n+m*2,p="";for(var r=0;r<n;r++)for(var c=0;c<n;c++)if(q.isDark(r,c))p+="M"+(c+m)+" "+(r+m)+"h1v1h-1z";return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+sz+' '+sz+'" shape-rendering="crispEdges"><rect width="'+sz+'" height="'+sz+'" fill="#fff"/><path d="'+p+'" fill="#000"/></svg>';}
@@ -2734,7 +2734,7 @@ function simTick(now){
 var route=["plano"];
 function nav(){
  var cur=route[0];
- var tabs=[["#/","plano","Plano"],["#/ruta","ruta","Recorrido"],["#/crono","crono","Cronograma"],["#/pda","pda","PDA"],["#/qr","qr","Etiquetas QR"],["#/opl","opl","OPL"],["#/datos","datos","Datos"]];
+ var tabs=[["#/","plano","Plano"],["#/ruta","ruta","Recorrido"],["#/crono","crono","Cronograma"],["#/hist","hist","Historial"],["#/pda","pda","PDA"],["#/qr","qr","Etiquetas QR"],["#/opl","opl","OPL"],["#/datos","datos","Datos"]];
  var nopen=allPda().filter(function(p){return p.estado!=="Cerrado";}).length;
  $("#nav").innerHTML=tabs.map(function(t){var on=(cur===t[1])||(cur==="p"&&t[1]==="plano");return '<a href="'+t[0]+'" class="'+(on?"on":"")+'">'+t[2]+(t[1]==="pda"&&nopen?" ("+nopen+")":"")+'</a>';}).join("");
 }
@@ -2749,6 +2749,7 @@ function render(){
  else if(route[0]==="pda")vPda(v);
  else if(route[0]==="ruta")vRuta(v);
  else if(route[0]==="crono")vCrono(v);
+ else if(route[0]==="hist")vHist(v);
  else if(route[0]==="qr")vQr(v);
  else if(route[0]==="opl")vOpl(v);
  else if(route[0]==="datos")vDatos(v);
@@ -2830,6 +2831,25 @@ function pdaSheet(id){
  $("#printHost").innerHTML='<div class="sheet pdaS"><div class="bar"></div><h1>Plan de acción · '+esc(p.id)+'</h1><div class="mut" style="margin-bottom:10px">Beccacece Hnos. S.A. · Seguridad e Higiene · '+esc(p.origen||"Control mensual de persianas (DPO 3.7)")+'</div><table><tr><td>Fecha de alta</td><td>'+fmt(p.alta)+'</td></tr><tr><td>Persiana / ubicación</td><td>Nº '+p.n+(isMan(p.n)?" (manual)":"")+' · '+esc(sect(p.n))+'</td></tr><tr><td>Punto del check</td><td>'+esc(p.itemT||itemT(p.item))+'</td></tr><tr><td>Desvío detectado</td><td>'+esc(p.desvio)+'</td></tr><tr><td>Acción a realizar</td><td>'+esc(p.accion)+'</td></tr><tr><td>Responsable</td><td>'+esc(p.resp)+'</td></tr><tr><td>Fecha límite</td><td>'+fmt(p.vence)+'</td></tr><tr><td>Estado</td><td>'+p.estado+'</td></tr><tr><td>Evidencia de cierre</td><td>'+esc(p.evid||"")+'<br><br><br></td></tr></table><div class="sig"><div>Responsable del PDA</div><div>Seguridad e Higiene</div><div>Jefe que autoriza</div></div></div>';
  document.body.className="print-pda";setTimeout(function(){window.print();},50);
 }
+function vHist(v){
+ var all=allCtrl().slice().sort(function(a,b){return b.ts-a.ts;});
+ var meses=[];all.forEach(function(c){var r=refOf(c.ts);if(meses.indexOf(r)<0)meses.push(r);});
+ var sel=window.HIST_MES||"";
+ var lst=all.filter(function(c){return !sel||refOf(c.ts)===sel;});
+ var pd_=allPda();
+ var rows=lst.map(function(c){
+  var nos=[];try{Object.keys(c.items||{}).forEach(function(k){if(c.items[k]==="no")nos.push(k);});}catch(_){}
+  var tx=nos.map(function(k){var it=ITEMS.concat(typeof TALLER!=="undefined"?TALLER:[]).filter(function(x){return x.k===k;})[0];return it?it.t:k;});
+  var pp=pd_.filter(function(p){return p.n==c.n&&p.ts&&Math.abs(p.ts-c.ts)<864e5*2;}).length;
+  return '<tr data-go="'+c.n+'" style="cursor:pointer"><td>'+fmt(c.ts)+'</td><td><b>'+c.n+'</b></td><td>'+esc(c.resp||"")+'</td><td>'+(nos.length?'<span class="badge b-rojo">'+nos.length+' desvío'+(nos.length>1?'s':'')+'</span> '+esc(tx.join("; ")):'<span class="badge b-verde">Sin desvíos</span>')+(c.pend?' <span class="badge b-ambar">Pendiente de envío</span>':'')+'</td><td>'+esc(c.obs||"")+'</td></tr>';
+ }).join("");
+ v.innerHTML='<div class="card"><h2>Historial de controles</h2><div class="mut">Todos los controles registrados (de este y de los demás celulares), del más nuevo al más viejo. Tocá una fila para abrir la ficha.</div>'
+  +'<div class="row noprint" style="margin:8px 0"><label style="margin:0">Mes</label><select id="histMes"><option value="">Todos ('+all.length+')</option>'+meses.map(function(r){return '<option value="'+r+'"'+(r===sel?' selected':'')+'>'+r.slice(5)+'/'+r.slice(0,4)+'</option>';}).join("")+'</select><button data-act="histsync">⟳ Actualizar desde el Registro Central</button></div>'
+  +(lst.length?'<div style="overflow:auto"><table><thead><tr><th>Fecha</th><th>Nº</th><th>Controló</th><th>Resultado</th><th>Observaciones</th></tr></thead><tbody>'+rows+'</tbody></table></div>':'<div class="warn">No hay controles registrados todavía. Si ya controlaste, entrá a la solapa <b>Datos</b> y revisá la conexión con el Registro Central y los envíos pendientes ("En cola").</div>')
+  +'</div>';
+ var hs=document.getElementById("histMes");if(hs)hs.onchange=function(){window.HIST_MES=hs.value;vHist(v);};
+}
+document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest('[data-act="histsync"]');if(!b)return;b.textContent="Actualizando…";flush(function(){syncGet(function(ok){toast(ok?"Actualizado":"No se pudo conectar");refreshView();});});});
 function vCrono(v){
  var list=crono().slice().sort(function(a,b){return a.fecha.localeCompare(b.fecha);});
  var today=new Date();today.setHours(0,0,0,0);var lead=+S.settings.lead;if(isNaN(lead))lead=2;
