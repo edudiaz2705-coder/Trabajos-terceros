@@ -2488,8 +2488,8 @@ function itemCrit(k){var i=ITEMS.concat(TALLER,TALLER_OLD).filter(function(x){re
 /* ---------- datos (vienen del Registro Central) ---------- */
 function allCtrl(){
  var seen={},out=[];
- S.cache.ctrl.forEach(function(c){seen[c.id]=1;out.push({id:c.id,n:c.n,ts:new Date(c.fecha+"T"+(c.hora||"12:00")).getTime(),resp:c.resp,items:c.items,obs:c.obs});});
- S.queue.forEach(function(q){if(q.action==="control"&&!seen[q.ctrl.id])out.push({id:q.ctrl.id,n:q.ctrl.n,ts:q.ctrl.ts,resp:q.ctrl.resp,items:q.ctrl.items,obs:q.ctrl.obs,pend:true});});
+ S.cache.ctrl.forEach(function(c){seen[c.id]=1;out.push({id:c.id,n:c.n,ts:new Date(c.fecha+"T"+(c.hora||"12:00")).getTime(),resp:c.resp,items:c.items,obs:c.obs,foto:c.foto});});
+ S.queue.forEach(function(q){if(q.action==="control"&&!seen[q.ctrl.id])out.push({id:q.ctrl.id,n:q.ctrl.n,ts:q.ctrl.ts,resp:q.ctrl.resp,items:q.ctrl.items,obs:q.ctrl.obs,foto:q.ctrl.foto,pend:true});});
  return out;
 }
 function ctrlOf(n){return allCtrl().filter(function(c){return c.n==n;}).sort(function(a,b){return b.ts-a.ts;});}
@@ -2850,6 +2850,14 @@ function pdaSheet(id){
  $("#printHost").innerHTML='<div class="sheet pdaS"><div class="bar"></div><h1>Plan de acción · '+esc(p.id)+'</h1><div class="mut" style="margin-bottom:10px">Beccacece Hnos. S.A. · Seguridad e Higiene · '+esc(p.origen||"Control mensual de racks (DPO 3.7)")+'</div><table><tr><td>Fecha de alta</td><td>'+fmt(p.alta)+'</td></tr><tr><td>Rack / ubicación</td><td>Nº '+p.n+(isMan(p.n)?" ":"")+' · '+esc(sect(p.n))+'</td></tr><tr><td>Punto del check</td><td>'+esc(p.itemT||itemT(p.item))+'</td></tr><tr><td>Desvío detectado</td><td>'+esc(p.desvio)+'</td></tr><tr><td>Acción a realizar</td><td>'+esc(p.accion)+'</td></tr><tr><td>Responsable</td><td>'+esc(p.resp)+'</td></tr><tr><td>Fecha límite</td><td>'+fmt(p.vence)+'</td></tr><tr><td>Estado</td><td>'+p.estado+'</td></tr><tr><td>Evidencia de cierre</td><td>'+esc(p.evid||"")+'<br><br><br></td></tr></table><div class="sig"><div>Responsable del PDA</div><div>Seguridad e Higiene</div><div>Jefe que autoriza</div></div></div>';
  document.body.className="print-pda";setTimeout(function(){window.print();},50);
 }
+function evid_(c,pd_){
+ var o=[],d=iso(c.ts);
+ if(c.foto&&/^https?:/.test(c.foto))o.push('<a href="'+esc(c.foto)+'" target="_blank" rel="noopener">📷 Foto del control</a>');
+ else if(c.foto)o.push('📷 Foto en este celular (se sube al enviar)');
+ pd_.forEach(function(p){if(p.n!=c.n)return;var a=p.alta;var ad=(typeof a==="number")?iso(a):String(a||"").slice(0,10);if(ad!==d)return;
+  o.push('<b>'+esc(p.id)+'</b>'+(p.estado?' ('+esc(p.estado)+')':'')+(p.foto&&/^https?:/.test(p.foto)?' · <a href="'+esc(p.foto)+'" target="_blank" rel="noopener">Foto del desvío</a>':' · sin foto')+(p.fotoCierre?' · <a href="'+esc(p.fotoCierre)+'" target="_blank" rel="noopener">Foto del cierre</a>':''));});
+ return o.length?o.join('<br>'):'<span class="mut">Sin foto</span>';
+}
 function vHist(v){
  var all=allCtrl().slice().sort(function(a,b){return b.ts-a.ts;});
  var meses=[];all.forEach(function(c){var r=refOf(c.ts);if(meses.indexOf(r)<0)meses.push(r);});
@@ -2860,11 +2868,11 @@ function vHist(v){
   var nos=[];try{Object.keys(c.items||{}).forEach(function(k){if(c.items[k]==="no")nos.push(k);});}catch(_){}
   var tx=nos.map(function(k){var it=ITEMS.concat(typeof TALLER!=="undefined"?TALLER:[]).filter(function(x){return x.k===k;})[0];return it?it.t:k;});
   var pp=pd_.filter(function(p){return p.n==c.n&&p.ts&&Math.abs(p.ts-c.ts)<864e5*2;}).length;
-  return '<tr data-go="'+c.n+'" style="cursor:pointer"><td>'+fmt(c.ts)+'</td><td><b>'+c.n+'</b></td><td>'+esc(c.resp||"")+'</td><td>'+(nos.length?'<span class="badge b-rojo">'+nos.length+' desvío'+(nos.length>1?'s':'')+'</span> '+esc(tx.join("; ")):'<span class="badge b-verde">Sin desvíos</span>')+(c.pend?' <span class="badge b-ambar">Pendiente de envío</span>':'')+'</td><td>'+esc(c.obs||"")+'</td></tr>';
+  return '<tr data-go="'+c.n+'" style="cursor:pointer"><td>'+fmt(c.ts)+'</td><td><b>'+c.n+'</b></td><td>'+esc(c.resp||"")+'</td><td>'+(nos.length?'<span class="badge b-rojo">'+nos.length+' desvío'+(nos.length>1?'s':'')+'</span> '+esc(tx.join("; ")):'<span class="badge b-verde">Sin desvíos</span>')+(c.pend?' <span class="badge b-ambar">Pendiente de envío</span>':'')+'</td><td>'+esc(c.obs||"")+'</td><td data-nogo="1">'+evid_(c,pd_)+'</td></tr>';
  }).join("");
  v.innerHTML='<div class="card"><h2>Historial de controles</h2><div class="mut">Todos los controles registrados (de este y de los demás celulares), del más nuevo al más viejo. Tocá una fila para abrir la ficha.</div>'
   +'<div class="row noprint" style="margin:8px 0"><label style="margin:0">Mes</label><select id="histMes"><option value="">Todos ('+all.length+')</option>'+meses.map(function(r){return '<option value="'+r+'"'+(r===sel?' selected':'')+'>'+r.slice(5)+'/'+r.slice(0,4)+'</option>';}).join("")+'</select><button data-act="histsync">⟳ Actualizar desde el Registro Central</button></div>'
-  +(lst.length?'<div style="overflow:auto"><table><thead><tr><th>Fecha</th><th>Nº</th><th>Controló</th><th>Resultado</th><th>Observaciones</th></tr></thead><tbody>'+rows+'</tbody></table></div>':'<div class="warn">No hay controles registrados todavía. Si ya controlaste, entrá a la solapa <b>Datos</b> y revisá la conexión con el Registro Central y los envíos pendientes ("En cola").</div>')
+  +(lst.length?'<div style="overflow:auto"><table><thead><tr><th>Fecha</th><th>Nº</th><th>Controló</th><th>Resultado</th><th>Observaciones</th><th>Evidencia</th></tr></thead><tbody>'+rows+'</tbody></table></div>':'<div class="warn">No hay controles registrados todavía. Si ya controlaste, entrá a la solapa <b>Datos</b> y revisá la conexión con el Registro Central y los envíos pendientes ("En cola").</div>')
   +'</div>';
  var hs=document.getElementById("histMes");if(hs)hs.onchange=function(){window.HIST_MES=hs.value;vHist(v);};
 }
@@ -2961,7 +2969,7 @@ function vDatos(v){
 document.addEventListener("click",function(e){
  var t=e.target;
  if(R.setpos){var pl=t.closest("#rPlano");if(pl){var r=pl.getBoundingClientRect();S.pos={x:+((e.clientX-r.left)/r.width*100).toFixed(2),y:+((e.clientY-r.top)/r.height*100).toFixed(2),ts:Date.now(),src:"manual"};R.setpos=false;R.key="";save();rutaUpdate();toast("Ubicación marcada");return;}}
- var go=t.closest("[data-go]");if(go){location.hash="#/p/"+go.dataset.go;return;}
+ if(t.closest("[data-nogo]"))return;var go=t.closest("[data-go]");if(go){location.hash="#/p/"+go.dataset.go;return;}
  var hh=t.closest("[data-hash]");if(hh){location.hash=hh.dataset.hash;return;}
  var opt=t.closest(".opts button");if(opt&&F){F.items[opt.parentNode.dataset.item]=opt.dataset.v;updFicha();return;}
  if(t.id==="guardar"){guardarControl();return;}
