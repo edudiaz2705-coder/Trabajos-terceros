@@ -2490,7 +2490,7 @@ function pinOf(n){return PINS.filter(function(p){return p.n==n;})[0]||allPins().
 function isMan(n){var p=pinOf(n);return !!(p&&p.manual);}
 function sect(n){var c=cfgGet();if(c.sect[n]!=null)return c.sect[n];var s=S.settings.sect[n];if(s!=null)return s;var a=c.add.filter(function(x){return x.n==n;})[0];if(a&&a.s!=null)return a.s;return SECT_DEF[n]||"";}
 function itemsFor(n){if(n===TALLER_N)return TALLER;return ITEMS.filter(function(i){return !isMan(n)||i.man;});}
-function itemT(k){var i=ITEMS.concat(TALLER).filter(function(x){return x.k===k;})[0];return i?i.t:k;}
+function itemT(k){var i=ITEMS.concat(TALLER).filter(function(x){return x.k===k;})[0];return i?i.t:(k==="plano"?"Cambio en el plano":k);}
 function itemCrit(k){var i=ITEMS.concat(TALLER).filter(function(x){return x.k===k;})[0];return !!(i&&i.crit);}
 
 /* ---------- datos (vienen del Registro Central) ---------- */
@@ -2814,6 +2814,32 @@ function vFicha(n,v){
  updFicha();
 }
 function capOf(n){var p=pinOf(n);return p&&CAPS[p.cap];}
+function nomP(n){return (typeof labL==="function")?labL(n):"Nicho de manguera "+n;}
+
+/* ---------- Captura del plano cuando se agrega o se da de baja un punto ---------- */
+var ESTCOL={rojo:"#c0392b",ambar:"#e0a100",verde:"#2e9e4f",gris:"#8a94a6"};
+function snapPlano(tipo,nom,px,py,ghost){
+ var pins=PINS.map(function(p){return {n:p.n,x:p.x,y:p.y,e:estadoP(p.n),t:(typeof lab==="function")?lab(p.n):String(p.n)};});
+ return new Promise(function(res){var im=new Image();im.onload=function(){
+  var W=1400,H=Math.round(W*im.naturalHeight/im.naturalWidth),cv=document.createElement("canvas");cv.width=W;cv.height=H+70;var g=cv.getContext("2d");
+  g.fillStyle="#fff";g.fillRect(0,0,W,H+70);g.drawImage(im,0,0,W,H);
+  var r=W*0.0125;g.textAlign="center";g.textBaseline="middle";
+  pins.forEach(function(p){var x=p.x/100*W,y=p.y/100*H;g.beginPath();g.arc(x,y,r,0,7);g.fillStyle=ESTCOL[p.e];g.fill();g.lineWidth=2;g.strokeStyle="#fff";g.stroke();g.fillStyle="#fff";g.font="bold "+Math.round(r*(p.t.length>3?.8:1.05))+"px sans-serif";g.fillText(p.t,x,y+1);});
+  var X=px/100*W,Y=py/100*H,col=tipo==="alta"?"#1f9d55":"#d62d20";
+  if(ghost){g.beginPath();g.arc(X,Y,r,0,7);g.fillStyle="rgba(120,120,120,.55)";g.fill();g.strokeStyle="#d62d20";g.lineWidth=4;g.beginPath();g.moveTo(X-r,Y-r);g.lineTo(X+r,Y+r);g.moveTo(X+r,Y-r);g.lineTo(X-r,Y+r);g.stroke();}
+  g.lineWidth=6;g.strokeStyle=col;g.beginPath();g.arc(X,Y,r*2.4,0,7);g.stroke();
+  var lbl=(tipo==="alta"?"NUEVO: ":"BAJA: ")+nom;g.font="bold 26px sans-serif";var tw=g.measureText(lbl).width+24,bx=Math.min(Math.max(X-tw/2,6),W-tw-6),by=Y-r*2.4-44<6?Y+r*2.4+8:Y-r*2.4-44;
+  g.fillStyle=col;g.fillRect(bx,by,tw,36);g.fillStyle="#fff";g.textAlign="left";g.fillText(lbl,bx+12,by+19);
+  g.fillStyle="#1b2a52";g.fillRect(0,H,W,70);g.fillStyle="#fff";g.font="24px sans-serif";g.textAlign="left";
+  g.fillText("Beccacece Hnos. S.A. · Seguridad e Higiene · Plano actualizado el "+new Date().toLocaleDateString("es-AR")+" "+new Date().toLocaleTimeString("es-AR",{hour:"2-digit",minute:"2-digit"}),16,H+35);
+  res(cv.toDataURL("image/jpeg",.78));};im.onerror=function(){res(null);};im.src=IMG;});
+}
+function planoCambio(tipo,n,sector,motivo,px,py){
+ var rs=window.__rs||"",nom=nomP(n);
+ snapPlano(tipo,nom,px,py,tipo==="baja").then(function(foto){
+  S.queue.push({action:"planoCambio",cambio:{id:"P"+Date.now()+"-"+n,ts:Date.now(),tipo:tipo,n:n,nom:nom,sector:sector,motivo:motivo||"",resp:rs,foto:foto}});save();flush(function(){});});
+}
+function selResp(){return '<label>¿Quién hace el cambio?</label><select id="pf_r">'+RESP.filter(function(r){return r!=="Otro";}).map(function(r){return "<option>"+r+"</option>";}).join("")+'</select>';}
 function capShort(n){var c=capOf(n);return c&&c.tn?" · "+c.tn+" t":"";}
 function capBlock(n){var c=capOf(n);if(!c)return "";return '<div class="card"><h2 style="margin-bottom:6px">Capacidad del gato</h2>'+(c.tn?'<div class="okbox" style="margin-bottom:8px"><b>Capacidad máxima: '+c.tn+' toneladas</b> ('+c.t+')</div><div class="mut">En el punto “Capacidad rotulada” verificá que la chapa del gato diga esto.</div>':'<div class="warn" style="margin-bottom:8px"><b>Capacidad sin dato.</b> Leé la chapa del gato y pasásela a Seguridad e Higiene para cargarla.</div>')+'</div>';}
 function oplBlock(man){
@@ -2853,7 +2879,7 @@ function vPda(v){
  shown.forEach(function(p){
   var cls=p.estado==="Cerrado"?"cer":(p.estado==="En curso"?"ambar":""),venc=p.estado!=="Cerrado"&&p.vence&&p.vence<hoy,dis=p.prov?" disabled":"";
   html+='<div class="pda '+cls+'"><div class="h"><span>'+esc(p.id)+' · Nicho de manguera '+p.n+' · '+esc(p.itemT||itemT(p.item))+'</span><span>'+p.estado+(p.reinc?' · persiste ×'+p.reinc:"")+'</span></div><div class="mut">'+esc(sect(p.n))+' · alta '+fmt(p.alta)+' · vence <span class="'+(venc?"venc":"")+'">'+fmt(p.vence)+(venc?" (VENCIDO)":"")+'</span></div><p style="margin:8px 0 4px"><b>Desvío:</b> '+esc(p.desvio)+'</p><p style="margin:4px 0"><b>Acción:</b> '+esc(p.accion)+'</p>'
-  +(p.foto?'<a href="'+esc(p.foto)+'" target="_blank" rel="noopener">Ver foto del desvío</a> ':"")+(p.fotoCierre?'<a href="'+esc(p.fotoCierre)+'" target="_blank" rel="noopener">Ver foto del cierre</a>':"")
+  +(p.foto?'<a href="'+esc(p.foto)+'" target="_blank" rel="noopener">'+(p.item==="plano"?"Ver captura del plano":"Ver foto del desvío")+'</a> ':"")+(p.fotoCierre?'<a href="'+esc(p.fotoCierre)+'" target="_blank" rel="noopener">Ver foto del cierre</a>':"")
   +'<div class="row" style="margin-top:8px"><div style="flex:1;min-width:150px"><label style="margin:0">Responsable</label><input data-pf="'+esc(p.id)+'|resp" value="'+esc(p.resp)+'"'+dis+'></div><div style="min-width:150px"><label style="margin:0">Vence</label><input type="date" data-pf="'+esc(p.id)+'|vence" value="'+esc(p.vence)+'"'+dis+'></div><div style="min-width:130px"><label style="margin:0">Estado</label><select data-pf="'+esc(p.id)+'|estado"'+dis+'>'+["Abierto","En curso","Cerrado"].map(function(s){return "<option"+(s===p.estado?" selected":"")+">"+s+"</option>";}).join("")+'</select></div></div>'
   +'<label>Evidencia de cierre / comentario</label><textarea rows="2" data-pf="'+esc(p.id)+'|evid" placeholder="Qué se hizo, quién y cuándo"'+dis+'>'+esc(p.evid||"")+'</textarea><div class="row" style="margin-top:6px"><input type="file" accept="image/*" data-foto="'+esc(p.id)+'" style="max-width:260px"'+dis+'><span style="flex:1"></span>'+(p.prov?'<span class="mut">enviándose…</span>':'<button data-print="'+esc(p.id)+'">Imprimir hoja de PDA</button>')+'</div></div>';
  });
@@ -3003,7 +3029,7 @@ document.addEventListener("click",function(e){
  var t=e.target;
  if(R.place){var pl=t.closest(".plano");if(pl&&!t.closest("[data-pact]")){var im=pl.querySelector("img")||pl,r=im.getBoundingClientRect();var x=+((e.clientX-r.left)/r.width*100).toFixed(1),y=+((e.clientY-r.top)/r.height*100).toFixed(1);e.stopPropagation();e.preventDefault();
    if(x<0||x>100||y<0||y>100)return;
-   if(R.place.mode==="add"){R.place.x=x;R.place.y=y;pform('<h2>Agregar nicho de manguera</h2><div class="mut">Quedó marcado en el plano. Contá en qué sector está.</div><label>Sector / ubicación</label><input id="pf_s" value="'+esc(nearSect(x,y))+'"><div class="row" style="margin-top:12px"><button class="pri" data-pact="psave">Guardar</button><button data-pact="pcancel">Cancelar</button></div>');}
+   if(R.place.mode==="add"){R.place.x=x;R.place.y=y;pform('<h2>Agregar nicho de manguera</h2><div class="mut">Quedó marcado en el plano. Contá en qué sector está.</div><label>Sector / ubicación</label><input id="pf_s" value="'+esc(nearSect(x,y))+'">'+selResp()+'<div class="row" style="margin-top:12px"><button class="pri" data-pact="psave">Guardar</button><button data-pact="pcancel">Cancelar</button></div>');}
    else{var c0=cfgGet();c0.mov[R.place.n]={x:x,y:y};var n0=R.place.n;R.place=null;cfgSave(c0);toast("Ubicación actualizada");location.hash="#/p/"+n0;}
    return;}}
  var a=t.closest("[data-pact]");if(!a)return;
@@ -3013,9 +3039,9 @@ document.addEventListener("click",function(e){
  else if(act==="pmove"){R.place={mode:"move",n:n};location.hash="#/";toast("Tocá el plano donde está ahora");}
  else if(act==="pgo"){var gg=document.getElementById("gestion");if(gg)gg.scrollIntoView({behavior:"smooth"});}
  else if(act==="pcancel"){R.place=null;pclose();vPlano($("#view"));}
- else if(act==="psave"){var s=(document.getElementById("pf_s").value||"").trim();var nn=nextN();c.add.push({n:nn,x:R.place.x,y:R.place.y,s:s});R.place=null;pclose();cfgSave(c);toast("Agregado: NICHO DE MANGUERA Nº "+nn);location.hash="#/p/"+nn;}
- else if(act==="pbaja"){pform('<h2>Dar de baja el nicho de manguera Nº '+n+'</h2><div class="mut">'+esc(sect(n))+'</div><label>Motivo</label><select id="pf_m"><option>No existe en ese lugar</option><option>Retirado de servicio</option><option>Dado de baja por vencimiento o recarga</option><option>Reemplazado por otro</option><option>Cargado por error</option></select><div class="row" style="margin-top:12px"><button class="pri" data-pact="pbajaok" data-n="'+n+'">Confirmar baja</button><button data-pact="pcancel">Cancelar</button></div>');}
- else if(act==="pbajaok"){var m=document.getElementById("pf_m").value;c.del[n]={f:iso(new Date()),m:m};pclose();cfgSave(c);toast("Dado de baja");location.hash="#/";}
+ else if(act==="psave"){var s=(document.getElementById("pf_s").value||"").trim();var nn=nextN();c.add.push({n:nn,x:R.place.x,y:R.place.y,s:s});window.__rs=(document.getElementById("pf_r")||{}).value;var pxa=R.place.x,pya=R.place.y;R.place=null;pclose();cfgSave(c);planoCambio("alta",nn,s,"",pxa,pya);toast("Agregado: NICHO DE MANGUERA Nº "+nn);location.hash="#/p/"+nn;}
+ else if(act==="pbaja"){pform('<h2>Dar de baja el nicho de manguera Nº '+n+'</h2><div class="mut">'+esc(sect(n))+'</div><label>Motivo</label><select id="pf_m"><option>No existe en ese lugar</option><option>Retirado de servicio</option><option>Dado de baja por vencimiento o recarga</option><option>Reemplazado por otro</option><option>Cargado por error</option></select>'+selResp()+'<div class="row" style="margin-top:12px"><button class="pri" data-pact="pbajaok" data-n="'+n+'">Confirmar baja</button><button data-pact="pcancel">Cancelar</button></div>');}
+ else if(act==="pbajaok"){var m=document.getElementById("pf_m").value;c.del[n]={f:iso(new Date()),m:m};window.__rs=(document.getElementById("pf_r")||{}).value;var pb=allPins().filter(function(p){return p.n==n;})[0]||{x:50,y:50},sb=sect(n);pclose();cfgSave(c);planoCambio("baja",n,sb,m,pb.x,pb.y);toast("Dado de baja");location.hash="#/";}
  else if(act==="prest"){delete c.del[n];cfgSave(c);toast("Restaurado");location.hash="#/p/"+n;}
 },true);
 
