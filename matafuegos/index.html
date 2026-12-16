@@ -2857,7 +2857,7 @@ function vFicha(n,v){
 function capOf(n){var p=pinOf(n);return p&&CAPS[p.cap];}
 
 /* ---------- Vencimientos de cada matafuego (carga y prueba hidráulica) ---------- */
-var CLASES=["ABC (polvo químico)","BC (polvo químico)","CO2 (B-C)","Agua (A)","Espuma (A-B)","Halotron (A-B-C)","K (cocina)","F-500 · Litio (L)","Otro"],KGS=["1","2.5","3.5","5","6","10","25","Otro"];
+var CLASES=["ABC (polvo químico)","BC (polvo químico)","CO2 (B-C)","Agua (A)","Espuma (A-B)","Halotron (A-B-C)","K (cocina)","L (litio · F-500)","Otro"],KGS=["1","2.5","3.5","5","6","10","25","Otro"];
 function opts(l,v){return '<option value="">Elegir…</option>'+l.map(function(x){return '<option'+(x===v?' selected':'')+'>'+esc(x)+'</option>';}).join("");}
 function claseTxt(n){var v=venOf(n);return v.k?(v.k.split(" ")[0]+(v.kg?" · "+v.kg+" kg":"")):(v.kg?v.kg+" kg":"");}
 function venOf(n){var v=cfgGet().ven[n];return v||{};}
