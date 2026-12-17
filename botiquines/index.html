@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="es-AR"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Botiquines — Beccacece Hnos. S.A.</title>
+<style>
+:root{
+  --navy:#0B2A4A; --teal:#14566B; --gold:#C9A227; --ink:#182029; --muted:#5F6E7D;
+  --line:#DCE3EB; --bg:#EEF1F5; --panel:#FFFFFF;
+  --n4:#B3271E; --n3:#E2691B; --n2:#F4B942; --n1:#FBF0C4; --ok:#EAF3EE; --okink:#1E7A5A;
+  --acc:#0B2A4A;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--ink);font-size:14px;line-height:1.5}
+.app{max-width:1240px;margin:0 auto;padding:0 16px 60px}
+header.top{background:var(--acc);color:#fff;margin:0 -16px 0;padding:20px 20px 0;transition:background .25s}
+.brand{font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold);font-weight:700}
+h1{margin:6px 0 2px;font-size:24px;font-weight:800;letter-spacing:-.2px}
+.sub{color:#C4D3E2;font-size:13px;margin-bottom:14px}
+.sectores{display:flex;gap:6px}
+.sectores button{appearance:none;border:none;cursor:pointer;font-family:inherit;font-size:14px;
+  font-weight:700;padding:11px 22px;border-radius:8px 8px 0 0;background:rgba(255,255,255,.14);
+  color:#DCE6F0;display:flex;align-items:center;gap:9px}
+.sectores button .n{background:rgba(255,255,255,.2);border-radius:20px;padding:1px 9px;font-size:12px}
+.sectores button[aria-selected=true]{background:var(--bg);color:var(--acc)}
+.sectores button[aria-selected=true] .n{background:var(--acc);color:#fff}
+.sectores button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.barra{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;padding:16px 0 12px}
+.vistas{display:flex;gap:4px;background:#E1E7EE;padding:4px;border-radius:9px;flex-wrap:wrap}
+.vistas button{appearance:none;border:none;cursor:pointer;font-family:inherit;font-size:13px;
+  font-weight:700;padding:8px 15px;border-radius:6px;background:transparent;color:var(--muted)}
+.vistas button[aria-selected=true]{background:#fff;color:var(--acc);box-shadow:0 1px 3px rgba(11,42,74,.14)}
+.acciones{display:flex;gap:8px;flex-wrap:wrap}
+.btn{appearance:none;border:1px solid var(--line);background:#fff;color:var(--acc);cursor:pointer;
+  font-family:inherit;font-size:13px;font-weight:700;padding:9px 15px;border-radius:7px;text-decoration:none;
+  display:inline-flex;align-items:center;gap:7px}
+.btn:hover{border-color:var(--acc)}
+.btn.pri{background:var(--acc);color:#fff;border-color:var(--acc)}
+.btn.mini{padding:5px 10px;font-size:12px}
+.btn.del{color:var(--n4);border-color:#E8C6C3}
+.kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-bottom:18px}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px;border-left:5px solid var(--line)}
+.kpi b{display:block;font-size:26px;font-weight:800;line-height:1.1}
+.kpi span{font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.kpi.k4{border-left-color:var(--n4)} .kpi.k4 b{color:var(--n4)}
+.kpi.k3{border-left-color:var(--n3)} .kpi.k3 b{color:var(--n3)}
+.kpi.k2{border-left-color:var(--n2)} .kpi.k2 b{color:#9A6B00}
+.kpi.k1{border-left-color:#E8D48A} .kpi.k1 b{color:#7A6420}
+.kpi.k0{border-left-color:var(--okink)} .kpi.k0 b{color:var(--okink)}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-bottom:18px}
+.panel h2{margin:0 0 4px;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--acc)}
+.panel p.hint{margin:0 0 14px;color:var(--muted);font-size:12.5px}
+.scroll{overflow-x:auto}
+table.matriz{border-collapse:separate;border-spacing:0;width:100%;font-size:12.5px}
+table.matriz th,table.matriz td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:center;white-space:nowrap}
+table.matriz thead th{background:var(--acc);color:#fff;font-size:11px;position:sticky;top:0;z-index:3}
+table.matriz thead th.u{font-size:9.5px;color:var(--gold);font-weight:700;letter-spacing:.04em;
+  text-transform:uppercase;padding-bottom:2px;border-bottom:none}
+table.matriz thead tr.ids th{font-size:13px;font-weight:800;padding-top:0}
+table.matriz th.esq,table.matriz td.pr{text-align:left;position:sticky;left:0;background:#fff;z-index:2;
+  border-right:2px solid var(--line);min-width:190px}
+table.matriz thead th.esq{background:var(--acc);z-index:4}
+table.matriz td.pr b{color:var(--acc)}
+table.matriz td.pr em{display:block;font-style:normal;color:var(--muted);font-size:11px}
+table.matriz tfoot td{background:#F4F7FA;font-weight:700;font-size:12px}
+.cel{border-radius:4px;padding:3px 6px;display:inline-block;min-width:74px}
+.v4{background:var(--n4);color:#fff;font-weight:700}
+.v3{background:var(--n3);color:#fff;font-weight:700}
+.v2{background:var(--n2);color:var(--navy);font-weight:700}
+.v1{background:var(--n1);color:var(--navy);font-weight:700}
+.v0{background:var(--ok);color:var(--okink)}
+.vna{color:#A7B2BE}
+.leyenda{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;font-size:11.5px}
+.leyenda span{padding:4px 10px;border-radius:5px;font-weight:700}
+.alerta-grupo{margin-bottom:16px}
+.alerta-grupo h3{margin:0 0 8px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;
+  display:inline-block;padding:5px 12px;border-radius:6px}
+ul.lista{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+ul.lista li{display:grid;grid-template-columns:88px 1fr 130px 90px;gap:10px;align-items:center;
+  border:1px solid var(--line);border-left:5px solid var(--line);border-radius:8px;padding:9px 12px;background:#fff}
+ul.lista li .id{font-weight:800;color:var(--acc)}
+ul.lista li .loc{color:var(--muted);font-size:12px}
+ul.lista li .f{text-align:right;font-weight:700}
+ul.lista li .d{text-align:right;font-size:12px;color:var(--muted)}
+.vacio{background:var(--ok);border:1px solid #CBE3D6;border-radius:10px;padding:16px 18px;color:#1B5E46}
+.vacio b{color:#12503A}
+.cartel{border:3px solid var(--acc);border-radius:14px;padding:26px 28px;max-width:560px;margin:0 auto;text-align:center}
+.cartel .e{font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.cartel h3{margin:8px 0 4px;font-size:26px;color:var(--acc);line-height:1.15}
+.cartel .baj{color:var(--muted);font-size:14px;margin:0 0 18px}
+.cartel img{width:260px;max-width:76%;display:block;margin:0 auto}
+.cartel .pie{margin-top:16px;border-top:2px solid var(--line);padding-top:12px;font-size:12px;color:var(--muted)}
+.cartel .url{font-size:11px;word-break:break-all;color:var(--muted);margin-top:6px}
+.qr-lado{display:flex;gap:22px;align-items:flex-start;flex-wrap:wrap}
+.qr-lado .txt{flex:1;min-width:260px}
+.man h3{margin:0 0 6px;font-size:16px;color:var(--acc)}
+.man section{border-left:4px solid var(--line);padding:2px 0 2px 16px;margin-bottom:22px}
+.man section.av{border-left-color:var(--gold);background:#FCF7E8;padding:12px 16px;border-radius:0 8px 8px 0}
+.man ul{margin:8px 0 0;padding-left:20px}
+.man li{margin-bottom:7px}
+.man p{margin:4px 0 0;color:var(--muted)}
+.ed-tabla{width:100%;border-collapse:collapse;font-size:13px;margin-bottom:6px}
+.ed-tabla th{text-align:left;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);
+  padding:4px 6px;border-bottom:1px solid var(--line)}
+.ed-tabla td{padding:4px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+input[type=text],input[type=number],input[type=date],textarea{font-family:inherit;font-size:13px;
+  border:1px solid var(--line);border-radius:6px;padding:6px 8px;width:100%;background:#fff;color:var(--ink)}
+input:focus,textarea:focus{outline:2px solid var(--acc);outline-offset:0;border-color:var(--acc)}
+textarea{resize:vertical;min-height:38px}
+.ed-prod{border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-bottom:12px}
+.ed-prod .fila1{display:grid;grid-template-columns:2fr 70px 110px auto;gap:8px;align-items:start}
+.ed-prod .uso{margin-top:8px}
+.ed-fechas{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-top:10px}
+.ed-fechas label{font-size:11px;color:var(--muted);font-weight:700;display:block}
+.ed-barra{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0 18px;
+  padding:12px 14px;background:#F5F8FB;border:1px solid var(--line);border-radius:10px}
+.aviso-guardar{background:#FCF4E2;border:1px solid var(--gold);border-radius:10px;padding:12px 16px;margin-bottom:16px;font-size:13px}
+.fichas-grid{display:grid;gap:16px}
+.ficha{background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px 22px}
+.f-cab{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:3px solid var(--acc);padding-bottom:8px}
+.f-cab .t{font-size:22px;font-weight:800;color:var(--acc);line-height:1.1}
+.f-cab .s{font-size:13px;font-weight:700;color:var(--gold);text-transform:uppercase;letter-spacing:.04em}
+.f-cab .e{font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+.f-num{width:52px;height:52px;border-radius:50%;background:var(--acc);color:#fff;display:flex;
+  align-items:center;justify-content:center;font-size:24px;font-weight:800;flex:0 0 auto}
+.f-meta{display:flex;border:1px solid var(--line);margin:12px 0}
+.f-meta div{flex:1;padding:7px 10px;border-right:1px solid var(--line)}
+.f-meta div:last-child{border-right:none}
+.f-meta b{display:block;font-size:8.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.f-meta span{font-weight:700;color:var(--acc);font-size:13px}
+table.cont{width:100%;border-collapse:collapse;font-size:12px}
+table.cont th{background:var(--acc);color:#fff;font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;padding:6px;text-align:left}
+table.cont td{padding:5px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+table.cont tr:nth-child(even) td{background:#F7F9FB}
+table.cont td.p{font-weight:700;color:var(--acc);width:22%}
+table.cont td.c{text-align:center;white-space:nowrap}
+.f-nota{margin-top:10px;background:#FCF4E2;border:1px solid var(--gold);padding:8px 12px;font-size:12px}
+.f-pie{display:flex;gap:14px;margin-top:14px;align-items:stretch}
+.f-qr{border:2px solid var(--acc);padding:9px;text-align:center;width:150px;flex:0 0 auto}
+.f-qr img{width:100%;display:block}
+.f-qr p{margin:6px 0 0;font-size:8.5px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--acc)}
+.f-reglas{flex:1;border:1px solid var(--line);border-left:5px solid var(--gold);padding:10px 14px}
+.f-reglas h4{margin:0 0 5px;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--acc)}
+.f-reglas ol{margin:0;padding-left:17px;font-size:12px}
+.f-reglas li{margin-bottom:2px}
+.f-reglas .lim{margin:8px 0 0;font-size:11px;color:var(--muted)}
+.f-firma{margin-top:12px;display:flex;justify-content:space-between;font-size:9px;color:var(--muted);
+  border-top:1px solid var(--line);padding-top:6px}
+footer{color:var(--muted);font-size:11.5px;text-align:center;padding:26px 0 0}
+@media screen and (max-width:820px){
+  .kpis{grid-template-columns:repeat(2,1fr)}
+  ul.lista li{grid-template-columns:1fr;gap:2px}
+  ul.lista li .f,ul.lista li .d{text-align:left}
+  .f-pie{flex-direction:column}
+  .f-qr{width:150px}
+  h1{font-size:20px}
+  .ed-prod .fila1{grid-template-columns:1fr}
+}
+@media print{
+  body{background:#fff}
+  header.top,.barra,.kpis,.leyenda,footer,.noprint{display:none!important}
+  .app{max-width:none;padding:0}
+  .panel{border:none;padding:0;margin:0}
+  .panel h2,.panel p.hint{display:none}
+  .ficha{page-break-after:always;page-break-inside:avoid;border:none;border-radius:0;padding:0}
+  .ficha:last-child{page-break-after:auto}
+  .fichas-grid{gap:0}
+  .f-cab .t{font-size:19px} .f-cab .s{font-size:11px}
+  .f-num{width:42px;height:42px;font-size:20px}
+  .f-meta{margin:8px 0}
+  .f-meta div{padding:5px 8px} .f-meta span{font-size:11px}
+  table.cont{font-size:9.5px} table.cont td{padding:3px 5px} table.cont th{padding:4px 5px;font-size:8.5px}
+  .f-nota{font-size:9.5px;padding:6px 9px;margin-top:7px}
+  .f-pie{margin-top:9px;gap:10px}
+  .f-qr{width:34mm;padding:6px} .f-qr p{font-size:7px}
+  .f-reglas{padding:7px 11px} .f-reglas ol{font-size:9.5px} .f-reglas .lim{font-size:8.5px;margin-top:6px}
+  .f-firma{margin-top:8px;font-size:8px}
+  .man section{page-break-inside:avoid}
+  .qr-lado{display:none!important}
+  .cartel{page-break-inside:avoid;border-width:4px;max-width:none;margin:0;padding:34px 30px}
+  .cartel h3{font-size:32px} .cartel img{width:320px}
+}
+.volver{margin:6px 0 0}
+.volver a{color:var(--gold);font-size:12px;font-weight:700;text-decoration:none;margin-right:12px}
+.volver a:hover{text-decoration:underline}
+@media print{.volver{display:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <div class="brand">Beccacece Hnos. S.A. · Seguridad e Higiene</div>
+    <div class="volver"><a href="../seguimientos/" title="Volver a todos los seguimientos">&lsaquo; Seguimientos</a><a href="../seguimientos/#raci">RACI e instructivo</a></div>
+    <h1>Control de botiquines</h1>
+    <div class="sub" id="subtitulo"></div>
+    <div class="sectores" role="tablist" id="sectores"></div>
+  </header>
+
+  <div class="barra">
+    <div class="vistas" role="tablist" id="vistas">
+      <button role="tab" data-vista="matriz" aria-selected="true">Matriz</button>
+      <button role="tab" data-vista="alertas" aria-selected="false">Alertas</button>
+      <button role="tab" data-vista="fichas" aria-selected="false">Fichas</button>
+      <button role="tab" data-vista="manual" aria-selected="false">Manual</button>
+      <button role="tab" data-vista="qr" aria-selected="false">QR</button>
+      <button role="tab" data-vista="editar" aria-selected="false">Editar</button>
+    </div>
+    <div class="acciones">
+      <a class="btn" id="linkCap" target="_blank" rel="noopener">Abrir capacitación</a>
+      <button class="btn pri" id="btnImprimir">Imprimir fichas</button>
+    </div>
+  </div>
+
+  <div class="kpis" id="kpis"></div>
+  <div id="contenido"></div>
+
+  <footer>
+    Planilla FS-19 · Relevamiento <span id="rel"></span> · Los vencimientos por mes se cuentan
+    al último día del mes · Actualizado al <span id="hoy"></span>
+  </footer>
+</div>
+
+<script id="datos">const DATA = {"sectores":[{"clave":"deposito","nombre":"Depósito","detalle":"9 botiquines fijos · planilla FS-19","prefijo":"OF","acc":"#0B2A4A","control":"Semanal · lunes","nota":"","unidades":[{"id":"OF-1","num":1,"titulo":"Botiquín 1","sub":"Garita de seguridad","resp":"Guillermo Giraudo"},{"id":"OF-2","num":2,"titulo":"Botiquín 2","sub":"Sala de ventas","resp":"Guillermo Giraudo"},{"id":"OF-3","num":3,"titulo":"Botiquín 3","sub":"Sala de picking","resp":"Juan Manuel Díaz"},{"id":"OF-4","num":4,"titulo":"Botiquín 4","sub":"Cocina","resp":"Juan Manuel Díaz"},{"id":"OF-5","num":5,"titulo":"Botiquín 5","sub":"Nave 3","resp":"Juan Manuel Díaz"},{"id":"OF-6","num":6,"titulo":"Botiquín 6","sub":"Expedición","resp":"Juan Manuel Díaz"},{"id":"OF-7","num":7,"titulo":"Botiquín 7","sub":"Sala de camioneros","resp":"Gonzalo Robles"},{"id":"OF-8","num":8,"titulo":"Botiquín 8","sub":"Nave 4","resp":"Juan Manuel Díaz"},{"id":"OF-9","num":9,"titulo":"Botiquín 9","sub":"Taller","resp":"Juan Manuel Díaz"}],"productos":[{"nombre":"Agua oxigenada","cant":1,"medida":"100 ml","uso":"Limpieza inicial de heridas sucias y control de sangrado leve. No usar en heridas profundas ni cerca de los ojos."},{"nombre":"Alcohol en gel","cant":1,"medida":"65 ml","uso":"Higiene de manos del socorrista antes y después de asistir. Nunca sobre la herida."},{"nombre":"Alcohol etílico","cant":1,"medida":"100 ml","uso":"Desinfección de piel sana y del instrumental (tijera, pinza). No aplicar sobre herida abierta ni quemadura."},{"nombre":"Algodón","cant":1,"medida":"75 g","uso":"Limpieza del contorno de la herida y aplicación del antiséptico. No dejar fibras dentro de la herida."},{"nombre":"Antiséptico","cant":1,"medida":"100 ml","uso":"Desinfección de la herida ya limpia, antes de cubrirla con gasa."},{"nombre":"Bajalenguas","cant":2,"medida":"adulto","uso":"Inmovilizar dedos, revisar boca y garganta, aplicar cremas sin tocar la lesión."},{"nombre":"Barbijo","cant":1,"medida":"unidad","uso":"Barrera biológica para el socorrista y la persona asistida."},{"nombre":"Cinta de tela adhesiva","cant":1,"medida":"1,25 x 4 m","uso":"Fijar gasas y vendas. No aplicar directamente sobre la herida."},{"nombre":"Curitas x 10","cant":1,"medida":"caja","uso":"Cubrir cortes y raspones chicos que ya no sangran de forma activa."},{"nombre":"Gasas 10 x 10","cant":10,"medida":"sobres","uso":"Cubrir heridas, hacer compresión directa para frenar el sangrado y proteger quemaduras."},{"nombre":"Par de guantes de látex","cant":2,"medida":"pares","uso":"Protección obligatoria del socorrista ante contacto con sangre o fluidos."},{"nombre":"Pinza para astillas","cant":1,"medida":"unidad","uso":"Retirar astillas y cuerpos extraños superficiales. Desinfectar antes y después de usarla."},{"nombre":"Tijera","cant":1,"medida":"unidad","uso":"Cortar ropa, gasas, vendas y cinta. Nunca cortar apoyando sobre la piel."},{"nombre":"Tubo de látex","cant":1,"medida":"unidad","uso":"Torniquete de último recurso ante hemorragia grave que no cede con compresión directa."},{"nombre":"Venda orillada 5 x 300 cm","cant":1,"medida":"sobre","uso":"Sostener gasas, hacer vendaje compresivo e inmovilizar esguinces."},{"nombre":"Jabón antibacterial","cant":1,"medida":"unidad","uso":"Lavado de manos y arrastre de suciedad de la zona lesionada, con agua."}],"venc":{"Agua oxigenada":{"OF-1":"2027-02-28","OF-2":"2027-02-28","OF-3":"2027-02-28","OF-4":"2027-02-28","OF-5":"2027-02-28","OF-6":"2027-01-31","OF-7":"2027-02-28","OF-8":"2026-12-31","OF-9":"2027-02-28"},"Alcohol en gel":{"OF-1":"2029-07-31","OF-2":"2029-07-31","OF-3":"2029-07-02","OF-4":"2029-07-31","OF-5":"2029-07-02","OF-6":"2030-01-31","OF-7":"2029-07-02","OF-8":"2029-07-02","OF-9":"2029-07-02"},"Alcohol etílico":{"OF-1":"2029-08-12","OF-2":"2029-08-12","OF-3":"2029-08-12","OF-4":"2029-08-12","OF-5":"2029-08-12","OF-6":"2029-08-12","OF-7":"2029-08-12","OF-8":"2029-08-12","OF-9":"2029-08-12"},"Algodón":{"OF-1":"2028-08-31","OF-2":"2031-04-16","OF-3":"2028-08-31","OF-4":"2028-08-31","OF-5":"2031-04-16","OF-6":"2028-08-31","OF-7":"2031-04-16","OF-8":"2028-08-31","OF-9":"2031-04-30"},"Antiséptico":{"OF-1":"2028-03-31","OF-2":"2028-03-31","OF-3":"2027-03-31","OF-4":"2028-03-31","OF-5":"2028-03-31","OF-6":"2028-03-31","OF-7":"2028-03-31","OF-8":"2028-03-31","OF-9":"2028-03-31"},"Bajalenguas":{"OF-1":null,"OF-2":null,"OF-3":null,"OF-4":null,"OF-5":null,"OF-6":null,"OF-7":null,"OF-8":null,"OF-9":null},"Barbijo":{"OF-1":null,"OF-2":null,"OF-3":null,"OF-4":null,"OF-5":null,"OF-6":null,"OF-7":null,"OF-8":null,"OF-9":null},"Cinta de tela adhesiva":{"OF-1":"2027-11-30","OF-2":"2027-11-30","OF-3":"2027-11-30","OF-4":"2027-11-30","OF-5":"2027-11-30","OF-6":null,"OF-7":"2027-11-30","OF-8":"2027-11-30","OF-9":null},"Curitas x 10":{"OF-1":"2028-08-31","OF-2":"2028-08-31","OF-3":"2028-08-31","OF-4":"2028-08-31","OF-5":"2028-08-31","OF-6":"2028-10-31","OF-7":"2028-08-31","OF-8":"2028-08-31","OF-9":"2028-10-31"},"Gasas 10 x 10":{"OF-1":"2027-02-28","OF-2":"2027-02-28","OF-3":"2027-02-28","OF-4":"2027-02-28","OF-5":"2027-02-28","OF-6":"2027-02-28","OF-7":"2027-02-28","OF-8":"2027-07-31","OF-9":"2027-02-28"},"Par de guantes de látex":{"OF-1":null,"OF-2":null,"OF-3":null,"OF-4":null,"OF-5":null,"OF-6":null,"OF-7":null,"OF-8":null,"OF-9":null},"Pinza para astillas":{"OF-1":null,"OF-2":null,"OF-3":null,"OF-4":null,"OF-5":null,"OF-6":null,"OF-7":null,"OF-8":null,"OF-9":null},"Tijera":{"OF-1":null,"OF-2":null,"OF-3":null,"OF-4":null,"OF-5":null,"OF-6":null,"OF-7":null,"OF-8":null,"OF-9":null},"Tubo de látex":{"OF-1":null,"OF-2":null,"OF-3":null,"OF-4":null,"OF-5":null,"OF-6":null,"OF-7":null,"OF-8":null,"OF-9":null},"Venda orillada 5 x 300 cm":{"OF-1":"2027-12-31","OF-2":"2028-07-31","OF-3":"2028-07-31","OF-4":"2028-07-31","OF-5":"2028-07-31","OF-6":"2027-01-31","OF-7":"2027-01-31","OF-8":"2027-12-31","OF-9":"2027-12-31"},"Jabón antibacterial":{"OF-1":"2027-11-30","OF-2":"2028-01-31","OF-3":"2027-12-31","OF-4":null,"OF-5":"2027-12-31","OF-6":"2027-08-31","OF-7":"2027-12-31","OF-8":"2028-01-31","OF-9":"2027-11-30"}}},{"clave":"reparto","nombre":"Reparto","detalle":"17 botiquines de camioneros · Gonzalo Robles","prefijo":"CAM","acc":"#14566B","control":"Semanal · lunes","nota":"<b>Ácido pícrico:</b> solo uso externo sobre quemaduras de primer grado, nunca sobre ampollas abiertas. Está dado de baja en los botiquines de depósito: confirmá con Seguridad e Higiene antes de reponerlo.","unidades":[{"id":"CAM-1","num":1,"titulo":"Botiquín camionero 1","sub":"Flota de reparto","resp":"Gonzalo Robles","mod":"camion","modNom":"Camionero"},{"id":"CAM-2","num":2,"titulo":"Botiquín camionero 2","sub":"Flota de reparto","resp":"Gonzalo Robles","mod":"camion","modNom":"Camionero"},{"id":"CAM-3","num":3,"titulo":"Botiquín camionero 3","sub":"Flota de reparto","resp":"Gonzalo Robles","mod":"camion","modNom":"Camionero"},{"id":"CAM-4","num":4,"titulo":"Botiquín camionero 4","sub":"Flota de reparto","resp":"Gonzalo Robles","mod":"camion","modNom":"Camionero"},{"id":"CAM-5","num":5,"titulo":"Botiquín camionero 5","sub":"Flota de reparto","resp":"Gonzalo Robles","mod":"camion","modNom":"Camionero"},{"id":"CAM-6","num":6,"titulo":"Botiquín camionero 6","sub":"Flota de reparto","resp":"Gonzalo Robles","mod":"camion","modNom":"Camionero"},{"id":"CAM-7","num":7,"titulo":"Botiquín camionero 7","sub":"Flota de reparto","resp":"Gonzalo Robles","mod":"camion","modNom":"Camionero"},{"id":"CAM-8","num":8,"titulo":"Botiquín camionero 8","sub":"Flota de reparto","resp":"Gonzalo Robles","mod":"camion","modNom":"Camionero"},{"id":"CAM-9","num":9,"titulo":"Botiquín camionero 9","sub":"Flota de reparto","resp":"Gonzalo Robles","mod":"camion","modNom":"Camionero"},{"id":"CAM-10","num":10,"titulo":"Botiquín camionero 10","sub":"Flota de reparto","resp":"Gonzalo Robles","mod":"camion","modNom":"Camionero"},{"id":"CAM-11","num":11,"titulo":"Botiquín camionero 11","sub":"Flota de reparto","resp":"Gonzalo Robles","mod":"camion","modNom":"Camionero"},{"id":"CAM-12","num":12,"titulo":"Botiquín camionero 12","sub":"Flota de reparto","resp":"Gonzalo Robles","mod":"camion","modNom":"Camionero"},{"id":"CAM-13","num":13,"titulo":"Botiquín camionero 13","sub":"Flota de reparto","resp":"Gonzalo Robles","mod":"camion","modNom":"Camionero"},{"id":"CAM-14","num":14,"titulo":"Botiquín camionero 14","sub":"Flota de reparto","resp":"Gonzalo Robles","mod":"camion","modNom":"Camionero"},{"id":"CAM-20","num":20,"titulo":"Botiquín FS-13 N° 20","sub":"Flota de reparto","resp":"Gonzalo Robles","mod":"fs13","modNom":"FS-13"},{"id":"CAM-21","num":21,"titulo":"Botiquín FS-13 N° 21","sub":"Flota de reparto","resp":"Gonzalo Robles","mod":"fs13","modNom":"FS-13"},{"id":"CAM-22","num":22,"titulo":"Botiquín FS-13 N° 22","sub":"Flota de reparto","resp":"Gonzalo Robles","mod":"fs13","modNom":"FS-13"}],"productos":[{"nombre":"Gasa estéril","cant":1,"medida":"unidad","uso":"Cubrir heridas y hacer compresión directa para frenar el sangrado.","mod":["camion"]},{"nombre":"Jabón mini","cant":1,"medida":"unidad","uso":"Higiene de manos y lavado de la zona lesionada con agua.","mod":["camion"]},{"nombre":"Alcohol en gel","cant":1,"medida":"unidad","uso":"Desinfección de manos antes y después de asistir. Nunca sobre la herida.","mod":["camion"]},{"nombre":"Apósitos (10)","cant":10,"medida":"unidad","uso":"Cubrir cortes y raspones chicos que ya no sangran.","mod":["camion"]},{"nombre":"Guantes látex x2","cant":2,"medida":"pares","uso":"Protección obligatoria ante contacto con sangre o fluidos.","mod":["camion"]},{"nombre":"Tela adhesiva","cant":1,"medida":"rollo","uso":"Fijar gasas y vendas. No aplicar directamente sobre la herida.","mod":["camion"]},{"nombre":"Venda cambric","cant":1,"medida":"unidad","uso":"Vendaje y sujeción: sostener gasas e inmovilizar esguinces.","mod":["camion"]},{"nombre":"Solución antiséptica","cant":1,"medida":"unidad","uso":"Desinfectar la herida ya limpia, antes de cubrirla con gasa.","mod":["camion"]},{"nombre":"Ácido pícrico","cant":1,"medida":"unidad","uso":"Quemaduras de primer grado, uso externo. No usar en ampollas abiertas.","mod":["camion"]},{"nombre":"Agua oxigenada","cant":1,"medida":"unidad","uso":"Limpieza inicial de heridas sucias. No usar en heridas profundas ni cerca de los ojos.","mod":["camion"]},{"nombre":"Copita lava ojos","cant":1,"medida":"unidad","uso":"Lavado ocular con agua limpia ante salpicadura o cuerpo extraño.","mod":["camion"]},{"nombre":"Tubo látex","cant":1,"medida":"unidad","uso":"Ligadura o torniquete de último recurso ante hemorragia grave.","mod":["camion"]},{"nombre":"Guantes s/bolsita x2","cant":2,"medida":"pares","uso":"Par de repuesto de protección para el socorrista.","mod":["camion"]},{"nombre":"Bajalengua","cant":1,"medida":"unidad","uso":"Inmovilizar dedos y revisar boca y garganta sin tocar la lesión.","mod":["camion"]},{"nombre":"Ácido pícrico 30 cc","cant":1,"medida":"frasco","uso":"Quemaduras de primer grado, solo uso externo. Nunca sobre ampollas abiertas ni heridas.","mod":["fs13"]},{"nombre":"Agua oxigenada 30 cc","cant":1,"medida":"frasco","uso":"Lavar y desinfectar la herida. No usar en heridas profundas ni cerca de los ojos.","mod":["fs13"]},{"nombre":"Alcohol en gel 65 cc","cant":1,"medida":"frasco","uso":"Higiene de manos del socorrista antes y después de asistir. Nunca sobre la herida.","mod":["fs13"]},{"nombre":"Algodón fraccionado","cant":1,"medida":"unidad","uso":"Limpiar alrededor de la herida. Nunca sobre la herida abierta.","mod":["fs13"]},{"nombre":"Antiséptico timerosal","cant":1,"medida":"30 cc","uso":"Desinfectar la piel alrededor de la herida, una vez limpia.","mod":["fs13"]},{"nombre":"Bajalengua de madera","cant":1,"medida":"unidad","uso":"Inmovilizar un dedo o revisar la boca. De un solo uso.","mod":["fs13"]},{"nombre":"Cinta hipoalergénica","cant":1,"medida":"1,25 cm x 9 m","uso":"Fijar la gasa y el vendaje sobre piel sana.","mod":["fs13"]},{"nombre":"Apósito tipo curita","cant":10,"medida":"unidades","uso":"Cortes y raspones chicos, con la herida ya limpia y seca.","mod":["fs13"]},{"nombre":"Gasas 10 x 10","cant":3,"medida":"sobres","uso":"Cubrir la herida ya limpia. Abrir el sobre recién al momento de usarla.","mod":["fs13"]},{"nombre":"Guantes de látex","cant":1,"medida":"par","uso":"Protegen al que asiste y a la persona asistida. Usar siempre antes de tocar la herida.","mod":["fs13"]},{"nombre":"Pinza para astillas","cant":1,"medida":"unidad","uso":"Retirar astillas superficiales. Desinfectar antes y después de usarla.","mod":["fs13"]},{"nombre":"Tijera","cant":1,"medida":"unidad","uso":"Cortar gasa, venda o cinta. No cortar ropa pegada a una quemadura.","mod":["fs13"]},{"nombre":"Venda orillada 5 x 300","cant":2,"medida":"sobres","uso":"Sujetar la gasa o comprimir para frenar un sangrado.","mod":["fs13"]}],"venc":{"Gasa estéril":{"CAM-1":"2028-12-31","CAM-2":"2028-12-31","CAM-3":"2028-12-31","CAM-4":"2028-12-31","CAM-5":"2028-12-31","CAM-6":"2028-12-31","CAM-7":"2028-12-31","CAM-8":"2028-12-31","CAM-9":"2028-12-31","CAM-10":"2028-12-31","CAM-11":"2028-12-31","CAM-12":"2028-12-31","CAM-13":"2028-12-31","CAM-14":"2028-12-31"},"Jabón mini":{"CAM-1":null,"CAM-2":null,"CAM-3":null,"CAM-4":null,"CAM-5":null,"CAM-6":null,"CAM-7":null,"CAM-8":null,"CAM-9":null,"CAM-10":null,"CAM-11":null,"CAM-12":null,"CAM-13":null,"CAM-14":null},"Alcohol en gel":{"CAM-1":"2027-11-30","CAM-2":"2027-11-30","CAM-3":"2027-11-30","CAM-4":"2027-11-30","CAM-5":"2027-11-30","CAM-6":"2027-11-30","CAM-7":"2027-11-30","CAM-8":"2027-11-30","CAM-9":"2027-11-30","CAM-10":"2027-11-30","CAM-11":"2027-11-30","CAM-12":"2027-11-30","CAM-13":"2027-11-30","CAM-14":"2027-11-30"},"Apósitos (10)":{"CAM-1":"2027-11-30","CAM-2":"2027-11-30","CAM-3":"2027-11-30","CAM-4":"2027-11-30","CAM-5":"2027-11-30","CAM-6":"2027-11-30","CAM-7":"2027-11-30","CAM-8":"2027-11-30","CAM-9":"2027-11-30","CAM-10":"2027-11-30","CAM-11":"2027-11-30","CAM-12":"2027-11-30","CAM-13":"2027-11-30","CAM-14":"2027-11-30"},"Guantes látex x2":{"CAM-1":null,"CAM-2":null,"CAM-3":null,"CAM-4":null,"CAM-5":null,"CAM-6":null,"CAM-7":null,"CAM-8":null,"CAM-9":null,"CAM-10":null,"CAM-11":null,"CAM-12":null,"CAM-13":null,"CAM-14":null},"Tela adhesiva":{"CAM-1":null,"CAM-2":null,"CAM-3":null,"CAM-4":null,"CAM-5":null,"CAM-6":null,"CAM-7":null,"CAM-8":null,"CAM-9":null,"CAM-10":null,"CAM-11":null,"CAM-12":null,"CAM-13":null,"CAM-14":null},"Venda cambric":{"CAM-1":"2031-01-31","CAM-2":"2031-01-31","CAM-3":"2031-01-31","CAM-4":"2031-01-31","CAM-5":"2031-01-31","CAM-6":"2031-01-31","CAM-7":"2031-01-31","CAM-8":"2031-01-31","CAM-9":"2031-01-31","CAM-10":"2031-01-31","CAM-11":"2031-01-31","CAM-12":"2031-01-31","CAM-13":"2031-01-31","CAM-14":"2031-01-31"},"Solución antiséptica":{"CAM-1":"2027-07-31","CAM-2":"2027-07-31","CAM-3":"2027-07-31","CAM-4":"2027-07-31","CAM-5":"2027-07-31","CAM-6":"2027-07-31","CAM-7":"2027-07-31","CAM-8":"2027-07-31","CAM-9":"2027-07-31","CAM-10":"2027-07-31","CAM-11":"2027-07-31","CAM-12":"2027-07-31","CAM-13":"2027-07-31","CAM-14":"2027-07-31"},"Ácido pícrico":{"CAM-1":"2027-10-31","CAM-2":"2027-10-31","CAM-3":"2027-10-31","CAM-4":"2027-10-31","CAM-5":"2027-10-31","CAM-6":"2027-10-31","CAM-7":"2027-10-31","CAM-8":"2027-10-31","CAM-9":"2027-10-31","CAM-10":"2027-10-31","CAM-11":"2027-10-31","CAM-12":"2027-10-31","CAM-13":"2027-10-31","CAM-14":"2027-10-31"},"Agua oxigenada":{"CAM-1":"2027-11-30","CAM-2":"2027-09-30","CAM-3":"2027-11-30","CAM-4":"2027-09-30","CAM-5":"2027-11-30","CAM-6":"2027-09-30","CAM-7":"2027-11-30","CAM-8":"2027-11-30","CAM-9":"2027-09-30","CAM-10":"2027-11-30","CAM-11":"2027-11-30","CAM-12":"2027-09-30","CAM-13":"2027-11-30","CAM-14":"2027-11-30"},"Copita lava ojos":{"CAM-1":null,"CAM-2":null,"CAM-3":null,"CAM-4":null,"CAM-5":null,"CAM-6":null,"CAM-7":null,"CAM-8":null,"CAM-9":null,"CAM-10":null,"CAM-11":null,"CAM-12":null,"CAM-13":null,"CAM-14":null},"Tubo látex":{"CAM-1":null,"CAM-2":null,"CAM-3":null,"CAM-4":null,"CAM-5":null,"CAM-6":null,"CAM-7":null,"CAM-8":null,"CAM-9":null,"CAM-10":null,"CAM-11":null,"CAM-12":null,"CAM-13":null,"CAM-14":null},"Guantes s/bolsita x2":{"CAM-1":null,"CAM-2":null,"CAM-3":null,"CAM-4":null,"CAM-5":null,"CAM-6":null,"CAM-7":null,"CAM-8":null,"CAM-9":null,"CAM-10":null,"CAM-11":null,"CAM-12":null,"CAM-13":null,"CAM-14":null},"Bajalengua":{"CAM-1":null,"CAM-2":null,"CAM-3":null,"CAM-4":null,"CAM-5":null,"CAM-6":null,"CAM-7":null,"CAM-8":null,"CAM-9":null,"CAM-10":null,"CAM-11":null,"CAM-12":null,"CAM-13":null,"CAM-14":null},"Antiséptico timerosal":{"CAM-20":"2027-08-31","CAM-21":"2027-08-31","CAM-22":"2027-08-31"},"Ácido pícrico 30 cc":{"CAM-20":"2027-09-30","CAM-21":"2027-09-30","CAM-22":"2027-09-30"},"Agua oxigenada 30 cc":{"CAM-20":"2027-10-31","CAM-21":"2027-10-31","CAM-22":"2027-10-31"},"Venda orillada 5 x 300":{"CAM-20":"2028-10-31","CAM-21":"2028-10-31","CAM-22":"2028-10-31"},"Gasas 10 x 10":{"CAM-20":"2028-10-31","CAM-21":"2028-10-31","CAM-22":"2028-10-31"},"Apósito tipo curita":{"CAM-20":"2029-01-31","CAM-21":"2029-01-31","CAM-22":"2029-01-31"},"Alcohol en gel 65 cc":{"CAM-20":"2029-07-31","CAM-21":"2029-07-31","CAM-22":"2029-07-31"}}}],"qr":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAcIAAAHCAQMAAABG1lsGAAAABlBMVEULKkr///+wxuDiAAADEUlEQVR42u2cXYqkQBCEk/UAdSSv7pE8gFCjVv46Ze8yLCwsnw+N2sSLBJERmanSf3hsAhIkSJB/C7mLHut5dl4uXaRdf9rZ/cd5XJeiZ337JT89QP5fyEGa+ygcOi5aHsqcdfefruSCQyArh5QqF2nWUJ/BoUugzrNTshZVpBUOgXzj0K4sGXy5xEiFx9QHDoH8vQ7d9kg1J9FH0CGQf+SHrGSdP2adu1shEfwQyDcORS6r/nnyQy4DOePQo2S1W4ycUuOf616rXQGeLcjqhy7/LEYf5VBXT23hrJY7ni3Ihw5ZQ2gY5ivb343GLbqNwyhpVYNDICe1zIrXrUheslowTHml5OLZggwOeaJvRhWtYIt7JB94NHIZyPdaZi3qQ/P+1lSRhrHeRmkzlYJDIEu2j1w27m3eolY/ZN7bfTYcAllrmYg1oTXH32VsaFOMPrrZaXIZyFm210IVyUsT/e7N6uGpvdLxbEFmDmkZS+1FUW0aib7lwSs9RpAzHXpsd7gERZg3o0S2BznNZXYR/SHL+90SvVU1wVODnHJo6FAZlT2GIGGZhJkryJkfsl1YWyKqy4w29Yh1WTgE8lst062hcDzqqW2zOksQOgRyUsv2vPyqntr2qWMNVumDpwY5yWW75Fg/XLPkJlFK+XAI5JND2hpKRHoEttXm9jGRhUMgay2zRuNSElo7Shfb5x/kMpDfdSi9yLFFP7HM0KyqCXuMIKc6NCzOuLMkK6SJPtaJOvMykBMOHTmcJeFpvokfSyGCDoGcc2hLbSDzPpv57LScxrwM5Fu2lxi3JvXJm/hlQw0OgZz4oaN6H0lDMyttnT1GkB/8UCzc997jJbP0tmIccAjkrD/02KeW/MGhuJfrG88WZO4PRfHSCtbrN6ws28deGhwCWT11+Q6aVjUbwR7y0CE8Ncj3XBYv0zuH/AMyplcL7yiC/JTtozvt8Ut8HBLdRnQI5AcOJXuUPFJMOKIDybMFOfFDPbugKF7pU8PrTo8R5MdcZnY6bRL5e4vaGjrgEMgP/SG+Ag8SJMh/gPwCnPyhIqJjavQAAAAASUVORK5CYII=","url":"https://docs.google.com/document/d/1NYY8DQSOc9H-EiCRH3OHJdVO7Td5ZJmpQYP7sNyQkPU/preview","relevamiento":"03/08/2026","manual":[{"t":"Dónde está en el manual","p":"Pilar Seguridad · Bloque 12 «Respuesta ante Emergencias» · pregunta 12.1: «Dispositivos médicos y botiquín de primeros auxilios». No es pregunta mandatoria. Cubre en un mismo punto el DEA y los botiquines, tanto los del depósito como los de los camiones.","l":[]},{"t":"Estado en la última auditoría","l":["Puntaje obtenido: 3 sobre 5.","Comentario del auditor: DEA y botiquines OK.","Oportunidad levantada: sumar capacitación de primeros auxilios asociada al uso del botiquín en todos los camiones.","Acciones del plan 2026 para este punto: revisar el vencimiento de los parches del DEA, completar los botiquines y armar un cronograma de verificación periódica, incluidos los botiquines de los camiones."]},{"t":"Cómo responde este sistema al 12.1","l":["La capacitación por QR en las 23 fichas cubre justamente la oportunidad levantada: primeros auxilios asociado al uso del botiquín, disponible en cada camión.","La matriz y el reporte de alertas son la evidencia del cronograma de verificación.","La ficha firmada por el campeón documenta el control semanal.","Queda fuera del sistema el DEA: si se suma el vencimiento de parches y batería, el punto 12.1 queda cubierto entero desde un solo lugar."]},{"t":"Texto literal de los requisitos","aviso":true,"p":"Falta. Lo de arriba sale del checklist y de los resultados de auditoría, no del texto del manual. Los requisitos R12.1.1, R12.1.2 y R12.1.3 hay que copiarlos del manual y cargarlos acá desde la solapa Editar, o subir la página para que la transcriba.","l":[]},{"t":"Antes de comprar el repuesto","l":["Comparalo contra la ficha del botiquín: mismo producto, misma medida, misma cantidad. Si el proveedor ofrece un equivalente, lo aprueba Seguridad e Higiene antes de la compra.","Pedí que el remito indique lote y vencimiento. Sin esa información no se puede cargar la fecha nueva.","Agrupá el pedido: casi todos los productos vencen el mismo mes en varios botiquines. La solapa Alertas ya los muestra agrupados justamente para eso.","El contenido del botiquín lo debe recomendar la ART según el riesgo de la actividad: si aparece una diferencia con la ficha, se resuelve con esa recomendación por escrito."]},{"t":"Al recibir la mercadería","l":["No aceptes productos con menos de 12 meses de vida útil restante: obligan a reponer de nuevo enseguida.","Envase sellado, sin golpes, con rótulo legible en castellano y fecha de vencimiento visible.","El material estéril (gasas, apósitos, venda) tiene que llegar con el envoltorio intacto. Un sobre abierto o húmedo se descarta, no se guarda."]},{"t":"Al reponer en el botiquín","l":["Sacá primero el vencido y recién después poné el nuevo. Nunca conviven los dos en la caja.","Descartá el vencido según corresponda: el material que tocó sangre o fluidos va a residuo patogénico.","Revisá que el botiquín quede completo contra la ficha, no solo el ítem que cambiaste.","Cargá la fecha nueva el mismo día en el Excel o en la solapa Editar de esta app. Una reposición sin registrar es una alerta que va a saltar mal el mes que viene."]},{"t":"Qué no va en el botiquín","l":["Medicamentos de cualquier tipo, incluidos analgésicos de venta libre. El botiquín es de primeros auxilios: nadie está habilitado a suministrar medicación a un compañero.","Material vencido guardado 'por las dudas'.","Elementos que no figuren en el listado aprobado. Si hace falta sumar algo, primero se aprueba y se agrega a la ficha, después se compra."]},{"t":"Condiciones permanentes del botiquín","l":["Accesible y señalizado, nunca bajo llave ni detrás de material apilado.","Identificado con su número y con el nombre del campeón responsable.","Con la lista de contenido y vencimientos a la vista: es lo que pide la norma y lo que mira el auditor.","Control semanal a cargo del campeón; auditoría cruzada mensual del Embajador Seguro.","Quien usa el botiquín avisa qué consumió el mismo día, para reponerlo."]},{"t":"Marco normativo — referencia general","p":"Confirmar contra el texto del manual antes de citarlo en una auditoría.","l":["Ley 19.587 de Higiene y Seguridad en el Trabajo y su Decreto reglamentario 351/79: el empleador debe disponer de medios adecuados para la prestación inmediata de primeros auxilios y capacitar al personal.","Ley 24.557 de Riesgos del Trabajo y Decreto 617/97: la ART está obligada a asesorar sobre el contenido del botiquín según el riesgo de la actividad. La normativa argentina no fija una lista cerrada de contenido.","Para la flota de reparto, verificar además lo que exija la normativa de transporte de carga sobre equipamiento del vehículo."]}]};</script>
+<script>
+const REGLAS = [
+  "Ponete los guantes antes de tocar a la persona.",
+  "Lavá con agua y jabón; el antiséptico va sobre la herida ya limpia.",
+  "Cubrí con gasa y fijá con cinta. No uses algodón directo sobre la herida.",
+  "Avisá a Seguridad e Higiene y registrá el hecho en ATLAS el mismo día.",
+  "Reponé lo que usaste y avisale al campeón responsable."
+];
+const LIMITE = "Este botiquín es de primeros auxilios: no reemplaza la atención médica. Ante pérdida " +
+  "de conocimiento, dolor de pecho, hemorragia que no frena o quemadura extensa, llamá al 107 " +
+  "primero y después asistí.";
+const NIVELES = {
+  4:{nom:"Vencido",    cls:"v4", bg:"#B3271E", fg:"#fff", txt:"0 días o menos"},
+  3:{nom:"Crítica",    cls:"v3", bg:"#E2691B", fg:"#fff", txt:"5 días o menos"},
+  2:{nom:"Alta",       cls:"v2", bg:"#F4B942", fg:"#0B2A4A", txt:"15 días o menos"},
+  1:{nom:"Preventiva", cls:"v1", bg:"#FBF0C4", fg:"#0B2A4A", txt:"30 días o menos"},
+  0:{nom:"OK",         cls:"v0", bg:"#EAF3EE", fg:"#1E7A5A", txt:"más de 30 días"}
+};
+const HOY = new Date(); HOY.setHours(0,0,0,0);
+let sectorActual = 0, vistaActual = "matriz", sinGuardar = false;
+
+const parse = s => { const [a,m,d] = s.split("-").map(Number); return new Date(a, m-1, d); };
+const dmy = s => { const d = parse(s); return String(d.getDate()).padStart(2,"0") + "/" +
+  String(d.getMonth()+1).padStart(2,"0") + "/" + d.getFullYear(); };
+const dmyD = d => String(d.getDate()).padStart(2,"0") + "/" +
+  String(d.getMonth()+1).padStart(2,"0") + "/" + d.getFullYear();
+const dias = s => Math.round((parse(s) - HOY) / 86400000);
+const nivel = s => { if(!s) return null; const d = dias(s);
+  return d < 0 ? 4 : d <= 5 ? 3 : d <= 15 ? 2 : d <= 30 ? 1 : 0; };
+const esc = t => String(t == null ? "" : t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+const attr = t => esc(t).replace(/"/g,"&quot;");
+
+function aplica(p, u){
+  if(!p.mod || !u.mod) return true;
+  return p.mod.indexOf(u.mod) >= 0;
+}
+function registros(S){
+  const out = [];
+  S.productos.forEach(p => {
+    const fila = S.venc[p.nombre] || {};
+    S.unidades.forEach(u => {
+      if(!aplica(p, u)) return;
+      const f = fila[u.id];
+      if(f) out.push({id:u.id, num:u.num, loc:u.sub, resp:u.resp, prod:p.nombre,
+                      cant:p.cant, medida:p.medida, f, d:dias(f), n:nivel(f)});
+    });
+  });
+  out.sort((a,b) => a.d - b.d || a.num - b.num);
+  return out;
+}
+function agrupar(regs){
+  const mapa = new Map();
+  regs.forEach(r => {
+    const k = r.prod + "|" + r.f;
+    if(!mapa.has(k)) mapa.set(k, {prod:r.prod, f:r.f, d:r.d, n:r.n, resp:r.resp, ids:[], locs:[], multiResp:false});
+    const g = mapa.get(k);
+    g.ids.push(r.id); g.locs.push(r.loc);
+    if(g.resp !== r.resp) g.multiResp = true;
+  });
+  return [...mapa.values()];
+}
+function itemLista(g){
+  const uno = g.ids.length === 1;
+  const cabeza = uno ? esc(g.ids[0]) : g.ids.length + " unid.";
+  const detalle = uno ? esc(g.locs[0]) + " · " + esc(g.resp)
+                      : esc(g.ids.join(", ")) + (g.multiResp ? "" : " · " + esc(g.resp));
+  return '<li style="border-left-color:' + NIVELES[g.n].bg + '">' +
+    '<span class="id">' + cabeza + '</span>' +
+    '<span><b>' + esc(g.prod) + '</b><br><span class="loc">' + detalle + '</span></span>' +
+    '<span class="f">' + dmy(g.f) + '</span>' +
+    '<span class="d">' + (g.d < 0 ? "vencido hace " + Math.abs(g.d) + " d" : "faltan " + g.d + " d") +
+    '</span></li>';
+}
+
+/* ------------------------------------------------------------------ vistas */
+function vistaMatriz(S){
+  const cols = S.unidades;
+  let h = '<div class="panel"><h2>Matriz de vencimientos</h2>' +
+    '<p class="hint">Botiquines en horizontal, productos en vertical. El color marca el nivel de alerta al día de hoy.</p>' +
+    '<div class="scroll"><table class="matriz"><thead>' +
+    '<tr><th class="esq u" rowspan="2">Producto</th>' +
+    cols.map(u => '<th class="u">' + esc(u.sub) + '</th>').join("") + '</tr>' +
+    '<tr class="ids">' + cols.map(u => '<th>' + esc(u.id) + '</th>').join("") + '</tr>' +
+    '</thead><tbody>';
+  S.productos.forEach(p => {
+    const fila = S.venc[p.nombre] || {};
+    h += '<tr><td class="pr"><b>' + esc(p.nombre) + '</b><em>' + esc(p.cant) + ' · ' + esc(p.medida) + '</em></td>';
+    cols.forEach(u => {
+      if(!aplica(p, u)){
+        h += '<td><span class="vna" title="No corresponde a este modelo">·</span></td>'; return; }
+      const f = fila[u.id];
+      if(!f){ h += '<td><span class="vna">—</span></td>'; return; }
+      h += '<td><span class="cel ' + NIVELES[nivel(f)].cls + '">' + dmy(f) + '</span></td>';
+    });
+    h += '</tr>';
+  });
+  h += '</tbody><tfoot><tr><td class="pr">Próximo vencimiento</td>';
+  cols.forEach(u => {
+    const fs = S.productos.filter(p => aplica(p,u)).map(p => (S.venc[p.nombre]||{})[u.id]).filter(Boolean).sort();
+    h += '<td>' + (fs.length ? dmy(fs[0]) : "—") + '</td>';
+  });
+  h += '</tr><tr><td class="pr">Alertas activas (≤ 30 días)</td>';
+  cols.forEach(u => {
+    const c = S.productos.filter(p => aplica(p,u)).map(p => (S.venc[p.nombre]||{})[u.id]).filter(Boolean).filter(f => nivel(f) > 0).length;
+    h += '<td>' + c + '</td>';
+  });
+  h += '</tr></tfoot></table></div><div class="leyenda">' + [4,3,2,1,0].map(n =>
+    '<span style="background:' + NIVELES[n].bg + ';color:' + NIVELES[n].fg + '">' +
+    NIVELES[n].nom + ' · ' + NIVELES[n].txt + '</span>').join("") + '</div></div>';
+  return h;
+}
+
+function vistaAlertas(S){
+  const regs = registros(S);
+  let h = '<div class="panel"><h2>Alertas por nivel</h2>' +
+    '<p class="hint">Se disparan a 30, 15, 5 y 0 días del vencimiento.</p>';
+  let hubo = false;
+  [4,3,2,1].forEach(n => {
+    const g = regs.filter(r => r.n === n);
+    if(!g.length) return;
+    hubo = true;
+    h += '<div class="alerta-grupo"><h3 style="background:' + NIVELES[n].bg + ';color:' + NIVELES[n].fg +
+         '">' + NIVELES[n].nom + ' · ' + g.length + ' ítems</h3><ul class="lista">' +
+      agrupar(g).map(itemLista).join("") + '</ul></div>';
+  });
+  if(!hubo){
+    const p = regs[0];
+    h += '<div class="vacio">Sin alertas activas en ' + esc(S.nombre) + '. ' +
+      (p ? 'El próximo vencimiento es <b>' + esc(p.prod) + '</b> de <b>' + esc(p.id) + '</b> el ' +
+           dmy(p.f) + ', dentro de ' + p.d + ' días. La alerta preventiva salta el ' +
+           dmyD(new Date(parse(p.f).getTime() - 30*86400000)) + '.' : '') + '</div>';
+  }
+  h += '<h2 style="margin-top:22px">Próximos vencimientos</h2>' +
+    '<p class="hint">Agrupados por producto y fecha: cada línea es un pedido de compra.</p>' +
+    '<ul class="lista">' + agrupar(regs).slice(0,12).map(itemLista).join("") + '</ul></div>';
+  return h;
+}
+
+function vistaManual(){
+  let h = '<div class="panel man"><h2>Manual — botiquines</h2>' +
+    '<p class="hint">Qué exige el manual y qué hay que tener en cuenta al reponer.</p>';
+  DATA.manual.forEach(s => {
+    h += '<section' + (s.aviso ? ' class="av"' : '') + '><h3>' + esc(s.t) + '</h3>' +
+      (s.p ? '<p>' + esc(s.p) + '</p>' : '') +
+      (s.l && s.l.length ? '<ul>' + s.l.map(x => '<li>' + esc(x) + '</li>').join("") + '</ul>' : '') +
+      '</section>';
+  });
+  return h + '</div>';
+}
+
+function vistaQR(){
+  return '<div class="panel"><h2>QR de la capacitación</h2>' +
+    '<p class="hint">El mismo código que va en las fichas. Se puede escanear desde esta pantalla ' +
+    'o imprimir el cartel para pegar sobre el botiquín.</p>' +
+    '<div class="qr-lado noprint-txt"><div class="txt">' +
+    '<p style="margin-top:0"><b>Qué abre:</b> la capacitación de emergencias sobre el uso del botiquín, ' +
+    'alojada en Drive con acceso de lectura para cualquiera con el enlace.</p>' +
+    '<p><b>Cómo se usa:</b> el personal lo escanea con la cámara del celular, sin instalar nada ' +
+    'y sin cuenta de Google.</p>' +
+    '<p><b>Antes de plastificar:</b> probalo desde un celular que no tenga tu cuenta iniciada. ' +
+    'Es la única forma de saber que el permiso quedó bien.</p>' +
+    '<div style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap">' +
+    '<a class="btn pri" href="' + attr(DATA.url) + '" target="_blank" rel="noopener">Abrir capacitación</a>' +
+    '<button class="btn" data-acc="imprimir-qr">Imprimir cartel</button>' +
+    '<button class="btn" data-acc="copiar-url">Copiar enlace</button></div>' +
+    '</div></div>' +
+    '<div style="margin-top:20px"><div class="cartel">' +
+    '<div class="e">Beccacece Hnos. S.A. · Seguridad e Higiene</div>' +
+    '<h3>¿Sabés usar este botiquín?</h3>' +
+    '<p class="baj">Escaneá el código y mirá la capacitación de emergencias antes de necesitarla.</p>' +
+    '<img src="' + DATA.qr + '" alt="Código QR de la capacitación">' +
+    '<div class="pie"><b>Emergencia médica 107.</b> El botiquín es de primeros auxilios: ' +
+    'no reemplaza la atención médica.<div class="url">' + esc(DATA.url) + '</div></div>' +
+    '</div></div></div>';
+}
+
+function vistaFichas(S){
+  let h = '<div class="panel"><h2>Fichas para imprimir</h2>' +
+    '<p class="hint">Una página A4 por botiquín. Usá «Imprimir fichas»: salen solo las de ' +
+    esc(S.nombre) + '.</p><div class="fichas-grid">';
+  S.unidades.forEach(u => {
+    const items = S.productos.filter(p => aplica(p,u)).map(p => ({p, f:(S.venc[p.nombre]||{})[u.id]}));
+    const fs = items.map(i => i.f).filter(Boolean).sort();
+    const prox = fs[0];
+    const proxProd = items.filter(i => i.f === prox).map(i => i.p.nombre);
+    h += '<section class="ficha"><div class="f-cab"><div>' +
+      '<div class="e">Beccacece Hnos. S.A. · Seguridad e Higiene · ' + esc(S.nombre) + '</div>' +
+      '<div class="t">' + esc(u.titulo) + '</div><div class="s">' + esc(u.sub) +
+      (u.modNom ? ' · modelo ' + esc(u.modNom) : '') + '</div></div>' +
+      '<div class="f-num">' + esc(u.num) + '</div></div>' +
+      '<div class="f-meta">' +
+      '<div><b>Campeón responsable</b><span>' + esc(u.resp) + '</span></div>' +
+      '<div><b>Control</b><span>' + esc(S.control) + '</span></div>' +
+      '<div><b>Próximo recambio</b><span>' + (prox ? dmy(prox) : "—") + '</span></div>' +
+      '<div><b>Emergencia médica</b><span>107</span></div></div>' +
+      '<table class="cont"><thead><tr><th>Producto</th><th>Cant.</th><th>Medida</th>' +
+      '<th>Vence</th><th>Para qué sirve</th></tr></thead><tbody>' +
+      items.map(i => '<tr><td class="p">' + esc(i.p.nombre) + '</td><td class="c">' + esc(i.p.cant) +
+        '</td><td class="c">' + esc(i.p.medida) + '</td><td class="c">' +
+        (i.f ? '<b>' + dmy(i.f) + '</b>' : '<span class="vna">sin vencimiento</span>') +
+        '</td><td>' + esc(i.p.uso) + '</td></tr>').join("") + '</tbody></table>';
+    if(prox){
+      h += '<div class="f-nota"><b>Alerta de recambio:</b> ' + proxProd.map(esc).join(", ") + ' ' +
+        (proxProd.length > 1 ? "vencen" : "vence") + ' el ' + dmy(prox) +
+        '. La alerta preventiva salta el ' + dmyD(new Date(parse(prox).getTime() - 30*86400000)) + '.</div>';
+    }
+    if(S.nota) h += '<div class="f-nota">' + S.nota + '</div>';
+    h += '<div class="f-pie"><div class="f-qr"><img src="' + DATA.qr + '" alt="Código QR de la capacitación">' +
+      '<p>Escaneá para la capacitación de emergencias</p></div>' +
+      '<div class="f-reglas"><h4>Las 5 reglas antes de abrir el botiquín</h4><ol>' +
+      REGLAS.map(r => '<li>' + esc(r) + '</li>').join("") + '</ol><p class="lim">' + esc(LIMITE) + '</p></div></div>' +
+      '<div class="f-firma"><span>Relevamiento: ' + esc(DATA.relevamiento) + '</span>' +
+      '<span>Firma del campeón: ______________________</span>' +
+      '<span>Fecha de control: ____ / ____ / ______</span></div></section>';
+  });
+  return h + '</div></div>';
+}
+
+/* ------------------------------------------------------------------ editar */
+function vistaEditar(S){
+  let h = '<div class="aviso-guardar"><b>Los cambios viven solo en esta pestaña.</b> ' +
+    'Cuando termines, tocá «Descargar app actualizada»: se baja un archivo nuevo con los datos ' +
+    'cambiados. Ese archivo reemplaza al viejo. Si cerrás sin descargar, se pierde todo.' +
+    (sinGuardar ? ' <b style="color:#B3271E">Tenés cambios sin descargar.</b>' : '') + '</div>';
+
+  h += '<div class="ed-barra"><button class="btn pri" data-acc="descargar">Descargar app actualizada</button>' +
+       '<span style="color:var(--muted);font-size:12.5px">Sector en edición: <b>' + esc(S.nombre) + '</b></span></div>';
+
+  h += '<div class="panel"><h2>Botiquines del sector</h2>' +
+    '<p class="hint">Cambiá ubicación o responsable. Al agregar uno nuevo hereda los productos con la fecha vacía.</p>' +
+    '<table class="ed-tabla"><thead><tr><th style="width:90px">ID</th><th>Ubicación</th>' +
+    '<th>Responsable</th><th style="width:90px"></th></tr></thead><tbody>' +
+    S.unidades.map((u,i) =>
+      '<tr><td style="padding-top:12px"><b>' + esc(u.id) + '</b>' +
+      (u.modNom ? '<br><span style="font-size:10px;color:var(--muted)">' + esc(u.modNom) + '</span>' : '') + '</td>' +
+      '<td><input type="text" data-k="u.sub" data-i="' + i + '" value="' + attr(u.sub) + '"></td>' +
+      '<td><input type="text" data-k="u.resp" data-i="' + i + '" value="' + attr(u.resp) + '"></td>' +
+      '<td><button class="btn mini del" data-acc="quitar-unidad" data-i="' + i + '">Quitar</button></td></tr>').join("") +
+    '</tbody></table><button class="btn mini" data-acc="agregar-unidad">Agregar botiquín</button></div>';
+
+  h += '<div class="panel"><h2>Productos y vencimientos</h2>' +
+    '<p class="hint">Para renovar, escribí la fecha nueva. Para que un botiquín no lleve ese producto, ' +
+    'dejá la fecha vacía y marcá «sin vencimiento» si el ítem no caduca.</p>';
+  S.productos.forEach((p,i) => {
+    const fila = S.venc[p.nombre] || {};
+    h += '<div class="ed-prod"><div class="fila1">' +
+      '<div><label style="font-size:10px;color:var(--muted);font-weight:700">PRODUCTO</label>' +
+      '<input type="text" data-k="p.nombre" data-i="' + i + '" value="' + attr(p.nombre) + '"></div>' +
+      '<div><label style="font-size:10px;color:var(--muted);font-weight:700">CANT.</label>' +
+      '<input type="number" min="0" data-k="p.cant" data-i="' + i + '" value="' + attr(p.cant) + '"></div>' +
+      '<div><label style="font-size:10px;color:var(--muted);font-weight:700">MEDIDA</label>' +
+      '<input type="text" data-k="p.medida" data-i="' + i + '" value="' + attr(p.medida) + '"></div>' +
+      '<div style="padding-top:17px"><button class="btn mini del" data-acc="quitar-producto" data-i="' + i + '">Quitar</button></div>' +
+      '</div><div class="uso"><label style="font-size:10px;color:var(--muted);font-weight:700">PARA QUÉ SIRVE</label>' +
+      '<textarea data-k="p.uso" data-i="' + i + '">' + esc(p.uso) + '</textarea></div>' +
+      '<div style="margin-top:10px"><button class="btn mini" data-acc="misma-fecha" data-i="' + i + '">' +
+      'Aplicar la primera fecha a todos</button> <button class="btn mini" data-acc="vaciar-fechas" data-i="' + i + '">Vaciar fechas</button></div>' +
+      '<div class="ed-fechas">' +
+      S.unidades.filter(u => aplica(p,u)).map(u => '<div><label>' + esc(u.id) + '</label>' +
+        '<input type="date" data-k="f" data-i="' + i + '" data-u="' + attr(u.id) + '" value="' +
+        (fila[u.id] || "") + '"></div>').join("") +
+      '</div></div>';
+  });
+  h += '<button class="btn mini" data-acc="agregar-producto">Agregar producto</button></div>';
+
+  h += '<div class="panel"><h2>Punto del manual</h2>' +
+    '<p class="hint">Lo que escribas acá se ve en la solapa Manual. Una línea por ítem de la lista.</p>' +
+    DATA.manual.map((s,i) =>
+      '<div class="ed-prod"><input type="text" data-k="m.t" data-i="' + i + '" value="' + attr(s.t) + '">' +
+      '<textarea data-k="m.p" data-i="' + i + '" placeholder="Texto introductorio (opcional)" style="margin-top:8px">' +
+      esc(s.p || "") + '</textarea>' +
+      '<textarea data-k="m.l" data-i="' + i + '" placeholder="Un ítem por línea" style="margin-top:8px;min-height:80px">' +
+      esc((s.l || []).join("\n")) + '</textarea>' +
+      '<div style="margin-top:8px"><button class="btn mini del" data-acc="quitar-manual" data-i="' + i + '">Quitar bloque</button></div></div>').join("") +
+    '<button class="btn mini" data-acc="agregar-manual">Agregar bloque</button></div>';
+  return h;
+}
+
+function renombrarProducto(S, viejo, nuevo){
+  if(viejo === nuevo) return;
+  S.venc[nuevo] = S.venc[viejo] || {};
+  delete S.venc[viejo];
+}
+
+function onCambio(e){
+  const el = e.target;
+  const k = el.dataset.k;
+  if(!k) return;
+  const S = DATA.sectores[sectorActual];
+  const i = Number(el.dataset.i);
+  sinGuardar = true;
+  if(k === "u.sub"){ S.unidades[i].sub = el.value; }
+  else if(k === "u.resp"){ S.unidades[i].resp = el.value; }
+  else if(k === "p.cant"){ S.productos[i].cant = el.value; }
+  else if(k === "p.medida"){ S.productos[i].medida = el.value; }
+  else if(k === "p.uso"){ S.productos[i].uso = el.value; }
+  else if(k === "p.nombre"){
+    const viejo = S.productos[i].nombre;
+    renombrarProducto(S, viejo, el.value);
+    S.productos[i].nombre = el.value;
+    render(); return;
+  }
+  else if(k === "f"){
+    const p = S.productos[i].nombre;
+    S.venc[p] = S.venc[p] || {};
+    if(el.value) S.venc[p][el.dataset.u] = el.value; else delete S.venc[p][el.dataset.u];
+  }
+  else if(k === "m.t"){ DATA.manual[i].t = el.value; }
+  else if(k === "m.p"){ DATA.manual[i].p = el.value; }
+  else if(k === "m.l"){ DATA.manual[i].l = el.value.split("\n").map(x => x.trim()).filter(Boolean); }
+  pintarKpis(S);
+}
+
+function onAccion(e){
+  const b = e.target.closest("[data-acc]");
+  if(!b) return;
+  const S = DATA.sectores[sectorActual];
+  const i = Number(b.dataset.i);
+  const acc = b.dataset.acc;
+  if(acc === "descargar"){ descargar(); return; }
+  if(acc === "imprimir-qr"){ window.print(); return; }
+  if(acc === "copiar-url"){
+    navigator.clipboard.writeText(DATA.url).then(
+      () => alert("Enlace copiado."),
+      () => prompt("Copiá el enlace:", DATA.url));
+    return;
+  }
+  sinGuardar = true;
+  if(acc === "quitar-unidad"){
+    if(!confirm("¿Quitar " + S.unidades[i].id + " del sector?")) { sinGuardar = false; return; }
+    const id = S.unidades[i].id;
+    S.unidades.splice(i,1);
+    Object.keys(S.venc).forEach(p => delete S.venc[p][id]);
+  } else if(acc === "agregar-unidad"){
+    const nums = S.unidades.map(u => Number(u.num)).filter(n => !isNaN(n));
+    const n = (nums.length ? Math.max(...nums) : 0) + 1;
+    S.unidades.push({id:S.prefijo + "-" + n, num:n, titulo:"Botiquín " + n, sub:"A completar", resp:""});
+  } else if(acc === "quitar-producto"){
+    if(!confirm("¿Quitar " + S.productos[i].nombre + " de todos los botiquines de " + S.nombre + "?")) { sinGuardar = false; return; }
+    delete S.venc[S.productos[i].nombre];
+    S.productos.splice(i,1);
+  } else if(acc === "agregar-producto"){
+    let nom = "Producto nuevo", k = 1;
+    while(S.productos.some(p => p.nombre === nom)) nom = "Producto nuevo " + (++k);
+    S.productos.push({nombre:nom, cant:1, medida:"unidad", uso:"A completar"});
+    S.venc[nom] = {};
+  } else if(acc === "misma-fecha"){
+    const p = S.productos[i].nombre;
+    const fila = S.venc[p] || {};
+    const primera = S.unidades.map(u => fila[u.id]).find(Boolean);
+    if(!primera){ alert("Cargá primero una fecha en cualquiera de los botiquines."); sinGuardar = false; return; }
+    S.venc[p] = {};
+    S.unidades.filter(u => aplica(S.productos[i],u)).forEach(u => S.venc[p][u.id] = primera);
+  } else if(acc === "vaciar-fechas"){
+    S.venc[S.productos[i].nombre] = {};
+  } else if(acc === "quitar-manual"){
+    DATA.manual.splice(i,1);
+  } else if(acc === "agregar-manual"){
+    DATA.manual.push({t:"Bloque nuevo", p:"", l:[]});
+  }
+  render();
+}
+
+function descargar(){
+  const clone = document.documentElement.cloneNode(true);
+  ["contenido","kpis","sectores"].forEach(id => { const n = clone.querySelector("#"+id); if(n) n.innerHTML = ""; });
+  ["subtitulo","rel","hoy"].forEach(id => { const n = clone.querySelector("#"+id); if(n) n.textContent = ""; });
+  const a2 = clone.querySelector("#linkCap"); if(a2) a2.removeAttribute("href");
+  clone.removeAttribute("style");
+  clone.querySelector("#datos").textContent = "const DATA = " + JSON.stringify(DATA) + ";";
+  const blob = new Blob(["<!DOCTYPE html>\n" + clone.outerHTML], {type:"text/html;charset=utf-8"});
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "Botiquines_App.html";
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+  sinGuardar = false; render();
+}
+
+/* ------------------------------------------------------------------ render */
+function pintarKpis(S){
+  const regs = registros(S);
+  const c = n => regs.filter(r => r.n === n).length;
+  document.getElementById("kpis").innerHTML =
+    [[4,"k4"],[3,"k3"],[2,"k2"],[1,"k1"],[0,"k0"]].map(([n,cls]) =>
+      '<div class="kpi ' + cls + '"><b>' + c(n) + '</b><span>' + NIVELES[n].nom + '</span></div>').join("");
+}
+
+function render(){
+  const S = DATA.sectores[sectorActual];
+  document.documentElement.style.setProperty("--acc", S.acc);
+  document.getElementById("subtitulo").textContent = S.detalle;
+  document.querySelectorAll("#sectores button").forEach((b,i) => b.setAttribute("aria-selected", i === sectorActual));
+  document.querySelectorAll("#vistas button").forEach(b => b.setAttribute("aria-selected", b.dataset.vista === vistaActual));
+  pintarKpis(S);
+  document.getElementById("contenido").innerHTML =
+    vistaActual === "matriz"  ? vistaMatriz(S)  :
+    vistaActual === "alertas" ? vistaAlertas(S) :
+    vistaActual === "fichas"  ? vistaFichas(S)  :
+    vistaActual === "manual"  ? vistaManual()   :
+    vistaActual === "qr"      ? vistaQR()       : vistaEditar(S);
+}
+
+document.getElementById("sectores").innerHTML = DATA.sectores.map((s,i) =>
+  '<button role="tab" aria-selected="' + (i===0) + '" data-i="' + i + '">' + esc(s.nombre) +
+  '<span class="n">' + s.unidades.length + '</span></button>').join("");
+document.getElementById("sectores").addEventListener("click", e => {
+  const b = e.target.closest("button"); if(!b) return;
+  sectorActual = Number(b.dataset.i); render();
+});
+const VISTAS_OK = ["matriz","alertas","fichas","manual","qr","editar"];
+let hashPropio = false;
+function vistaDelHash(){
+  const r = (location.hash || "").replace(/^#\/?/, "");
+  if(r === "") return "matriz";
+  return VISTAS_OK.indexOf(r) >= 0 ? r : null;
+}
+document.getElementById("vistas").addEventListener("click", e => {
+  const b = e.target.closest("button"); if(!b) return;
+  vistaActual = b.dataset.vista;
+  const nuevo = vistaActual === "matriz" ? "#/" : "#/" + vistaActual;
+  if(location.hash !== nuevo){ hashPropio = true; location.hash = nuevo; }
+  render();
+});
+window.addEventListener("hashchange", () => {
+  if(hashPropio){ hashPropio = false; return; }
+  const v = vistaDelHash();
+  if(v){ vistaActual = v; render(); }
+});
+document.getElementById("btnImprimir").addEventListener("click", () => {
+  vistaActual = "fichas"; render(); setTimeout(() => window.print(), 120);
+});
+document.getElementById("contenido").addEventListener("change", onCambio);
+document.getElementById("contenido").addEventListener("click", onAccion);
+window.addEventListener("beforeunload", e => { if(sinGuardar){ e.preventDefault(); e.returnValue = ""; } });
+document.getElementById("linkCap").href = DATA.url;
+document.getElementById("rel").textContent = DATA.relevamiento;
+document.getElementById("hoy").textContent = dmyD(HOY);
+const vistaInicial = vistaDelHash();
+if(vistaInicial) vistaActual = vistaInicial;
+render();
+</script>
+
+
+</body></html>

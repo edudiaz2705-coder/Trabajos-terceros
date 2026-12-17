@@ -73,7 +73,7 @@ details.ins li{margin:3px 0}
 <div class="hero"><div class="wrap">
  <div class="brand">Beccacece Hnos. S.A. · Seguridad e Higiene</div>
  <h1>Seguimientos de Seguridad del depósito</h1>
- <p>Un solo lugar para controlar persianas, hidrantes y matafuegos, racks y tableros eléctricos. Cada equipo tiene su QR, su check, su plano y su cronograma, y todo desvío termina en un plan de acción en el Registro Central.</p>
+ <p>Un solo lugar para controlar persianas, hidrantes y matafuegos, racks, tableros eléctricos y botiquines. Cada equipo tiene su QR, su check, su plano y su cronograma, y todo desvío termina en un plan de acción en el Registro Central.</p>
  <span class="tag">DPO · Pilar Seguridad</span>
 </div></div>
 
@@ -92,7 +92,7 @@ details.ins li{margin:3px 0}
 
 
  <h2 class="sec" id="raci">RACI · quién hace qué</h2>
- <p class="sub">Matriz de responsabilidades de los seguimientos (vale para persianas, hidrantes y matafuegos, racks y tableros). Propuesta inicial: confirmá nombres y roles.</p>
+ <p class="sub">Matriz de responsabilidades de los seguimientos (vale para persianas, hidrantes y matafuegos, racks, tableros y botiquines). Propuesta inicial: confirmá nombres y roles.</p>
  <div class="leg"><span><span class="rc AR">A/R</span> Responsable y aprobador</span><span><span class="rc R">R</span> Responsable: lo hace</span><span><span class="rc A">A</span> Aprobador: responde por el resultado (uno solo por tarea)</span><span><span class="rc C">C</span> Consultado</span><span><span class="rc I">I</span> Informado</span></div>
  <div class="tw"><table class="raci"><thead><tr><th>Actividad</th><th>Operario controlador</th><th>Referente de Seguridad e Higiene</th><th>Encargado de Mantenimiento</th><th>Jefe de Operaciones</th><th>Encargado de Sistemas</th></tr></thead><tbody id="rb"></tbody></table></div>
  <div class="note noprint">Cada fila tiene una sola persona o área con <b>A</b>: quien responde por que se haga. Los nombres de cada cargo se definen en la tabla de abajo.</div>
@@ -147,7 +147,7 @@ details.ins li{margin:3px 0}
   <li>Tocá <b>Guardar y sincronizar</b>: debe decir "Conectado". La clave se pide una sola vez por celular.</li>
   <li>No compartas la clave por fuera del equipo de controladores.</li>
  </ol></details>
- <div class="note"><b>Estado:</b> persianas ya está funcionando. Los otros tres seguimientos están en armado: se activan a medida que carguemos sus equipos en el plano y sus puntos de control.</div>
+ <div class="note"><b>Estado:</b> persianas, racks y botiquines ya están funcionando. Matafuegos, hidrantes, equipos de elevación y tableros eléctricos están en prueba: se terminan de activar a medida que carguemos sus equipos en el plano y sus puntos de control.</div>
 </div>
 <footer>Los controles y planes de acción se guardan en el Registro Central de PDA (planilla de Drive), no en cada celular.</footer>
 
@@ -178,7 +178,12 @@ var SEG=[
  {ico:"⚡",nom:"Tableros eléctricos",est:"ok",txt:"En prueba",
   meta:[["Equipos","47 puntos del plano eléctrico: 12 tableros, 15 llaves térmicas, 17 puestas a tierra, 2 medidores y la cámara transformadora"],["Frecuencia","Mensual · 2º miércoles"],["Responsables","Javier Mansilla y Eduardo Díaz"],["Pregunta DPO","2.4"]],
   desc:"Se controla todo lo que figura en el plano eléctrico, con la misma numeración del plano: tableros (10 puntos, desde afuera y sin abrir con tensión), llaves térmicas, puestas a tierra, medidores de luz y cámara transformadora, cada uno con su propio check. Un QR por punto, plano con filtro por tipo, OPL y PDA automático en el Registro Central.",
-  base:"../tableros/"}
+  base:"../tableros/"},
+ {ico:"\uD83E\uDDF0",nom:"Botiquines de primeros auxilios",est:"ok",txt:"Funcionando",
+  menu:[["Matriz","#/"],["Alertas","#/alertas"],["Fichas","#/fichas"],["Manual","#/manual"],["Etiquetas QR","#/qr"],["Editar","#/editar"]],
+  meta:[["Equipos","26 botiquines: 9 en dep\u00f3sito y oficinas y 17 de reparto"],["Frecuencia","Semanal \u00b7 lunes"],["Responsables","Guillermo Giraudo, Juan Manuel D\u00edaz y Gonzalo Robles"],["Pregunta DPO","12.1"]],
+  desc:"Control de contenido y vencimientos de cada botiqu\u00edn contra su ficha. La matriz cruza producto por botiqu\u00edn y las alertas avisan por nivel: 30 d\u00edas preventiva, 15 alta, 5 cr\u00edtica y vencido. Las fichas se imprimen para pegar en la tapa, con el QR de la capacitaci\u00f3n de primeros auxilios en cada una. Los botiquines de reparto conviven en dos modelos, camionero y FS-13, y cada uno muestra solo los productos que le corresponden.",
+  base:"../botiquines/"}
 ];
 var h="";
 SEG.forEach(function(s){
@@ -186,7 +191,7 @@ SEG.forEach(function(s){
  +'<div class="meta">'+s.meta.map(function(m){return '<span>'+m[0]+': <b>'+m[1]+'</b></span>';}).join("")+'</div></div>'
  +'<p class="desc">'+s.desc+'</p>';
  if(s.parts)h+='<div class="parts">'+s.parts.map(function(p){return '<span class="pt"><i class="dot" style="background:'+p[0]+'"></i>'+p[2]+' '+p[1]+' <span class="sam'+(p[3]?"":" no")+'">'+(p[3]?"SAM y LOTO":"sin LOTO")+'</span></span>';}).join("")+'</div>';
- h+='<div class="chips">'+MENU.map(function(m){return s.base?'<a class="chip" href="'+s.base+m[1]+'">'+m[0]+'</a>':'<span class="chip off" title="Disponible cuando se active este seguimiento">'+m[0]+'</span>';}).join("")+'</div></div>';
+ h+='<div class="chips">'+(s.menu||MENU).map(function(m){return s.base?'<a class="chip" href="'+s.base+m[1]+'">'+m[0]+'</a>':'<span class="chip off" title="Disponible cuando se active este seguimiento">'+m[0]+'</span>';}).join("")+'</div></div>';
 });
 document.getElementById("list").innerHTML=h;
 
@@ -195,7 +200,9 @@ var ROLES=[
  {c:"Referente de Seguridad e Higiene",n:"Eduardo Díaz",a:"Administra los seguimientos, los PDA y el cronograma"},
  {c:"Encargado de Mantenimiento",n:"Javier Mansilla",a:"Acciones correctivas; controla matafuegos e hidrantes junto con Eduardo Díaz"},
  {c:"Jefe de Operaciones",n:"Guillermo Beccacece",a:"Aprueba inversiones y recibe el aviso de control completo"},
- {c:"Encargado de Sistemas",n:"Matías Delafosse",a:"Soporte de la app, la clave y el Registro Central"}
+ {c:"Encargado de Sistemas",n:"Matías Delafosse",a:"Soporte de la app, la clave y el Registro Central"},
+ {c:"Campeón de botiquines de oficinas",n:"Guillermo Giraudo",a:"Control semanal de los botiquines de garita y sala de ventas"},
+ {c:"Campeón de botiquines de reparto",n:"Gonzalo Robles",a:"Control semanal de los 17 botiquines de la flota y el de la sala de camioneros"}
 ];
 var RK="seg_roles_v1",RS={};try{RS=JSON.parse(localStorage.getItem(RK)||"{}");}catch(e){}
 function esc(x){return String(x).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
