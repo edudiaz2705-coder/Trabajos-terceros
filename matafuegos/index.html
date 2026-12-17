@@ -2816,7 +2816,7 @@ function simTick(now){
 
 
 /* ---------- Vencimientos: selección por fecha ---------- */
-var VF={campo:"any",rango:"all",desde:"",hasta:""};
+var VF={campo:"any",rango:"all",desde:"",hasta:"",lotes:[]};
 function planoVenc(rows){var best={};rows.forEach(function(w){if(best[w.n]===undefined||(w.k!==null&&(best[w.n]===null||w.k<best[w.n])))best[w.n]=w.k;});
  return PINS.filter(function(p){return best[p.n]!==undefined;}).map(function(p){var k=best[p.n],c=k===null?"":k<0?"rojo":k<=30?"ambar":"verde";
   return '<div class="pin '+c+'" style="left:'+p.x+'%;top:'+p.y+'%" data-go="'+p.n+'" title="Matafuego '+p.n+'">'+p.n+'</div>';}).join("");}
@@ -2828,8 +2828,12 @@ function vVenc(v){
   if(VF.campo!=="p")ds.push(["Carga",x.c]);
   if(VF.campo!=="c")ds.push(["Prueba hidráulica",x.p]);
   ds.forEach(function(d){rows.push({n:p.n,t:d[0],f:d[1]||"",k:venDias(d[1]||"")});});});
- var r=VF.rango,lim={m30:30,m60:60,m90:90,m180:180,m365:365};
+ var lotMap={};rows.forEach(function(w){if(w.f){lotMap[w.f]=(lotMap[w.f]||0)+1;}});
+ var lotKeys=Object.keys(lotMap).sort();VF.lotes=VF.lotes.filter(function(f){return lotMap[f];});
+ var lotChips=lotKeys.map(function(f){var on=VF.lotes.indexOf(f)>=0,k=venDias(f);return '<button data-lote="'+f+'" class="'+(on?"pri":"")+'" style="'+(k<0?"border-color:var(--bad);":"")+'">'+f.split("-").reverse().join("/")+' ('+lotMap[f]+')</button>';}).join("");
+ var r=VF.lotes.length?"all":VF.rango,lim={m30:30,m60:60,m90:90,m180:180,m365:365};
  rows=rows.filter(function(w){
+  if(VF.lotes.length)return VF.lotes.indexOf(w.f)>=0;
   if(r==="sin")return w.k===null;
   if(w.k===null)return false;
   if(r==="venc")return w.k<0;
@@ -2845,13 +2849,14 @@ function vVenc(v){
  +'<div class="row noprint" style="gap:8px;flex-wrap:wrap;margin:8px 0"><select id="vfCampo">'+O("any","Carga y prueba hidráulica",VF.campo)+O("c","Solo carga",VF.campo)+O("p","Solo prueba hidráulica",VF.campo)+'</select>'
  +'<select id="vfRango">'+O("all","Todos",r)+O("venc","Vencidos",r)+O("m30","Vencen en 30 días",r)+O("m60","Vencen en 60 días",r)+O("m90","Vencen en 90 días",r)+O("m180","Vencen en 6 meses",r)+O("m365","Vencen en 1 año",r)+O("rango","Entre dos fechas…",r)+O("sin","Sin fecha cargada",r)+'</select>'
  +(r==="rango"?'<label>Desde <input type="date" id="vfDesde" value="'+esc(VF.desde)+'"></label><label>Hasta <input type="date" id="vfHasta" value="'+esc(VF.hasta)+'"></label>':'')+'</div>'
- +'<div class="mut" style="margin-bottom:6px"><b>'+rows.length+'</b> resultado'+(rows.length===1?"":"s")+' al '+iso(hoy).split("-").reverse().join("/")+'</div>'
+ +(lotKeys.length?'<div class="noprint" style="margin:6px 0"><div class="mut" style="margin-bottom:4px"><b>Lotes de fecha cargados</b> (tocá uno o varios; entre paréntesis, cuántos matafuegos tienen esa fecha)'+(VF.lotes.length?' · <a href="#" data-lote="__clr" style="color:var(--navy)">Quitar selección</a>':'')+'</div><div class="row" style="gap:6px;flex-wrap:wrap">'+lotChips+'</div></div>':'')
+  +'<div class="mut" style="margin-bottom:6px"><b>'+rows.length+'</b> resultado'+(rows.length===1?"":"s")+' al '+iso(hoy).split("-").reverse().join("/")+'</div>'
  +'<div class="plano" style="margin:8px 0">'+'<img src="'+IMG+'" alt="Plano del depósito">'+planoVenc(rows)+'</div>'
  +'<div class="leg"><span><i class="dot" style="background:var(--bad)"></i>Vencido</span><span><i class="dot" style="background:var(--warn)"></i>Vence en 30 días o menos</span><span><i class="dot" style="background:var(--ok)"></i>Más de 30 días</span><span><i class="dot" style="background:var(--gris)"></i>Sin fecha</span></div>'
  +(rows.length?'<div style="overflow:auto"><table><thead><tr><th>Nº</th><th>Sector</th><th>Clase</th><th>Qué vence</th><th>Fecha</th></tr></thead><tbody>'+fila+'</tbody></table></div>':'<div class="warn">No hay matafuegos para ese criterio.</div>')+'</div>';
 }
 document.addEventListener("change",function(e){var t=e.target;if(!t||!t.id)return;if(t.id==="vfCampo"||t.id==="vfRango"||t.id==="vfDesde"||t.id==="vfHasta"){if(t.id==="vfCampo")VF.campo=t.value;if(t.id==="vfRango")VF.rango=t.value;if(t.id==="vfDesde")VF.desde=t.value;if(t.id==="vfHasta")VF.hasta=t.value;vVenc($("#view"));}});
-document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest('[data-act="printvenc"]');if(b){window.print();}});
+document.addEventListener("click",function(e){var l=e.target.closest&&e.target.closest("[data-lote]");if(l){e.preventDefault();var f=l.dataset.lote;if(f==="__clr")VF.lotes=[];else{var i=VF.lotes.indexOf(f);if(i>=0)VF.lotes.splice(i,1);else VF.lotes.push(f);}vVenc($("#view"));return;}var b=e.target.closest&&e.target.closest('[data-act="printvenc"]');if(b){window.print();}});
 /* ---------- vistas ---------- */
 var route=["plano"];
 function nav(){
