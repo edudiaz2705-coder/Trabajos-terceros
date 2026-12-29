@@ -399,16 +399,33 @@ const CONTRACTORS = {
         ["Cláusula de no repetición","Mercantil Andina renuncia a reclamar o iniciar acción de repetición o de regreso contra las empresas citadas (Beccacece Hnos. S.A., Logística La Reja y Felhu S.A.), sus funcionarios, obreros y empleados, por las prestaciones que deba abonar por accidentes ocurridos en ocasión del trabajo. No tiene vigencia propia: rige con el certificado. Cesa si el comitente no cumple estrictamente las medidas de prevención, higiene y seguridad o infringe la Ley 19.587, su Decreto 351/79 y la normativa de la SRT, provincias y CABA."]
       ],
       libre:"Libre deuda del 29/09/2026 (período 16/07 – 19/10/2026): pagos al día. Falta el libre deuda del período nuevo.",
-      provisorio:"Certificado provisorio emitido el 19/10/2026: el plazo para pedir la póliza venció el 03/11/2026. Confirmar que se haya recibido."}}
+      provisorio:"Certificado provisorio emitido el 19/10/2026: el plazo para pedir la póliza venció el 03/11/2026. Confirmar que se haya recibido."}},
+  pavon:{nombre:"Pavón Ariel Martín", rubro:"Techista — cobertura hasta 20 m (contratado; lleva 2 personas a cargo)", av:"PA", h:'',
+    caps:["alt"],
+    seguro:{cia:"Seguros Bernardino Rivadavia", tipo:"Accidentes Personales (nómina de 3 asegurados)", poliza:"58/048727", cert:"58/048727",
+      actividad:"Techista hasta 20 m de altura", desde:"2026-12-04", hasta:"2027-12-04",
+      norep:true, norepTxt:"vigente mientras dure el certificado (04/12/2026 al 04/12/2027); endosado a favor de Beccacece Hnos. S.A. (CUIT 30-52949908-2); la aseguradora avisa a Beccacece en forma fehaciente ante falta de pago o incumplimiento, dentro de los 10 días",
+      exclusiones:"La cláusula de no repetición cubre las prestaciones a personal dependiente o ex dependiente de la empresa contratista, por accidentes del trabajo o enfermedades profesionales, también en el trayecto. Sumas: muerte e invalidez $20.000.000; asistencia médica y farmacéutica $2.000.000 (franquicia $15.000).",
+      altura:"El certificado ampara la actividad de techista hasta 20 m de altura.",
+      detalle:[
+        ["Aseguradora y póliza","Seguros Bernardino Rivadavia Coop. Ltda. · Accidentes Personales · póliza 58/048727."],
+        ["Vigencia","04/12/2026 al 04/12/2027. Certificado extendido en La Plata el 04/12/2026."],
+        ["Actividad amparada","Techista hasta 20 m de altura."],
+        ["Asegurados (nómina)","Pavón Ariel Martín (contratante), Pereira Jonathan Rodrigo Rubén y Gutiérrez Agustín Leonel. Los tres con alta el 04/12/2026. Los documentos y fechas de nacimiento figuran en el certificado original, que S&H guarda en papel."],
+        ["Sumas aseguradas","Muerte e invalidez permanente total y parcial: $20.000.000 · Asistencia médica y farmacéutica: $2.000.000 (franquicia $15.000) · Sepelio hasta $350.000 · Alojamiento y traslado hasta $100.000."],
+        ["Cláusula de no repetición","La aseguradora renuncia a iniciar acción de repetición o de regreso contra el endosatario (Beccacece Hnos. S.A.), sus directores, funcionarios y empleados, por las prestaciones que deba otorgar al personal de la empresa contratista por accidentes del trabajo o enfermedades profesionales, incluido el trayecto. No tiene vigencia propia: rige con el certificado."],
+        ["Aviso a Beccacece","El asegurador se obliga a comunicar al endosatario, en forma fehaciente, los incumplimientos de la póliza y la falta de pago, dentro de los 10 días de verificados."]
+      ]}}
 };
 /* adjuntos de certificado por contratista (memoria) */
-const polizaDoc={}; Object.keys(CONTRACTORS).forEach(c=>polizaDoc[c]=null); polizaDoc.mansilla=""; polizaDoc.chazarreta="certificado-64580105 (19/10/2026) + libre deuda 29/09/2026";
+const polizaDoc={}; Object.keys(CONTRACTORS).forEach(c=>polizaDoc[c]=null); polizaDoc.pavon="certificado póliza 58/048727 (04/12/2026) — original en papel en S&H"; polizaDoc.mansilla=""; polizaDoc.chazarreta="certificado-64580105 (19/10/2026) + libre deuda 29/09/2026";
 /* Rubros que cubre cada contratista segun su certificado (S&H los puede ajustar en la app) */
 CONTRACTORS.mansilla.rubros=['elec','alt'];
 CONTRACTORS.chazarreta.rubros=['alb','plom','pint','mant','alt'];
+CONTRACTORS.pavon.rubros=['alt'];
 /* Habilitacion de altura: tope de metros segun certificado (null = el certificado no fija maximo) */
 const HABIL={alt:{n:'Trabajos en altura (SOP 07)'}};
-const ALT_MAX={mansilla:null,chazarreta:4};
+const ALT_MAX={mansilla:null,chazarreta:4,pavon:20};
 function altTope(cid){return Object.prototype.hasOwnProperty.call(ALT_MAX,cid)?ALT_MAX[cid]:null;}
 function altHab(cid){return rubrosDe(cid).includes('alt');}
 /* clausula de no repeticion: vigente si el certificado la trae y no esta vencido (rige con el certificado) */
@@ -423,6 +440,8 @@ Object.keys(CONTRACTORS).forEach(cid=>{
   capReg[cid]={};
   CONTRACTORS[cid].caps.forEach(k=>capReg[cid][k]={fecha:FECHA_BASE, presente:true, nota:100, okRef:true, okLic:true, firmas:[]});
 });
+/* Pavón: la capacitación de altura se dio el 04/12/2026 (informado por S&H); faltan examen, doble OK y hoja de firmas, por eso NO figura como cumplida */
+capReg.pavon.alt={fecha:'2026-12-04', presente:true, nota:null, okRef:false, okLic:false, firmas:[]};
 /* constancias de capacitación interna firmadas el 17/07/2026 por el Lic. Fabián N. Arias (escaneo embebido) */
 const PLANILLAS = {};
 ['mansilla','chazarreta'].forEach(cid=>{if(capReg[cid])Object.keys(capReg[cid]).forEach(k=>capReg[cid][k].firmas.push('Constancia de capacitación interna 17-07 — '+cid));});
@@ -468,6 +487,28 @@ function segAlturaBlock(cids,pts){
   if(!pts.some(p=>p.t==='PT ALTURA'))return '';
   const l=cids.map(c=>{const s=CONTRACTORS[c]&&CONTRACTORS[c].seguro;return s&&s.altura?`<b>${CONTRACTORS[c].av}:</b> ${s.altura}`:'';}).filter(Boolean);
   return l.length?`<div style="margin-bottom:13px;background:var(--warn-bg);border:1px solid #e8c79c;border-radius:8px;padding:10px 12px"><div class="k" style="color:var(--warn)">Condición del seguro para trabajo en altura</div><div style="font-size:12.5px;line-height:1.55">${l.join('<br>')}</div></div>`:'';
+}
+/* Registro de LOTO (SOP 11): se imprime dentro de todo permiso que incluya PT ELÉCTRICO y se completa a mano durante el trabajo */
+function lotoBlock(pts){
+  if(!(pts||[]).some(p=>p.c==='pt-elec'))return '';
+  const ln='<span style="display:inline-block;border-bottom:1px solid var(--ink);min-width:150px;height:14px;vertical-align:bottom"></span>';
+  const row=(k,v)=>`<tr><td style="padding:6px 8px;border:1px solid var(--line);font-size:12px;font-weight:600;width:42%;background:#faf7f0">${k}</td><td style="padding:6px 8px;border:1px solid var(--line);font-size:12px">${v}</td></tr>`;
+  const bx='☐';
+  return `<div style="margin-bottom:13px;border:2px solid var(--navy);border-radius:8px;padding:10px 12px">
+    <div class="k" style="color:var(--navy)">Registro de bloqueo y etiquetado — LOTO (SOP 11)</div>
+    <div style="font-size:11.5px;color:var(--muted);margin:3px 0 8px">Se completa durante el trabajo. Un candado y una tarjeta por persona; si trabaja más de una persona sobre el equipo, usar el pestillo multicandado de la estación de bloqueo del taller.</div>
+    <table style="width:100%;border-collapse:collapse">
+      ${row('Equipo o tablero intervenido',ln)}
+      ${row('Puntos de aislación (disyuntor, llave térmica, seccionador)',ln)}
+      ${row('Responsable del bloqueo (nombre)',ln)}
+      ${row('Candado Nº / color y tarjeta puesta por',ln)}
+      ${row('Hora del bloqueo',ln)}
+      ${row('Ausencia de tensión verificada con (instrumento)',ln+'<br>'+bx+' Foto de la medición cargada')}
+      ${row('Candados retirados de la estación LOTO del taller',bx+' Sí &nbsp; '+bx+' No')}
+      ${row('Retiro del bloqueo: quién y hora',ln)}
+      ${row('Área despejada y personal fuera de la zona',bx+' Sí &nbsp; '+bx+' No')}
+      ${row('Candados y tarjetas devueltos a la estación',bx+' Sí &nbsp; '+bx+' No')}
+    </table></div>`;
 }
 function verPlanilla(cid){fetch(PLANILLAS[cid]).then(r=>r.blob()).then(b=>window.open(URL.createObjectURL(b),'_blank'));}
 /* compatibilidad: capDates lee la fecha desde capReg */
@@ -644,6 +685,16 @@ const DATA = [
    riesgos:"Chispas y proyecciones por soldadura en sitio, riesgo de incendio, tensión en tablero de comando, atrapamiento por barreras.",
    precau:"Combinación PT Eléctrico + Caliente (soldadura en sitio). Extintor en el puesto, retiro de material combustible, pantalla de soldadura y EPP, corte de tensión en tablero durante montaje, delimitación de zona de barreras.",
    terminado:false},
+
+  {id:"dic-chapas", fecha:"04 y 05/12/2026", fechaISO:"2026-12-04", critico:true,
+   titulo:"Reemplazo de chapas de zinc — techo de la Nave 1",
+   detalle:"Retiro de chapas de zinc deterioradas y colocación de chapas nuevas blancas en el techo de la Nave 1, durante dos jornadas (viernes 04 y sábado 05/12/2026). Tres operarios sobre el techo, con arnés anclado al cable de la línea de vida. Evidencia: 4 fotos (2 donde se ve el cabo enganchado a la línea de vida). Cargado a posteriori por S&H.",
+   activo:"Cubierta de chapa de zinc — Nave 1 (trabajo en techos)",
+   resp:["pavon"], asis:[], asisText:"Lo hacen 3 personas contratadas por Pavón: Ariel Martín Pavón, Jonathan Rodrigo Rubén Pereira y Agustín Leonel Gutiérrez (los tres en la nómina del seguro)",
+   pts:[{t:"PT ALTURA",c:"pt-alt"}], caps:["alt"],
+   riesgos:"Caída de altura y caída a través de la cubierta o de las aberturas que quedan al retirar chapas; superficie resbaladiza; viento; calor.",
+   precau:"Arneses chequeados antes de iniciar la tarea (informado por S&H). Cabo de arnés enganchado a la línea de vida. Pendiente de completar: PT de altura y ATS firmados (a adjuntar en papel), cubrir o señalizar las aberturas al retirar chapas, registro del chequeo previo de arneses, hoja de firmas de la capacitación del 04/12 y vallado o señalización del sector bajo el techo.",
+   terminado:true},
 
   {"id": "n-escaleras", "fecha": "May–Nov 2026 · a confirmar", "fechaISO": "2026-11-01", "critico": true, "titulo": "Escaleras fijas con jaula de protección (fabricación)", "detalle": "Fabricación de escaleras fijas (tipo marina) con aros de protección en caño y peldaños, con corte en tronzadora, soldadura y pintura amarilla de seguridad. Fotos del armado, la soldadura y las escaleras terminadas.", "activo": "Escaleras fijas de acceso (estructura metálica) — taller / playón", "resp": ["chazarreta"], "asis": ["mansilla"], "asisText": "Mansilla acompaña, cada uno según su rol", "pts": [{"t": "PT CALIENTE", "c": "pt-cal"}], "caps": ["herr", "cal", "ind"], "riesgos": "Chispas y proyecciones, riesgo de incendio, quemaduras, cortes con tronzadora, manipulación de piezas largas, radiación de arco.", "precau": "PT Caliente, extintor en el puesto, retiro de material combustible, careta, guantes y mangas de descarne, delantal y calzado de seguridad; protección en la tronzadora. La instalación en altura de las escaleras requiere además PT Altura.", "terminado": true},
 
@@ -1095,6 +1146,7 @@ function openPT(id){
       <div style="margin-bottom:13px"><div class="k">Contratista(s)</div><div style="font-size:13px">${resp}</div></div>
       <div style="margin-bottom:13px"><div class="k">Cobertura de seguro</div><div style="font-size:12.5px;line-height:1.5">${d.resp.map(cid=>{const s=CONTRACTORS[cid].seguro;if(!s)return '';const st=polizaStatus(s.hasta);return `${CONTRACTORS[cid].av}: ${s.cia} pól. ${s.poliza} — ${st.txt} (vence ${fmt(new Date(s.hasta+'T12:00:00'))})`;}).filter(Boolean).join('<br>')}</div></div>
       ${segAlturaBlock(d.resp,d.pts)}
+      ${lotoBlock(d.pts)}
       <div style="margin-bottom:13px"><div class="k">Riesgos asociados</div><div style="font-size:13px;line-height:1.5">${d.riesgos}</div></div>
       <div style="margin-bottom:13px"><div class="k">Precauciones / medidas de control</div><div style="font-size:13px;line-height:1.5">${d.precau}</div></div>
       <div style="margin-bottom:13px"><div class="k">EPP obligatorio para este trabajo (ER CONTRATISTAS 25)</div><div style="font-size:13px;line-height:1.5">${eppPara(d.pts)}</div></div>
@@ -1447,7 +1499,7 @@ function pdaSeed(){
       seg('p-racks','Racks',['mansilla'],null,'')
     ],
     registros:[],
-    contactos:{mansilla:{mail:'',tel:''},chazarreta:{mail:'',tel:''}},
+    contactos:{mansilla:{mail:'',tel:''},chazarreta:{mail:'',tel:''},pavon:{mail:'',tel:''}},
     feriados:[...FERIADOS_BASE]
   };
 }
@@ -2333,6 +2385,7 @@ function openOTPT(id){
     <div style="margin-bottom:13px"><div class="k">Contratista(s)</div><div style="font-size:13px">${o.contratistas.map(pdCname).join(', ')}</div></div>
     <div style="margin-bottom:13px"><div class="k">Cobertura de seguro</div><div style="font-size:12.5px;line-height:1.5">${seg}</div></div>
     ${segAlturaBlock(o.contratistas,t.pts)}
+    ${lotoBlock(t.pts)}
     ${o.altM?`<div style="margin-bottom:13px"><div class="k">Altura declarada del trabajo</div><div style="font-size:13px"><b>${o.altM} m</b>${o.contratistas.map(c=>altTope(c)?' · tope de cobertura de '+esc(pdCname(c))+': '+altTope(c)+' m':' · '+esc(pdCname(c))+': el certificado no fija tope').join('')}</div></div>`:''}
     <div style="margin-bottom:13px"><div class="k">EPP obligatorio</div><div style="font-size:13px;line-height:1.5">${esc(t.epp)}</div></div>
     <div style="margin-bottom:13px"><div class="k">Capacitaciones necesarias</div><ul style="margin:5px 0 0 18px;font-size:13px;line-height:1.8">${caps}</ul></div>
