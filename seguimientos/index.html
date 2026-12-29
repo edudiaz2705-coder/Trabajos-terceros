@@ -181,13 +181,17 @@ var SEG=[
   base:"../tableros/"},
  {ico:"\uD83E\uDDF0",nom:"Botiquines de primeros auxilios",est:"ok",txt:"Funcionando",
   menu:[["Matriz","#/"],["Alertas","#/alertas"],["Fichas","#/fichas"],["Manual","#/manual"],["Etiquetas QR","#/qr"],["Editar","#/editar"]],
-  meta:[["Equipos","26 botiquines: 9 en dep\u00f3sito y oficinas y 17 de reparto"],["Frecuencia","Semanal \u00b7 lunes"],["Responsables","Guillermo Giraudo, Juan Manuel D\u00edaz y Gonzalo Robles"],["Pregunta DPO","12.1"]],
+  meta:[["Equipos","27 equipos: 9 botiquines del dep\u00f3sito, 1 DEA y 17 botiquines de reparto"],["Frecuencia","Semanal \u00b7 lunes"],["Responsables","Guillermo Giraudo, Juan Manuel D\u00edaz y Gonzalo Robles"],["Pregunta DPO","12.1"]],
   desc:"Control de contenido y vencimientos de cada botiqu\u00edn contra su ficha. La matriz cruza producto por botiqu\u00edn y las alertas avisan por nivel: 30 d\u00edas preventiva, 15 alta, 5 cr\u00edtica y vencido. Las fichas se imprimen para pegar en la tapa, con el QR de la capacitaci\u00f3n de primeros auxilios en cada una. Los botiquines de reparto conviven en dos modelos, camionero y FS-13, y cada uno muestra solo los productos que le corresponden.",
   base:"../botiquines/"},
  {ico:"👁️",nom:"Lavaojos",est:"ok",txt:"En prueba",
   meta:[["Equipos","2 lavaojos: taller y nave 2 (no hay duchas de emergencia)"],["Frecuencia","Mensual · día 26, el mismo día que persianas y racks"],["Responsables","Eduardo Díaz y Javier Mansilla"],["Pregunta DPO","5.2"]],
   desc:"Check de 8 puntos por lavaojos: acceso libre y señalizado, que se active y salga agua, agua limpia y chorros parejos, tapas protectoras, caudal y presión, estado general, líquido de lavado vigente (si es portátil) y orden. Si falla un punto crítico, el lavaojos se señaliza como fuera de servicio y se genera el PDA en el Registro Central. Un QR por lavaojos, plano, OPL y cronograma.",
-  base:"../lavaojos/"}
+  base:"../lavaojos/"},
+ {ico:"🗺️",nom:"Plano general",est:"ok",txt:"Nuevo",
+  meta:[["Qué muestra","Todos los equipos en un solo plano, con una casilla por tipo"],["Cómo se usa","Tildás matafuegos, hidrantes, lavaojos, botiquines, DEA, etc. y se van sumando"]],
+  desc:"Un plano único del depósito donde elegís qué querés ver. Cada tipo de equipo tiene su color; al tocar un punto se ve cuál es y se abre su control. Sirve para recorrer el depósito, preparar auditorías y detectar zonas sin cobertura.",
+  base:"../plano/"}
 ];
 var h="";
 SEG.forEach(function(s){
