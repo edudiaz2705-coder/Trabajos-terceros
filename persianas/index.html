@@ -2543,7 +2543,7 @@ function secondWed(y,m){var d=new Date(y,m,1),c=0;while(true){if(d.getDay()===3)
 function defCrono(){
  var out=[],now=new Date();now.setHours(0,0,0,0);
  for(var i=0;i<13;i++){
-  var y=2026+Math.floor((11+i)/12),m=(11+i)%12,d=secondWed(y,m);
+  var y=2027+Math.floor(i/12),m=i%12,d=secondWed(y,m);
   if(d<=now){d=new Date(now);do{d.setDate(d.getDate()+1);}while(d.getDay()!==3);}
   while(d.getDay()===0||isHoliday(d))d.setDate(d.getDate()+1);
   out.push({ref:y+"-"+pad(m+1),fecha:iso(d),resp:"Juan Manuel Díaz"});

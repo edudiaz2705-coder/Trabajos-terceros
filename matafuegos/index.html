@@ -2609,7 +2609,7 @@ function shrink(file,cb){var fr=new FileReader();fr.onload=function(){var im=new
 /* ---------- cronograma ---------- */
 function nthWed(y,m,k){var d=new Date(y,m,1),c=0;while(true){if(d.getDay()===3){c++;if(c===k)break;}d.setDate(d.getDate()+1);}return d;}
 function defCrono(){
- var out=[],now=new Date();now.setHours(0,0,0,0);var cur=refOf(now);
+ var out=[],now=new Date();now.setHours(0,0,0,0);if(now<new Date(2027,0,1))now=new Date(2027,0,1);var cur=refOf(now);
  for(var i=0;i<26;i++){
   var y=now.getFullYear()+Math.floor((now.getMonth()+Math.floor(i/2))/12),m=(now.getMonth()+Math.floor(i/2))%12,q=i%2===0?"A":"B";
   var ref=y+"-"+pad(m+1)+"-"+q;if(ref<cur)continue;
