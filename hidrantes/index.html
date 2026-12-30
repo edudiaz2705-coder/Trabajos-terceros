@@ -2449,7 +2449,7 @@ var N=25,WX=22,HY=17.93;
 var PINS_BASE=[{"n": 1, "x": 87.8, "y": 81.2, "manual": false}, {"n": 2, "x": 73.5, "y": 65.4, "manual": false}, {"n": 3, "x": 45.2, "y": 71.1, "manual": false}, {"n": 4, "x": 29.2, "y": 92.8, "manual": false}, {"n": 5, "x": 14.7, "y": 93.0, "manual": false}, {"n": 6, "x": 14.8, "y": 80.8, "manual": false}, {"n": 7, "x": 29.5, "y": 80.5, "manual": false}, {"n": 8, "x": 32.8, "y": 77.2, "manual": false}, {"n": 9, "x": 24.4, "y": 65.7, "manual": false}, {"n": 10, "x": 38.7, "y": 64.1, "manual": false}, {"n": 11, "x": 41.2, "y": 58.4, "manual": false}, {"n": 12, "x": 42.6, "y": 51.5, "manual": false}, {"n": 13, "x": 32.5, "y": 61.3, "manual": false}, {"n": 14, "x": 24.4, "y": 61.2, "manual": false}, {"n": 15, "x": 18.9, "y": 53.7, "manual": false}, {"n": 16, "x": 24.5, "y": 51.0, "manual": false}, {"n": 17, "x": 24.1, "y": 41.2, "manual": false}, {"n": 18, "x": 32.5, "y": 43.4, "manual": false}, {"n": 19, "x": 39.3, "y": 41.8, "manual": false}, {"n": 20, "x": 39.2, "y": 35.0, "manual": false}, {"n": 21, "x": 39.3, "y": 30.8, "manual": false}, {"n": 22, "x": 31.8, "y": 35.1, "manual": false}, {"n": 23, "x": 24.7, "y": 35.0, "manual": false}, {"n": 24, "x": 24.5, "y": 30.6, "manual": false}, {"n": 25, "x": 13.4, "y": 36.8, "manual": false}];
 var CAPS={};
 var PINS=PINS_BASE.slice();
-var SECT_DEF={"1": "Hidrante exterior (junto al punto de reunión)", "2": "Playa de maniobras, sendero este", "3": "Nave II, acceso este (estacionamiento gerencia)", "4": "Nave III", "5": "Nave III", "6": "Nave III", "7": "Nave III", "8": "Nave II, pared sur", "9": "Nave II, pared norte", "10": "Nave II, pared norte", "11": "Nave I sur", "12": "Nave I sur", "13": "Nave I sur, pared sur", "14": "Nave I sur, pared sur", "15": "Clasificación de envases", "16": "Nave I sur", "17": "Nave I norte", "18": "Nave I norte", "19": "Nave I norte", "20": "Nave I norte", "21": "Nave I norte, pared norte (descarga acarreo)", "22": "Nave I norte", "23": "Nave I norte", "24": "Nave I norte, pared norte (descarga acarreo)", "25": "Nave I, acceso oeste (zona alarma)"};
+var SECT_DEF={"1": "Toma de bomberos (junto al punto de reunión)", "2": "Playa de maniobras, sendero este", "3": "Nave II, acceso este (estacionamiento gerencia)", "4": "Nave III", "5": "Nave III", "6": "Nave III", "7": "Nave III", "8": "Nave II, pared sur", "9": "Nave II, pared norte", "10": "Nave II, pared norte", "11": "Nave I sur", "12": "Nave I sur", "13": "Nave I sur, pared sur", "14": "Nave I sur, pared sur", "15": "Clasificación de envases", "16": "Nave I sur", "17": "Nave I norte", "18": "Nave I norte", "19": "Nave I norte", "20": "Nave I norte", "21": "Nave I norte, pared norte (descarga acarreo)", "22": "Nave I norte", "23": "Nave I norte", "24": "Nave I norte, pared norte (descarga acarreo)", "25": "Nave I, acceso oeste (zona alarma)"};
 var DEFAULT_URL="https://script.google.com/macros/s/AKfycbzSo4wWcihef2Xnrwkl94mX4mARDSfdMPQtjbbe7Veje67Ij3rVpQ8NZadkiUPSrhpZvg/exec";
 var ITEMS=[
  {k:"gabinete",t:"Nicho o gabinete y acceso",crit:true,man:true,hint:"El nicho está completo, con puerta y vidrio sanos, se abre sin forzar y tiene el paso libre (nada apoyado ni apilado adelante).",acc:"Liberar el acceso y reparar la puerta, el vidrio o la cerradura del nicho."},
@@ -2462,10 +2462,9 @@ var ITEMS=[
 ];
 var TALLER_N=1;
 var TALLER=[
- {k:"columna",t:"Hidrante: columna y bocas",crit:true,man:true,hint:"La columna está firme, sin golpes ni pérdidas; las bocas tienen sus tapas y las roscas están sanas.",acc:"Reparar el hidrante o reponer las tapas; avisar a Mantenimiento."},
- {k:"acceso",t:"Acceso libre y señalización",crit:true,man:true,hint:"El hidrante se ve y se llega sin obstáculos (nada estacionado ni apilado alrededor); está pintado y señalizado.",acc:"Liberar el acceso y repintar o señalizar el hidrante."},
- {k:"valvula",t:"Válvula y prueba de apertura",crit:true,man:true,hint:"Abre y cierra sin trabarse y sin pérdidas; al abrirla sale agua con presión.",acc:"Reparar la válvula o la alimentación; avisar a Mantenimiento y a Seguridad e Higiene."},
- {k:"drenaje",t:"Drenaje y entorno",crit:false,man:true,hint:"El drenaje no está tapado, no hay agua estancada y el piso alrededor está firme.",acc:"Destapar el drenaje y reparar el entorno."}
+ {k:"columna",t:"Caño y bocas de conexión",crit:true,man:true,hint:"Es el caño donde los bomberos conectan sus mangueras: firme, sin golpes ni pérdidas; las bocas tienen sus tapas y las roscas están sanas. No tiene nicho ni manguera propia.",acc:"Reparar el caño o reponer las tapas y revisar las roscas; avisar a Mantenimiento."},
+ {k:"acceso",t:"Acceso libre y señalización",crit:true,man:true,hint:"La toma se ve y se llega con el camión de bomberos sin obstáculos (nada estacionado ni apilado alrededor); está pintada y señalizada como toma de bomberos.",acc:"Liberar el acceso y repintar o señalizar la toma de bomberos."},
+ {k:"drenaje",t:"Entorno y piso",crit:false,man:true,hint:"El piso alrededor está firme, sin pozos ni agua estancada, y el caño está bien fijado.",acc:"Reparar el piso o la fijación del caño."}
 ];
 var RESP=["Javier Mansilla","Eduardo Díaz","Otro"];
 var HOL=["01-01","24-03","02-04","01-05","25-05","20-06","09-07","08-12","25-12"];
@@ -2593,7 +2592,7 @@ function alerta(){
  else if(S.queue.length)h+='<div class="warn" style="margin-bottom:10px">'+S.queue.length+' envío'+(S.queue.length>1?"s":"")+' pendiente'+(S.queue.length>1?"s":"")+' de llegar al Registro Central. '+esc(ST.err||"")+' <a href="#/datos">Ver</a></div>';
  if(a){
   var late=a.days<0;
-  h+='<a href="#/ruta" style="text-decoration:none"><div class="'+(late?"alert":"warn")+'" style="margin-bottom:10px;color:var(--ink)"><b>'+(late?"Control quincenal VENCIDO":"Control quincenal de nichos de manguera")+'</b> · '+(late?"era el ":"es el ")+fmt(a.c.fecha)+(a.days>=0?(a.days===0?" (hoy)":" (en "+a.days+" día"+(a.days>1?"s":"")+")"):" (hace "+(-a.days)+" día"+(-a.days>1?"s":"")+")")+' · faltan <b>'+a.k+'</b> '+(a.k>1?"nichos de manguera":"nicho de manguera")+'. Tocá para ver el recorrido.</div></a>';
+  h+='<a href="#/ruta" style="text-decoration:none"><div class="'+(late?"alert":"warn")+'" style="margin-bottom:10px;color:var(--ink)"><b>'+(late?"Control quincenal VENCIDO":"Control quincenal de nichos de manguera")+'</b> · '+(late?"era el ":"es el ")+fmt(a.c.fecha)+(a.days>=0?(a.days===0?" (hoy)":" (en "+a.days+" día"+(a.days>1?"s":"")+")"):" (hace "+(-a.days)+" día"+(-a.days>1?"s":"")+")")+' · faltan <b>'+a.k+'</b> '+(a.k>1?"puntos (nichos y toma de bomberos)":"punto (nicho o toma de bomberos)")+'. Tocá para ver el recorrido.</div></a>';
  }
  el.innerHTML=h;
  checkNotif(a);
@@ -2685,7 +2684,7 @@ function rutaPins(order,sel){
  return linesSvg()+PINS.map(function(p){
   var e=estadoP(p.n),idx=-1;order.forEach(function(o,i){if(o.n===p.n)idx=i;});
   var s=R.sim&&R.sim.at===p.n;
-  return '<div class="pin '+e+(p.manual?" manual":"")+(idx===0?" next":"")+(s?" big":"")+'" style="left:'+p.x+'%;top:'+p.y+'%" data-go="'+p.n+'" title="Nicho de manguera '+p.n+'">'+p.n+(p.manual?'<span class="m">M</span>':"")+'</div>';
+  return '<div class="pin '+e+(p.manual?" manual":"")+(idx===0?" next":"")+(s?" big":"")+'" style="left:'+p.x+'%;top:'+p.y+'%" data-go="'+p.n+'" title="'+nomN(p.n)+'">'+p.n+(p.manual?'<span class="m">M</span>':"")+'</div>';
  }).join("");
 }
 function rutaLayer(){
@@ -2717,7 +2716,7 @@ function rutaInfo(){
  var nx=order[0];
  if(nx){
   var dm=pos&&calOk()?" · ≈ "+Math.round(dist(pos,nx)/mpu())+" m":"";
-  h+='<div class="okbox" style="margin-bottom:8px;background:#fffaf0;border-color:var(--gold)"><b>Siguiente: nicho de manguera Nº '+nx.n+'</b>'+(nx.manual?" ":"")+' · '+esc(sect(nx.n))+dm+'<div class="row" style="margin-top:6px"><button class="gold" data-go="'+nx.n+'">Abrir control Nº '+nx.n+'</button></div></div>';
+  h+='<div class="okbox" style="margin-bottom:8px;background:#fffaf0;border-color:var(--gold)"><b>Siguiente: '+(nx.n===TALLER_N?'toma de bomberos Nº ':'nicho de manguera Nº ')+nx.n+'</b>'+(nx.manual?" ":"")+' · '+esc(sect(nx.n))+dm+'<div class="row" style="margin-top:6px"><button class="gold" data-go="'+nx.n+'">Abrir control Nº '+nx.n+'</button></div></div>';
   if(pos){var near=order.filter(function(p){return dist(pos,p)<(calOk()&&pos.src==="gps"?15*mpu():90);})[0];if(near&&near!==nx)h+='<div class="warn" style="margin-bottom:8px">Estás cerca de la Nº '+near.n+': <a href="#/p/'+near.n+'">abrir su control</a>.</div>';}
  }else h+='<div class="okbox" style="margin-bottom:8px"><b>Recorrido completo.</b> Todos los nichos de manguera tienen su control de esta quincena.</div>';
  if(R.sim&&R.sim.at)h+='<div class="mut">Simulación: llegando a la Nº '+R.sim.at+'</div>';
@@ -2790,7 +2789,7 @@ function render(){
  if(configured()&&route[0]!=="p")syncGet(function(ok){if(ok&&route[0]!=="p"&&route[0]!=="datos"){var a=document.activeElement;if(!a||a===document.body)refreshView();}});
 }
 function linesSvg(){var c={rojo:"bad",ambar:"warn",verde:"ok",gris:"gris"};return '<svg viewBox="0 0 100 100" preserveAspectRatio="none" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible">'+PINS.filter(function(p){return p.ax!=null;}).map(function(p){return '<line x1="'+p.ax+'" y1="'+p.ay+'" x2="'+p.bx+'" y2="'+p.by+'" style="stroke:var(--'+c[estadoP(p.n)]+');stroke-width:6;stroke-linecap:round;opacity:.8" vector-effect="non-scaling-stroke"/>';}).join("")+'</svg>';}
-function pinsHtml(sel){return linesSvg()+PINS.map(function(p){var e=estadoP(p.n);return '<div class="pin '+e+(p.manual?" manual":"")+(sel==p.n?" big":"")+'" style="left:'+p.x+'%;top:'+p.y+'%;'+(sel&&sel!=p.n?"opacity:.35;":"")+'" data-go="'+p.n+'" title="Nicho de manguera '+p.n+'">'+p.n+(p.manual?'<span class="m">M</span>':"")+'</div>';}).join("");}
+function pinsHtml(sel){return linesSvg()+PINS.map(function(p){var e=estadoP(p.n);return '<div class="pin '+e+(p.manual?" manual":"")+(sel==p.n?" big":"")+'" style="left:'+p.x+'%;top:'+p.y+'%;'+(sel&&sel!=p.n?"opacity:.35;":"")+'" data-go="'+p.n+'" title="'+nomN(p.n)+'">'+p.n+(p.manual?'<span class="m">M</span>':"")+'</div>';}).join("");}
 function legend(){return '<div class="leg"><span><i class="dot" style="background:var(--ok)"></i>Controlado esta quincena</span><span><i class="dot" style="background:var(--gris)"></i>Sin control esta quincena</span><span><i class="dot" style="background:var(--warn)"></i>PDA en curso</span><span><i class="dot" style="background:var(--bad)"></i>Con desvío (PDA abierto)</span></div>';}
 
 
@@ -2820,7 +2819,7 @@ document.addEventListener("click",function(e){var b=e.target.closest&&e.target.c
 function vPlano(v){
  var cnt={rojo:0,ambar:0,verde:0,gris:0};PINS.forEach(function(p){cnt[estadoP(p.n)]++;});
  var m=MESES[new Date().getMonth()];
- var lista=PINS.map(function(p){var e=estadoP(p.n),c=lastCtrl(p.n);return '<div class="it" data-go="'+p.n+'"><span class="n" style="background:var(--'+({rojo:"bad",ambar:"warn",verde:"ok",gris:"gris"}[e])+')">'+p.n+'</span><div style="flex:1"><div><b>Nicho de manguera '+p.n+'</b>'+(p.manual?' <span class="mut">(manual)</span>':"")+'</div><div class="mut">'+esc(sect(p.n))+capShort(p.n)+' · '+(c?"último control "+fmt(c.ts):"sin controles")+'</div></div><span class="badge b-'+e+'">'+({rojo:"Desvío",ambar:"En curso",verde:"OK",gris:"Pendiente"}[e])+'</span></div>';}).join("");
+ var lista=PINS.map(function(p){var e=estadoP(p.n),c=lastCtrl(p.n);return '<div class="it" data-go="'+p.n+'"><span class="n" style="background:var(--'+({rojo:"bad",ambar:"warn",verde:"ok",gris:"gris"}[e])+')">'+p.n+'</span><div style="flex:1"><div><b>'+nomN(p.n)+'</b>'+(p.manual?' <span class="mut">(manual)</span>':"")+'</div><div class="mut">'+esc(sect(p.n))+capShort(p.n)+' · '+(c?"último control "+fmt(c.ts):"sin controles")+'</div></div><span class="badge b-'+e+'">'+({rojo:"Desvío",ambar:"En curso",verde:"OK",gris:"Pendiente"}[e])+'</span></div>';}).join("");
  v.innerHTML='<div class="card"><h2>Plano del depósito · '+m+' '+new Date().getFullYear()+'</h2><div class="mut">Tocá un nicho de manguera para abrir su control. Los que tienen desvío quedan en rojo hasta que el PDA se cierre en el Registro Central.</div>'+legend()
  +'<div class="row" style="margin:6px 0"><button data-pact="pgo">＋ Agregar o dar de baja nicho de manguera</button></div>'
  +'<div class="grid2"><div class="plano"><img src="'+IMG+'" alt="Plano del depósito">'+pinsHtml()+'</div><div><div class="row" style="margin-bottom:8px"><span class="badge b-verde">'+cnt.verde+' OK</span><span class="badge b-gris">'+cnt.gris+' pendientes</span><span class="badge b-ambar">'+cnt.ambar+' en curso</span><span class="badge b-rojo">'+cnt.rojo+' con desvío</span></div><div class="lista">'+lista+'</div></div></div></div>'+gestionCard();
@@ -2836,13 +2835,14 @@ function vFicha(n,v){
  F={n:n,resp:"",otro:"",items:{},obs:"",foto:null};
  var itemsHtml=items.map(function(it,idx){return '<div class="chk" id="chk-'+it.k+'"><div class="t">'+(idx+1)+'. '+it.t+'</div><div class="hint">'+it.hint+'</div><div class="opts" data-item="'+it.k+'"><button data-v="ok">✔ OK</button><button data-v="no">✖ No cumple</button><button data-v="na">N/A</button></div></div>';}).join("");
  var prev=op.length?'<div class="alert" style="margin-bottom:12px"><b>Este nicho de manguera tiene '+op.length+' PDA sin cerrar:</b><ul style="margin:6px 0 0;padding-left:18px">'+op.map(function(x){return "<li>"+esc(x.id)+" — "+esc(x.itemT||itemT(x.item))+" ("+x.estado+(x.vence&&x.vence<iso(new Date())?' · <span class=venc>vencido</span>':'')+")</li>";}).join("")+'</ul></div>':"";
- v.innerHTML='<div class="card"><div class="row" style="justify-content:space-between"><div><div class="mut">NICHO DE MANGUERA</div><div style="font-size:34px;font-weight:800;color:var(--navy);line-height:1">Nº '+n+'</div><div>'+''+'<span class="badge b-'+e+'">'+ESTTXT[e]+'</span></div><div class="mut" style="margin-top:4px">'+esc(sect(n))+(c?' · último control '+fmt(c.ts)+' ('+esc(c.resp)+')':' · sin controles registrados')+'</div></div><div class="plano" style="width:200px"><img src="'+IMG+'" alt="">'+pinsHtml(n)+'</div></div></div>'
- +capBlock(n)+'<div class="card" id="fichaBody">'+prev+oplBlock(man)+'<h2>Control quincenal</h2><label>¿Quién controla?</label><select id="resp"><option value="">Elegí tu nombre…</option>'+RESP.map(function(r){return "<option>"+r+"</option>";}).join("")+'</select><input id="otro" placeholder="Nombre y apellido" style="display:none;margin-top:6px"><div style="margin-top:12px">'+itemsHtml+'</div>'
+ v.innerHTML='<div class="card"><div class="row" style="justify-content:space-between"><div><div class="mut">'+(n===TALLER_N?"TOMA DE BOMBEROS":"NICHO DE MANGUERA")+'</div><div style="font-size:34px;font-weight:800;color:var(--navy);line-height:1">Nº '+n+'</div><div>'+''+'<span class="badge b-'+e+'">'+ESTTXT[e]+'</span></div><div class="mut" style="margin-top:4px">'+esc(sect(n))+(c?' · último control '+fmt(c.ts)+' ('+esc(c.resp)+')':' · sin controles registrados')+'</div></div><div class="plano" style="width:200px"><img src="'+IMG+'" alt="">'+pinsHtml(n)+'</div></div></div>'
+ +capBlock(n)+'<div class="card" id="fichaBody">'+prev+oplBlock(man,n)+'<h2>Control quincenal</h2><label>¿Quién controla?</label><select id="resp"><option value="">Elegí tu nombre…</option>'+RESP.map(function(r){return "<option>"+r+"</option>";}).join("")+'</select><input id="otro" placeholder="Nombre y apellido" style="display:none;margin-top:6px"><div style="margin-top:12px">'+itemsHtml+'</div>'
  +'<label>Observaciones (qué viste, dónde, cuántos)</label><textarea id="obs" rows="3" placeholder="Opcional si todo está OK. Obligatorio si hay algún No cumple."></textarea><label>Foto del desvío (opcional)</label><input type="file" id="foto" accept="image/*" capture="environment"><div id="fotoPrev" style="margin-top:6px"></div><div class="row" style="margin-top:12px"><button class="pri" id="guardar">Guardar control</button><span class="mut" id="ayuda"></span></div></div><div id="resultado"></div>'+gestionFicha(n);
  updFicha();
 }
 function capOf(n){var p=pinOf(n);return p&&CAPS[p.cap];}
-function nomP(n){return (typeof labL==="function")?labL(n):"Nicho de manguera "+n;}
+function nomN(n){return n===TALLER_N?"Toma de bomberos":"Nicho de manguera "+n;}
+function nomP(n){return (typeof labL==="function")?labL(n):nomN(n);}
 
 /* ---------- Captura del plano cuando se agrega o se da de baja un punto ---------- */
 var ESTCOL={rojo:"#c0392b",ambar:"#e0a100",verde:"#2e9e4f",gris:"#8a94a6"};
@@ -2870,7 +2870,8 @@ function planoCambio(tipo,n,sector,motivo,px,py){
 function selResp(){return '<label>¿Quién hace el cambio?</label><select id="pf_r">'+RESP.filter(function(r){return r!=="Otro";}).map(function(r){return "<option>"+r+"</option>";}).join("")+'</select>';}
 function capShort(n){var c=capOf(n);return c&&c.tn?" · "+c.tn+" t":"";}
 function capBlock(n){var c=capOf(n);if(!c)return "";return '<div class="card"><h2 style="margin-bottom:6px">Capacidad del gato</h2>'+(c.tn?'<div class="okbox" style="margin-bottom:8px"><b>Capacidad máxima: '+c.tn+' toneladas</b> ('+c.t+')</div><div class="mut">En el punto “Capacidad rotulada” verificá que la chapa del gato diga esto.</div>':'<div class="warn" style="margin-bottom:8px"><b>Capacidad sin dato.</b> Leé la chapa del gato y pasásela a Seguridad e Higiene para cargarla.</div>')+'</div>';}
-function oplBlock(man){
+function oplBlock(man,n){
+ if(n===TALLER_N)return '<div class="warn" style="margin-bottom:12px"><b>Toma de bomberos:</b> es el caño donde los bomberos conectan sus mangueras. No tiene nicho, manguera, lanza ni válvula de uso propio. Controlá solo el estado del caño y las bocas, el acceso libre y el piso.</div>';
  return '<details class="opl"'+(!seen("opl_seen")?" open":"")+'><summary>Qué tener en cuenta antes de controlar (OPL)</summary><ul><li><b>Seguridad primero:</b> abrí la válvula con la manguera desenrollada y la lanza cerrada hacia un lugar seguro; nunca hacia personas ni tableros.</li><li>Es una verificación visual y de funcionamiento. Si no sale agua o la presión es baja, avisá enseguida.</li><li>Después de probar, dejá la manguera seca, bien armada y la válvula cerrada.</li><li>Cada <b>No cumple</b> genera automáticamente un plan de acción (PDA) y deja el punto en rojo en el plano.</li><li>El punto se marca <b>N/A</b> solo si realmente no existe.</li></ul></details>';
 }
 function seen(k){try{var v=sessionStorage.getItem(k);sessionStorage.setItem(k,"1");return v;}catch(e){return null;}}
@@ -2884,7 +2885,7 @@ function updFicha(){
 }
 function guardarControl(){
  var n=F.n,items=itemsFor(n),rname=F.resp==="Otro"?F.otro.trim():F.resp,now=new Date();
- var c={id:"C"+now.getTime()+"-"+n,n:n,ts:now.getTime(),resp:rname,tipo:"Nicho de manguera",sector:sect(n),items:F.items,obs:F.obs.trim(),foto:F.foto};
+ var c={id:"C"+now.getTime()+"-"+n,n:n,ts:now.getTime(),resp:rname,tipo:(n===TALLER_N?"Toma de bomberos":"Nicho de manguera"),sector:sect(n),items:F.items,obs:F.obs.trim(),foto:F.foto};
  var pdas=[];
  items.forEach(function(it){if(F.items[it.k]!=="no")return;pdas.push({n:n,item:it.k,origen:"Control quincenal de nichos de manguera (DPO 12.2)",desvio:it.t+" — "+c.obs,accion:it.acc+(it.crit?" Hasta corregirlo: avisar a Mantenimiento y señalizarlo como fuera de servicio.":""),resp:"Eduardo Díaz",vence:iso(addDays(now,it.crit?7:30)),ubic:"Nicho de manguera Nº "+n+" — "+sect(n),foto:F.foto});});
  S.queue.push({action:"control",ctrl:c,pdas:pdas});save();ST.lastRes=null;
@@ -2892,7 +2893,7 @@ function guardarControl(){
  var texto="Control nicho de manguera Nº "+n+" ("+sect(n)+") · "+fmt(now)+"\nResponsable: "+rname+"\nResultado: "+(nos.length?"CON DESVÍOS → "+nos.map(function(i){return i.t;}).join(", "):"todo OK")+(c.obs?"\nObs: "+c.obs:"");
  F.texto=texto;
  $("#fichaBody").style.display="none";
- $("#resultado").innerHTML='<div class="card">'+(nos.length?'<div class="alert"><h2 style="color:var(--bad)">Control guardado con desvíos</h2><p>El nicho de manguera <b>Nº '+n+'</b> queda en <b style="color:var(--bad)">rojo</b> en el plano y se abre un PDA por cada punto en el <b>Registro Central de PDA</b>.</p><ul>'+nos.map(function(i){return "<li>"+i.t+(i.crit?" · <b>no usar hasta corregir</b>":"")+"</li>";}).join("")+'</ul></div>':'<div class="okbox"><h2 style="color:var(--ok)">Control guardado: todo OK</h2><p>Nicho de manguera Nº '+n+' controlada por '+esc(rname)+'.</p></div>')
+ $("#resultado").innerHTML='<div class="card">'+(nos.length?'<div class="alert"><h2 style="color:var(--bad)">Control guardado con desvíos</h2><p>'+(n===TALLER_N?'La toma de bomberos':'El nicho de manguera')+' <b>Nº '+n+'</b> queda en <b style="color:var(--bad)">rojo</b> en el plano y se abre un PDA por cada punto en el <b>Registro Central de PDA</b>.</p><ul>'+nos.map(function(i){return "<li>"+i.t+(i.crit?" · <b>no usar hasta corregir</b>":"")+"</li>";}).join("")+'</ul></div>':'<div class="okbox"><h2 style="color:var(--ok)">Control guardado: todo OK</h2><p>Nicho de manguera Nº '+n+' controlada por '+esc(rname)+'.</p></div>')
   +'<div id="envio" class="mut" style="margin:10px 0">'+(configured()?"Enviando al Registro Central…":"⚠ La app no está conectada al Registro Central: quedó guardado en este celular y se envía cuando se conecte (solapa Datos).")+'</div>'
   +'<div class="row"><button class="pri" data-hash="#/ruta">Siguiente nicho de manguera</button><button data-hash="#/">Volver al plano</button><a class="btn" target="_blank" rel="noopener" href="https://wa.me/?text='+encodeURIComponent(texto)+'">Avisar por WhatsApp</a></div></div>';
  nav();
@@ -2906,7 +2907,7 @@ function vPda(v){
  if(!shown.length)html+='<div class="card okbox">No hay PDA '+(filtro==="abiertos"?"abiertos":"")+'.</div>';
  shown.forEach(function(p){
   var cls=p.estado==="Cerrado"?"cer":(p.estado==="En curso"?"ambar":""),venc=p.estado!=="Cerrado"&&p.vence&&p.vence<hoy,dis=p.prov?" disabled":"";
-  html+='<div class="pda '+cls+'"><div class="h"><span>'+esc(p.id)+' · Nicho de manguera '+p.n+' · '+esc(p.itemT||itemT(p.item))+'</span><span>'+p.estado+(p.reinc?' · persiste ×'+p.reinc:"")+'</span></div><div class="mut">'+esc(sect(p.n))+' · alta '+fmt(p.alta)+' · vence <span class="'+(venc?"venc":"")+'">'+fmt(p.vence)+(venc?" (VENCIDO)":"")+'</span></div><p style="margin:8px 0 4px"><b>Desvío:</b> '+esc(p.desvio)+'</p><p style="margin:4px 0"><b>Acción:</b> '+esc(p.accion)+'</p>'
+  html+='<div class="pda '+cls+'"><div class="h"><span>'+esc(p.id)+' · '+nomN(p.n)+' · '+esc(p.itemT||itemT(p.item))+'</span><span>'+p.estado+(p.reinc?' · persiste ×'+p.reinc:"")+'</span></div><div class="mut">'+esc(sect(p.n))+' · alta '+fmt(p.alta)+' · vence <span class="'+(venc?"venc":"")+'">'+fmt(p.vence)+(venc?" (VENCIDO)":"")+'</span></div><p style="margin:8px 0 4px"><b>Desvío:</b> '+esc(p.desvio)+'</p><p style="margin:4px 0"><b>Acción:</b> '+esc(p.accion)+'</p>'
   +(p.foto?'<a href="'+esc(p.foto)+'" target="_blank" rel="noopener">'+(p.item==="plano"?"Ver captura del plano":"Ver foto del desvío")+'</a> ':"")+(p.fotoCierre?'<a href="'+esc(p.fotoCierre)+'" target="_blank" rel="noopener">Ver foto del cierre</a>':"")
   +'<div class="row" style="margin-top:8px"><div style="flex:1;min-width:150px"><label style="margin:0">Responsable</label><input data-pf="'+esc(p.id)+'|resp" value="'+esc(p.resp)+'"'+dis+'></div><div style="min-width:150px"><label style="margin:0">Vence</label><input type="date" data-pf="'+esc(p.id)+'|vence" value="'+esc(p.vence)+'"'+dis+'></div><div style="min-width:130px"><label style="margin:0">Estado</label><select data-pf="'+esc(p.id)+'|estado"'+dis+'>'+["Abierto","En curso","Cerrado"].map(function(s){return "<option"+(s===p.estado?" selected":"")+">"+s+"</option>";}).join("")+'</select></div></div>'
   +'<label>Evidencia de cierre / comentario</label><textarea rows="2" data-pf="'+esc(p.id)+'|evid" placeholder="Qué se hizo, quién y cuándo"'+dis+'>'+esc(p.evid||"")+'</textarea><div class="row" style="margin-top:6px"><input type="file" accept="image/*" data-foto="'+esc(p.id)+'" style="max-width:260px"'+dis+'><span style="flex:1"></span>'+(p.prov?'<span class="mut">enviándose…</span>':'<button data-print="'+esc(p.id)+'">Imprimir hoja de PDA</button>')+'</div></div>';
@@ -2915,7 +2916,7 @@ function vPda(v){
 }
 function pdaSheet(id){
  var p=allPda().filter(function(x){return x.id===id;})[0];if(!p)return;
- $("#printHost").innerHTML='<div class="sheet pdaS"><div class="bar"></div><h1>Plan de acción · '+esc(p.id)+'</h1><div class="mut" style="margin-bottom:10px">Beccacece Hnos. S.A. · Seguridad e Higiene · '+esc(p.origen||"Control quincenal de nichos de manguera (DPO 12.2)")+'</div><table><tr><td>Fecha de alta</td><td>'+fmt(p.alta)+'</td></tr><tr><td>Nicho de manguera / ubicación</td><td>Nº '+p.n+(isMan(p.n)?" ":"")+' · '+esc(sect(p.n))+'</td></tr><tr><td>Punto del check</td><td>'+esc(p.itemT||itemT(p.item))+'</td></tr><tr><td>Desvío detectado</td><td>'+esc(p.desvio)+'</td></tr><tr><td>Acción a realizar</td><td>'+esc(p.accion)+'</td></tr><tr><td>Responsable</td><td>'+esc(p.resp)+'</td></tr><tr><td>Fecha límite</td><td>'+fmt(p.vence)+'</td></tr><tr><td>Estado</td><td>'+p.estado+'</td></tr><tr><td>Evidencia de cierre</td><td>'+esc(p.evid||"")+'<br><br><br></td></tr></table><div class="sig"><div>Responsable del PDA</div><div>Seguridad e Higiene</div><div>Jefe que autoriza</div></div></div>';
+ $("#printHost").innerHTML='<div class="sheet pdaS"><div class="bar"></div><h1>Plan de acción · '+esc(p.id)+'</h1><div class="mut" style="margin-bottom:10px">Beccacece Hnos. S.A. · Seguridad e Higiene · '+esc(p.origen||"Control quincenal de nichos de manguera (DPO 12.2)")+'</div><table><tr><td>Fecha de alta</td><td>'+fmt(p.alta)+'</td></tr><tr><td>Nicho de manguera o toma de bomberos / ubicación</td><td>Nº '+p.n+(isMan(p.n)?" ":"")+' · '+esc(sect(p.n))+'</td></tr><tr><td>Punto del check</td><td>'+esc(p.itemT||itemT(p.item))+'</td></tr><tr><td>Desvío detectado</td><td>'+esc(p.desvio)+'</td></tr><tr><td>Acción a realizar</td><td>'+esc(p.accion)+'</td></tr><tr><td>Responsable</td><td>'+esc(p.resp)+'</td></tr><tr><td>Fecha límite</td><td>'+fmt(p.vence)+'</td></tr><tr><td>Estado</td><td>'+p.estado+'</td></tr><tr><td>Evidencia de cierre</td><td>'+esc(p.evid||"")+'<br><br><br></td></tr></table><div class="sig"><div>Responsable del PDA</div><div>Seguridad e Higiene</div><div>Jefe que autoriza</div></div></div>';
  document.body.className="print-pda";setTimeout(function(){window.print();},50);
 }
 function evid_(c,pd_){
@@ -3061,7 +3062,7 @@ function gestionCard(){
 }
 function vBaja(n,v){
  var d=cfgGet().del[n]||{};
- v.innerHTML='<div class="card"><div class="mut">NICHO DE MANGUERA</div><div style="font-size:34px;font-weight:800;color:var(--navy)">Nº '+n+'</div><div class="alert" style="margin-top:8px"><b>Dado de baja el '+esc(d.f||"")+'</b>'+(d.m?' · '+esc(d.m):"")+'<br>No entra en los controles ni en el plano. Los controles anteriores se conservan en el registro.</div><div class="row" style="margin-top:10px"><button class="pri" data-pact="prest" data-n="'+n+'">Restaurar</button><a href="#/"><button>Volver al plano</button></a></div></div>';
+ v.innerHTML='<div class="card"><div class="mut">'+(n===TALLER_N?"TOMA DE BOMBEROS":"NICHO DE MANGUERA")+'</div><div style="font-size:34px;font-weight:800;color:var(--navy)">Nº '+n+'</div><div class="alert" style="margin-top:8px"><b>Dado de baja el '+esc(d.f||"")+'</b>'+(d.m?' · '+esc(d.m):"")+'<br>No entra en los controles ni en el plano. Los controles anteriores se conservan en el registro.</div><div class="row" style="margin-top:10px"><button class="pri" data-pact="prest" data-n="'+n+'">Restaurar</button><a href="#/"><button>Volver al plano</button></a></div></div>';
 }
 function gestionFicha(n){
  return '<div class="card" id="gestionFicha"><h2>Gestionar este nicho de manguera</h2><div class="mut">Si ya no existe, lo dás de baja y deja de contar. Si cambió de lugar, lo movés en el plano.</div><div class="row" style="margin-top:8px"><button data-pact="pmove" data-n="'+n+'">Mover en el plano</button><button data-pact="pbaja" data-n="'+n+'">Dar de baja</button></div></div>';
