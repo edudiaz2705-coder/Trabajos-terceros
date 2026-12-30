@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="es-AR"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OWD carga de combustible y baterías — Beccacece Hnos.</title>
+<style>
+:root{--navy:#1B2A4A;--navy2:#26396a;--gold:#C9A24B;--bg:#f4f5f8;--card:#fff;--ink:#1d2433;--mut:#6b7385;--line:#dfe3ec;--ok:#2e8b57;--bad:#c0392b;--warn:#d98e04}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+.hero{background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;padding:22px 16px 26px;border-bottom:5px solid var(--gold)}
+.wrap{max-width:980px;margin:0 auto;padding:0 12px}
+.brand{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);font-weight:700}
+h1{margin:6px 0 4px;font-size:clamp(22px,4.5vw,32px);line-height:1.15}
+.hero p{margin:0;color:#d6dcec;font-size:14px}
+nav{position:sticky;top:0;z-index:10;background:#fff;border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:2px;overflow-x:auto}
+nav a{padding:12px 13px;font-weight:600;font-size:14px;color:var(--navy);white-space:nowrap;border-bottom:3px solid transparent;text-decoration:none}
+nav a.on{border-bottom-color:var(--gold)}
+h2{margin:22px 0 6px;font-size:20px;color:var(--navy)}
+.sub{color:var(--mut);font-size:13.5px;margin:0 0 12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:12px;box-shadow:0 2px 8px rgba(27,42,74,.05)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.eq h3{margin:0 0 2px;font-size:17px;color:var(--navy)}
+.pill{display:inline-block;font-size:11.5px;font-weight:700;border-radius:99px;padding:2px 10px}
+.p-ok{background:#e3f4ea;color:var(--ok)}.p-warn{background:#fdf1d9;color:#9a6700}.p-bad{background:#fbe5e2;color:var(--bad)}.p-gris{background:#eceef3;color:#6b7385}
+.kv{font-size:13px;color:var(--mut);margin:3px 0}.kv b{color:var(--ink)}
+button,.btn{font:inherit;cursor:pointer;border:1px solid var(--navy);background:var(--navy);color:#fff;border-radius:9px;padding:9px 16px;font-weight:600;text-decoration:none;display:inline-block}
+button.sec{background:#fff;color:var(--navy)}
+button.sm{padding:5px 10px;font-size:13px}
+label{display:block;font-size:13px;font-weight:600;color:var(--navy);margin:10px 0 3px}
+select,input,textarea{font:inherit;width:100%;border:1px solid var(--line);border-radius:8px;padding:8px 10px;background:#fff}
+textarea{min-height:60px}
+.it{border-top:1px solid var(--line);padding:11px 0}
+.it:first-child{border-top:0}
+.it .t{font-weight:600}
+.it .h{font-size:12.5px;color:var(--mut);margin:2px 0 6px}
+.star{color:var(--bad);font-weight:700}
+.opt{display:flex;gap:6px}
+.opt button{flex:1;background:#fff;color:var(--ink);border-color:var(--line);padding:8px 4px}
+.opt button.ok.on{background:var(--ok);color:#fff;border-color:var(--ok)}
+.opt button.no.on{background:var(--bad);color:#fff;border-color:var(--bad)}
+.opt button.na.on{background:#7a8296;color:#fff;border-color:#7a8296}
+table{border-collapse:collapse;width:100%;font-size:13.5px}
+th{background:var(--navy);color:#fff;text-align:left;padding:8px;font-weight:600;font-size:12.5px}
+td{padding:7px 8px;border-top:1px solid var(--line);vertical-align:top}
+.tw{overflow-x:auto;background:#fff;border:1px solid var(--line);border-radius:12px}
+.note{background:#fff8e6;border:1px solid #f0d9a0;border-radius:10px;padding:10px 12px;font-size:13px;margin:12px 0}
+.bar{height:9px;background:#e7eaf2;border-radius:6px;overflow:hidden}.bar i{display:block;height:100%;background:var(--ok)}
+#toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:#1d2433;color:#fff;padding:10px 16px;border-radius:10px;display:none;z-index:50;max-width:90%}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+@media print{nav,.hero,.noprint,#toast{display:none!important}body{background:#fff}.card{box-shadow:none}}
+</style></head><body>
+<div class="hero"><div class="wrap"><div class="brand">Beccacece Hnos. · Seguimientos de Seguridad</div><h1>OWD de carga de combustible y baterías</h1><p>Observación de trabajo quincenal por equipo · DPO 5.3 (diésel, autoelevadores N° 5 y 6) y 5.2 (baterías, autoelevadores N° 7 y 8)</p></div></div>
+<nav><div class="wrap" id="nav"></div></nav>
+<div class="wrap" id="view"></div>
+<div id="toast"></div>
+<script>
+(function(){
+"use strict";
+var KEY="owd_ctrl_v1";
+var DEFAULT_URL="https://script.google.com/macros/s/AKfycbzSo4wWcihef2Xnrwkl94mX4mARDSfdMPQtjbbe7Veje67Ij3rVpQ8NZadkiUPSrhpZvg/exec";
+var HOL=["01-01","24-03","02-04","01-05","25-05","20-06","09-07","08-12","25-12"];
+var EQ={
+ 5:{nom:"Autoelevador N° 5",proc:"comb",tipo:"Diésel"},
+ 6:{nom:"Autoelevador N° 6",proc:"comb",tipo:"Diésel"},
+ 7:{nom:"Autoelevador N° 7",proc:"bat",tipo:"Eléctrico"},
+ 8:{nom:"Autoelevador N° 8",proc:"bat",tipo:"Eléctrico"}
+};
+var PROC={
+ comb:{nom:"Carga de combustible con bidones",dpo:"5.3",sop:"Anexo SYH-ANX-02 Rev 02",obs:"Personal de taller que carga",resp:"Jefe de Taller"},
+ bat:{nom:"Carga de baterías",dpo:"5.2",sop:"Anexo SYH-ANX-03 Rev 01",obs:"Operador que carga",resp:"Supervisor de Almacén"}
+};
+var ITEMS={
+ comb:[
+  {k:"autorizado",t:"Personal autorizado",crit:true,h:"Quien carga figura en la lista publicada y tiene el entrenamiento aprobado (6.1).",acc:"Detener la carga; que la haga una persona autorizada y revisar la lista."},
+  {k:"operador",t:"Operador fuera del área",crit:true,h:"El operador entregó el equipo y se retiró; no participa de la carga (6.1).",acc:"Pedir al operador que se retire y reforzar la regla clave con el supervisor."},
+  {k:"equipo",t:"Equipo apagado, con freno y llave retirada",crit:true,h:"Antes de abrir el tanque (6.4).",acc:"Detener la carga hasta asegurar el equipo y reentrenar al personal de taller."},
+  {k:"ignicion",t:"Sin fuentes de ignición",crit:true,h:"Sin chispas, celular ni personas ajenas; sin soldar ni amolar cerca (6.4 y 6.7).",acc:"Detener la carga, retirar la fuente de ignición y reentrenar."},
+  {k:"lugar",t:"Lugar de carga ventilado y con extintor",crit:false,h:"Fuera de naves cerradas; extintor accesible (6.4 y 6.7).",acc:"Mover la carga a un lugar ventilado y dejar el extintor a mano."},
+  {k:"bidon",t:"Bidón en condiciones",crit:false,h:"Rotulado con producto y pictograma, con tapa, sin daños y en la bandeja de contención (6.2).",acc:"Retirar de servicio el bidón y rotularlo o reponerlo."},
+  {k:"traslado",t:"Traslado del bidón",crit:false,h:"Con carro o zorra y tapa cerrada; no a pulso, no arrastrado, no sobre el autoelevador (6.3).",acc:"Proveer carro o zorra y reentrenar el traslado."},
+  {k:"trasvase",t:"Trasvase con pico o embudo",crit:false,h:"Sin verter sin apoyo y sin dejar el bidón sin supervisión (6.4).",acc:"Proveer pico vertedor o embudo y reentrenar."},
+  {k:"llenado",t:"Llenado sin exceder el nivel máximo",crit:false,h:"No supera el nivel máximo del tanque (6.4).",acc:"Reentrenar en el control de nivel."},
+  {k:"derrame",t:"Derrames y kit antiderrame",crit:false,h:"Todo derrame se limpió en el momento; el kit está completo (6.4 y 6.6).",acc:"Reponer el kit y limpiar el derrame de inmediato."},
+  {k:"epp",t:"EPP completo",crit:false,h:"Calzado, guantes resistentes a hidrocarburos, protección ocular y chaleco (4).",acc:"Reponer el EPP faltante y reentrenar."},
+  {k:"cierre",t:"Cierre y registro de la carga",crit:false,h:"Tapa cerrada, bidón en la bandeja, sin restos, carga registrada y operador avisado (6.5).",acc:"Completar el registro y reforzar el cierre de la operación."}
+ ],
+ bat:[
+  {k:"autorizado",t:"Personal autorizado",crit:true,h:"Quien conecta y desconecta figura en la lista publicada en la estación y tiene el entrenamiento aprobado (6.1).",acc:"Detener la operación; que la haga una persona autorizada y revisar la lista."},
+  {k:"equipo",t:"Equipo apagado, con freno y llave retirada",crit:true,h:"Estacionado en la estación antes de conectar (6.3).",acc:"Detener la operación hasta asegurar el equipo y reentrenar."},
+  {k:"ignicion",t:"Sin fuentes de ignición",crit:true,h:"Sin fumar, chispas ni celular en la estación; sin soldar ni amolar cerca (6.3 y 6.5).",acc:"Detener la operación, retirar la fuente de ignición y reentrenar."},
+  {k:"inspeccion",t:"Inspección previa de batería y cables",crit:false,h:"Sin daño, derrame, hinchazón ni calor anormal; un componente dañado no se conecta (6.3).",acc:"Retirar de servicio el componente y avisar a Mantenimiento."},
+  {k:"epp",t:"EPP completo",crit:false,h:"Calzado, guantes y protección ocular; protección facial y delantal si hace riego (4).",acc:"Reponer el EPP y reentrenar."},
+  {k:"conexion",t:"Conexión y desconexión correctas",crit:false,h:"Con el cargador apagado, tomando la ficha y no el cable; el cargador corresponde a la batería (6.3).",acc:"Reentrenar el paso de conexión y desconexión."},
+  {k:"estacion",t:"Estación ordenada y ventilada",crit:false,h:"Piso limpio, sin materiales combustibles, ventilación sin obstruir (6.2).",acc:"Ordenar y liberar la ventilación."},
+  {k:"lavaojos",t:"Lavaojos y extintor operativos",crit:false,h:"Accesibles, señalizados y con el último control registrado (6.2).",acc:"Despejar o reparar y avisar a Seguridad e Higiene."},
+  {k:"publicado",t:"Procedimiento y lista visibles",crit:false,h:"Publicados en el área (6.2).",acc:"Publicar el procedimiento y la lista de autorizados."},
+  {k:"durante",t:"Durante la carga",crit:false,h:"Sin herramientas metálicas sobre la batería, sin tapar batería ni cargador, sin personas ajenas (6.3).",acc:"Retirar el objeto o la persona y reentrenar."},
+  {k:"riego",t:"Riego correcto (si es plomo-ácido)",crit:false,h:"Con la batería fría y la carga terminada, con agua destilada hasta el nivel; si es litio, marcar N/A (6.3).",acc:"Reentrenar el riego y reponer el EPP facial."},
+  {k:"cierre",t:"Cierre y registro de la carga",crit:false,h:"Cargador apagado, cables guardados, estación ordenada, carga registrada y operador avisado (6.3).",acc:"Completar el registro y reforzar el cierre."}
+ ]
+};
+var OBS=["Eduardo Díaz","Javier Whelan","Leonardo Albella","Daniel Ñáñez","Otro"];
+var S={settings:{url:DEFAULT_URL,clave:""},queue:[],cache:{pda:[],ctrl:[],ts:0}};
+var ST={msg:"",err:"",busy:false};
+try{var raw=localStorage.getItem(KEY);if(raw){var o=JSON.parse(raw);S.settings=Object.assign(S.settings,o.settings||{});S.queue=o.queue||[];S.cache=o.cache||S.cache;if(!S.settings.url)S.settings.url=DEFAULT_URL;}}catch(e){}
+try{if(!S.settings.clave){var po=JSON.parse(localStorage.getItem("persian"+"as_ctrl_v2")||"null");if(po&&po.settings&&po.settings.clave)S.settings.clave=po.settings.clave;}}catch(e0){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){toast("No se pudo guardar en este navegador.");}}
+function $(s,r){return (r||document).querySelector(s);}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+function pad(n){return String(n).padStart(2,"0");}
+function fmt(t){var d=new Date(t);return pad(d.getDate())+"/"+pad(d.getMonth()+1)+"/"+d.getFullYear();}
+function iso(d){d=new Date(d);return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());}
+function refOf(t){var d=new Date(t);return d.getFullYear()+"-"+pad(d.getMonth()+1);}
+function toast(m){var t=$("#toast");t.textContent=m;t.style.display="block";clearTimeout(toast._t);toast._t=setTimeout(function(){t.style.display="none";},3400);}
+function isHoliday(d){return HOL.indexOf(pad(d.getDate())+"-"+pad(d.getMonth()+1))>=0;}
+function addDays(base,n){var d=new Date(base);d.setDate(d.getDate()+n);while(d.getDay()===0||isHoliday(d))d.setDate(d.getDate()+1);return d;}
+function itemT(proc,k){var i=ITEMS[proc].filter(function(x){return x.k===k;})[0];return i?i.t:k;}
+function itemOf(proc,k){return ITEMS[proc].filter(function(x){return x.k===k;})[0];}
+/* datos */
+function allCtrl(){
+ var seen={},out=[];
+ S.cache.ctrl.forEach(function(c){seen[c.id]=1;out.push({id:c.id,n:c.n,ts:new Date(c.fecha+"T"+(c.hora||"12:00")).getTime(),resp:c.resp,obsd:c.sector,items:c.items||{},obs:c.obs});});
+ S.queue.forEach(function(q){if(q.action==="control"&&!seen[q.ctrl.id])out.push({id:q.ctrl.id,n:q.ctrl.n,ts:q.ctrl.ts,resp:q.ctrl.resp,obsd:q.ctrl.sector,items:q.ctrl.items,obs:q.ctrl.obs,pend:true});});
+ return out;
+}
+function ctrlOf(n){return allCtrl().filter(function(c){return c.n==n;}).sort(function(a,b){return b.ts-a.ts;});}
+function pct(c){var v=Object.keys(c.items).filter(function(k){return c.items[k]==="ok"||c.items[k]==="no";});if(!v.length)return null;var ok=v.filter(function(k){return c.items[k]==="ok";}).length;return Math.round(ok*100/v.length);}
+function allPda(){
+ var out=S.cache.pda.slice();
+ S.queue.forEach(function(q){(q.pdas||[]).forEach(function(p){out.push({id:"(enviando)",n:p.n,item:p.item,estado:"Abierto",vence:p.vence,desvio:p.desvio,accion:p.accion,resp:p.resp,prov:true});});});
+ return out;
+}
+function openPda(n){return allPda().filter(function(p){return p.n==n&&p.estado!=="Cerrado";});}
+/* sync */
+function configured(){return !!((S.settings.url||"").trim()&&S.settings.clave);}
+function postApi(body){body.clave=S.settings.clave;body.mod="owd";return fetch(S.settings.url.trim(),{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(body)}).then(function(r){return r.json();});}
+function syncGet(cb){
+ if(!configured()){if(cb)cb(false);return;}
+ fetch(S.settings.url.trim()+"?clave="+encodeURIComponent(S.settings.clave)+"&mod=owd&t="+Date.now()).then(function(r){return r.json();}).then(function(j){
+  if(!j.ok)throw new Error(j.err==="clave"?"Clave incorrecta":(j.err||"error"));
+  S.cache={pda:j.pda||[],ctrl:j.ctrl||[],ts:Date.now()};ST.err="";ST.msg="Sincronizado "+pad(new Date().getHours())+":"+pad(new Date().getMinutes());save();if(cb)cb(true);
+ }).catch(function(e){ST.err="Sin conexión con el Registro Central ("+e.message+")";if(cb)cb(false);});
+}
+function flush(cb){
+ if(!configured()||!S.queue.length||ST.busy){if(cb)cb(!S.queue.length);return;}
+ ST.busy=true;var it=S.queue[0];
+ postApi(it).then(function(j){
+  if(!j.ok)throw new Error(j.err||"error");
+  S.queue.shift();save();ST.busy=false;syncGet(function(){render();flush(cb);});
+ }).catch(function(e){ST.busy=false;ST.err="No se pudo enviar: "+e.message+". Queda en cola.";if(cb)cb(false);render();});
+}
+/* rutas */
+var TABS=[["reg","Registrar OWD"],["equipos","Equipos"],["resumen","Resumen mensual"],["hist","Historial"],["pda","PDA"],["ajustes","Ajustes"]];
+var route="reg",FORM=null;
+function go(r){location.hash="#/"+r;}
+function nav(){$("#nav").innerHTML=TABS.map(function(t){return '<a href="#/'+t[0]+'" class="'+(route===t[0]?"on":"")+'">'+t[1]+(t[0]==="ajustes"&&S.queue.length?" ("+S.queue.length+")":"")+'</a>';}).join("");}
+function render(){
+ var h=(location.hash||"#/reg").replace("#/","").split("?")[0];route=TABS.some(function(t){return t[0]===h;})?h:"reg";
+ nav();var v=$("#view");
+ var st=(ST.err?'<div class="note" style="background:#fdecea;border-color:#f3b8b1">'+esc(ST.err)+'</div>':"")+(!configured()?'<div class="note">Falta la clave del Registro Central: cargala en <a href="#/ajustes">Ajustes</a>. Mientras tanto las OWD quedan guardadas en este equipo y se envían cuando haya clave.</div>':"");
+ var body="";
+ if(route==="reg")body=vReg();else if(route==="equipos")body=vEquipos();else if(route==="resumen")body=vResumen();else if(route==="hist")body=vHist();else if(route==="pda")body=vPda();else body=vAjustes();
+ v.innerHTML=st+body;bind();
+}
+/* vistas */
+function dueInfo(n){
+ var c=ctrlOf(n)[0];
+ if(!c)return {txt:"Sin OWD cargadas",cls:"p-gris",next:null};
+ var next=addDays(c.ts,14),now=new Date();now.setHours(0,0,0,0);
+ var diff=Math.round((next-now)/86400000);
+ if(diff<0)return {txt:"Vencida hace "+(-diff)+" días",cls:"p-bad",next:next};
+ if(diff<=3)return {txt:"Vence en "+diff+" días",cls:"p-warn",next:next};
+ return {txt:"Al día · próxima "+fmt(next),cls:"p-ok",next:next};
+}
+function vEquipos(){
+ var h='<h2>Equipos</h2><p class="sub">Una OWD por equipo cada quincena. La próxima se calcula desde la última cargada.</p><div class="grid">';
+ Object.keys(EQ).forEach(function(n){
+  var e=EQ[n],p=PROC[e.proc],c=ctrlOf(n)[0],d=dueInfo(n),mes=ctrlOf(n).filter(function(x){return refOf(x.ts)===refOf(Date.now());});
+  var op=openPda(n).length;
+  h+='<div class="card eq"><h3>'+e.nom+'</h3><div class="kv">'+e.tipo+' · '+p.nom+' · DPO '+p.dpo+'</div>'
+  +'<p style="margin:8px 0"><span class="pill '+d.cls+'">'+d.txt+'</span></p>'
+  +'<div class="kv">Última OWD: <b>'+(c?fmt(c.ts)+" · "+(pct(c)==null?"s/d":pct(c)+"%"):"—")+'</b></div>'
+  +'<div class="kv">Este mes: <b>'+mes.length+' de 2</b></div>'
+  +'<div class="kv">PDA abiertos: <b>'+op+'</b></div>'
+  +'<p style="margin:10px 0 0"><a class="btn sm" href="#/reg" data-pick="'+n+'">Registrar OWD</a></p></div>';
+ });
+ return h+'</div>';
+}
+function vReg(){
+ if(!FORM)FORM={n:"",obs:OBS[0],obsd:"",nota:"",items:{}};
+ var n=FORM.n,e=n?EQ[n]:null,proc=e?e.proc:null;
+ var h='<h2>Registrar OWD</h2><p class="sub">Mirá la carga completa sin intervenir, salvo riesgo inminente. Los ítems con <span class="star">★</span> son críticos: un No cumple detiene la carga y abre un PDA.</p><div class="card">';
+ h+='<label>Equipo</label><select id="f_n"><option value="">Elegí el autoelevador…</option>'+Object.keys(EQ).map(function(k){return '<option value="'+k+'"'+(k==n?" selected":"")+'>'+EQ[k].nom+' · '+EQ[k].tipo+'</option>';}).join("")+'</select>';
+ h+='<label>Quién observa</label><select id="f_obs">'+OBS.map(function(o){return '<option'+(o===FORM.obs?" selected":"")+'>'+o+'</option>';}).join("")+'</select>';
+ if(proc){h+='<label>'+PROC[proc].obs+' (observado)</label><input id="f_obsd" value="'+esc(FORM.obsd)+'" placeholder="Nombre">';}
+ h+='</div>';
+ if(proc){
+  h+='<div class="card"><div class="kv" style="margin-bottom:6px">Pasos según el <b>'+PROC[proc].sop+'</b>. Sin tipo de batería definido: en litio, el riego va N/A.</div>';
+  ITEMS[proc].forEach(function(it){
+   var v=FORM.items[it.k]||"";
+   h+='<div class="it"><div class="t">'+(it.crit?'<span class="star">★</span> ':"")+esc(it.t)+'</div><div class="h">'+esc(it.h)+'</div><div class="opt" data-k="'+it.k+'">'
+   +'<button class="ok'+(v==="ok"?" on":"")+'" data-v="ok">Cumple</button><button class="no'+(v==="no"?" on":"")+'" data-v="no">No cumple</button><button class="na'+(v==="na"?" on":"")+'" data-v="na">N/A</button></div></div>';
+  });
+  h+='<label>Observaciones</label><textarea id="f_nota" placeholder="Qué viste, qué se corrigió en el momento">'+esc(FORM.nota)+'</textarea>';
+  var a=Object.keys(FORM.items).filter(function(k){return FORM.items[k]==="ok"||FORM.items[k]==="no";}),ok=a.filter(function(k){return FORM.items[k]==="ok";}).length;
+  h+='<p class="kv" style="margin-top:10px">Respondidos: <b>'+Object.keys(FORM.items).length+' de '+ITEMS[proc].length+'</b>'+(a.length?' · Cumplimiento: <b>'+Math.round(ok*100/a.length)+'%</b>':"")+'</p>';
+  h+='<div class="row noprint"><button id="f_save">Guardar OWD</button><button class="sec" id="f_print">Imprimir checklist en papel</button></div></div>';
+ }
+ return h;
+}
+function vResumen(){
+ var h='<h2>Resumen mensual</h2><p class="sub">Para informar cada mes: OWD hechas contra las programadas, cumplimiento y desvío más repetido.</p><div class="tw"><table><tr><th>Mes</th><th>Equipo</th><th>OWD</th><th>Programadas</th><th>Cumplimiento</th><th>Desvío más repetido</th></tr>';
+ var rows=[],meses={};
+ allCtrl().forEach(function(c){meses[refOf(c.ts)]=1;});
+ Object.keys(meses).sort().reverse().forEach(function(m){
+  Object.keys(EQ).forEach(function(n){
+   var cs=allCtrl().filter(function(c){return c.n==n&&refOf(c.ts)===m;});
+   var ps=cs.map(pct).filter(function(x){return x!=null;}),avg=ps.length?Math.round(ps.reduce(function(a,b){return a+b;},0)/ps.length):null;
+   var cnt={};cs.forEach(function(c){Object.keys(c.items).forEach(function(k){if(c.items[k]==="no")cnt[k]=(cnt[k]||0)+1;});});
+   var top=Object.keys(cnt).sort(function(a,b){return cnt[b]-cnt[a];})[0];
+   rows.push('<tr><td>'+m+'</td><td>'+EQ[n].nom+'</td><td>'+cs.length+'</td><td>2</td><td>'+(avg==null?"—":avg+"%")+'</td><td>'+(top?esc(itemT(EQ[n].proc,top))+" ("+cnt[top]+")":"—")+'</td></tr>');
+  });
+ });
+ return h+(rows.join("")||'<tr><td colspan="6">Todavía no hay OWD cargadas.</td></tr>')+'</table></div>';
+}
+function vHist(){
+ var l=allCtrl().sort(function(a,b){return b.ts-a.ts;});
+ var h='<h2>Historial</h2><div class="tw"><table><tr><th>Fecha</th><th>Equipo</th><th>Observó</th><th>Observado</th><th>Cumpl.</th><th>No cumple</th></tr>';
+ h+=l.map(function(c){var e=EQ[c.n]||{nom:"N° "+c.n,proc:"comb"};var no=Object.keys(c.items).filter(function(k){return c.items[k]==="no";}).map(function(k){return itemT(e.proc,k);});
+  return '<tr><td>'+fmt(c.ts)+(c.pend?' <span class="pill p-warn">en cola</span>':"")+'</td><td>'+e.nom+'</td><td>'+esc(c.resp||"")+'</td><td>'+esc(c.obsd||"")+'</td><td>'+(pct(c)==null?"—":pct(c)+"%")+'</td><td>'+(no.length?esc(no.join(", ")):"—")+'</td></tr>';}).join("")||'<tr><td colspan="6">Sin OWD.</td></tr>';
+ return h+'</table></div>';
+}
+function vPda(){
+ var l=allPda().filter(function(p){return p.estado!=="Cerrado";});
+ var h='<h2>PDA abiertos</h2><p class="sub">Se generan solos ante un ítem crítico en No cumple o un desvío repetido en dos observaciones del mismo equipo. Se cierran en el Registro Central.</p><div class="tw"><table><tr><th>ID</th><th>Equipo</th><th>Desvío</th><th>Acción</th><th>Responsable</th><th>Vence</th></tr>';
+ h+=l.map(function(p){return '<tr><td>'+esc(p.id)+'</td><td>'+(EQ[p.n]?EQ[p.n].nom:p.n)+'</td><td>'+esc(p.desvio)+'</td><td>'+esc(p.accion)+'</td><td>'+esc(p.resp)+'</td><td>'+esc(p.vence?String(p.vence).slice(0,10):"")+'</td></tr>';}).join("")||'<tr><td colspan="6">No hay PDA abiertos.</td></tr>';
+ return h+'</table></div>';
+}
+function vAjustes(){
+ return '<h2>Ajustes</h2><div class="card"><label>Dirección del Registro Central</label><input id="s_url" value="'+esc(S.settings.url)+'"><label>Clave</label><input id="s_clave" type="password" value="'+esc(S.settings.clave)+'" placeholder="Misma clave que persianas y racks"><div class="row" style="margin-top:12px"><button id="s_save">Guardar y sincronizar</button></div><p class="kv">'+esc(ST.msg)+'</p><p class="kv">En cola para enviar: <b>'+S.queue.length+'</b></p></div>';
+}
+/* eventos */
+function bind(){
+ var s=$("#f_n");if(s)s.onchange=function(){FORM.n=s.value;FORM.items={};render();};
+ var o=$("#f_obs");if(o)o.onchange=function(){FORM.obs=o.value;};
+ var od=$("#f_obsd");if(od)od.oninput=function(){FORM.obsd=od.value;};
+ var nt=$("#f_nota");if(nt)nt.oninput=function(){FORM.nota=nt.value;};
+ document.querySelectorAll(".opt").forEach(function(g){g.onclick=function(ev){var b=ev.target.closest("button");if(!b)return;FORM.items[g.dataset.k]=b.dataset.v;var y=window.scrollY;render();window.scrollTo(0,y);};});
+ var sv=$("#f_save");if(sv)sv.onclick=guardar;
+ var pr=$("#f_print");if(pr)pr.onclick=imprimir;
+ var ss=$("#s_save");if(ss)ss.onclick=function(){S.settings.url=$("#s_url").value.trim()||DEFAULT_URL;S.settings.clave=$("#s_clave").value;save();toast("Guardado");syncGet(function(){flush(function(){render();});render();});};
+ document.querySelectorAll("[data-pick]").forEach(function(a){a.onclick=function(){FORM={n:a.dataset.pick,obs:OBS[0],obsd:"",nota:"",items:{}};};});
+}
+function guardar(){
+ var n=FORM.n,e=EQ[n],proc=e.proc,P=PROC[proc];
+ var miss=ITEMS[proc].filter(function(i){return !FORM.items[i.k];});
+ if(miss.length){toast("Faltan "+miss.length+" ítems por responder.");return;}
+ var now=Date.now(),prev=ctrlOf(n)[0];
+ var pdas=[];
+ ITEMS[proc].forEach(function(i){
+  if(FORM.items[i.k]!=="no")return;
+  var rep=prev&&prev.items[i.k]==="no";
+  if(i.crit||rep){
+   pdas.push({n:+n,item:i.k,desvio:(i.crit?"Crítico: ":"Desvío repetido: ")+i.t+" — "+e.nom+(FORM.nota?" ("+FORM.nota+")":""),accion:i.acc,resp:P.resp,vence:iso(addDays(now,i.crit?7:15)),origen:"OWD "+P.nom,ubic:e.nom});
+  }
+ });
+ var ctrl={id:"o"+now.toString(36)+Math.random().toString(36).slice(2,6),ts:now,n:+n,tipo:"OWD "+P.nom,sector:FORM.obsd,resp:FORM.obs,obs:FORM.nota,items:FORM.items};
+ S.queue.push({action:"control",ctrl:ctrl,pdas:pdas});save();
+ var crit=ITEMS[proc].filter(function(i){return i.crit&&FORM.items[i.k]==="no";});
+ toast(crit.length?"OWD guardada. Ítem crítico en No cumple: se detiene la carga y se abre PDA.":"OWD guardada"+(pdas.length?" · PDA por desvío repetido":"")+".");
+ FORM=null;flush(function(){render();});go("equipos");render();
+}
+function imprimir(){
+ var n=FORM.n,proc=EQ[n].proc,P=PROC[proc];
+ var w=window.open("","_blank");if(!w){toast("El navegador bloqueó la ventana.");return;}
+ var rows=ITEMS[proc].map(function(i,ix){return '<tr><td>'+(ix+1)+'</td><td>'+(i.crit?"★ ":"")+i.t+'<br><small>'+i.h+'</small></td><td></td><td></td><td></td></tr>';}).join("");
+ w.document.write('<html><head><meta charset="utf-8"><title>OWD</title><style>body{font:13px Arial;margin:20px}table{border-collapse:collapse;width:100%}td,th{border:1px solid #444;padding:5px;vertical-align:top}th{background:#1B2A4A;color:#fff}small{color:#555}</style></head><body><h2>OWD – '+P.nom+' (DPO '+P.dpo+')</h2><p>'+P.sop+' · Equipo: '+EQ[n].nom+' ('+EQ[n].tipo+') · Fecha: ____/____/______ · Observa: ______________ · Observado: ______________</p><table><tr><th>N°</th><th>Ítem (★ crítico)</th><th>Cumple</th><th>No cumple</th><th>N/A</th></tr>'+rows+'</table><p>Observaciones: ______________________________________________________________</p><p><small>Un No cumple en un ítem ★ detiene la carga. Un desvío repetido en dos observaciones abre PDA.</small></p><script>window.print()<\/script></body></html>');
+ w.document.close();
+}
+window.addEventListener("hashchange",render);
+render();
+if(configured())syncGet(function(){flush(function(){render();});render();});
+})();
+</script></body></html>
