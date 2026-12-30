@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="es-AR"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Agenda del día — Beccacece Hnos.</title>
+<style>
+:root{--navy:#1B2A4A;--navy2:#26396a;--gold:#C9A24B;--bg:#f4f5f8;--card:#fff;--ink:#1d2433;--mut:#6b7385;--line:#dfe3ec;--ok:#2e8b57;--bad:#c0392b;--warn:#d98e04}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+.hero{background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;padding:20px 16px 22px;border-bottom:5px solid var(--gold)}
+.wrap{max-width:900px;margin:0 auto;padding:0 12px}
+.brand{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);font-weight:700}
+h1{margin:6px 0 2px;font-size:clamp(22px,4.5vw,30px);line-height:1.15}
+.hero p{margin:0;color:#d6dcec;font-size:14px}
+nav{position:sticky;top:0;z-index:10;background:#fff;border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:2px;overflow-x:auto}
+nav a{padding:12px 13px;font-weight:600;font-size:14px;color:var(--navy);white-space:nowrap;border-bottom:3px solid transparent;text-decoration:none}
+nav a.on{border-bottom-color:var(--gold)}
+h2{margin:20px 0 6px;font-size:18px;color:var(--navy)}
+.sub{color:var(--mut);font-size:13.5px;margin:0 0 10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:6px 14px;margin-bottom:12px;box-shadow:0 2px 8px rgba(27,42,74,.05)}
+.pill{display:inline-block;font-size:11.5px;font-weight:700;border-radius:99px;padding:2px 10px}
+.p-ok{background:#e3f4ea;color:var(--ok)}.p-warn{background:#fdf1d9;color:#9a6700}.p-bad{background:#fbe5e2;color:var(--bad)}.p-gris{background:#eceef3;color:#6b7385}.p-edu{background:#e6ebf8;color:var(--navy)}
+button,.btn{font:inherit;cursor:pointer;border:1px solid var(--navy);background:var(--navy);color:#fff;border-radius:9px;padding:9px 16px;font-weight:600}
+button.sec{background:#fff;color:var(--navy)}
+button.sm{padding:5px 10px;font-size:13px}
+label{display:block;font-size:13px;font-weight:600;color:var(--navy);margin:10px 0 3px}
+input,select{font:inherit;width:100%;border:1px solid var(--line);border-radius:8px;padding:8px 10px;background:#fff}
+.t{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line)}
+.t:first-child{border-top:0}
+.chk{flex:0 0 28px;width:28px;height:28px;border-radius:8px;border:2px solid var(--navy);background:#fff;color:#fff;font-size:18px;line-height:22px;text-align:center;cursor:pointer;padding:0;margin-top:1px}
+.chk.on{background:var(--ok);border-color:var(--ok)}
+.tb{flex:1;min-width:0}
+.tx{font-size:14.5px;word-wrap:break-word}
+.t.done .tx{color:var(--mut);text-decoration:line-through}
+.meta{font-size:12.5px;color:var(--mut);margin-top:3px;display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.mv{display:none;gap:6px;margin-top:8px;align-items:center}
+.mv.open{display:flex}
+.mv input{width:auto;padding:6px 8px}
+.more{background:none;border:0;color:var(--navy);text-decoration:underline;padding:0;font-weight:600;font-size:12.5px}
+.note{background:#fff8e6;border:1px solid #f0d9a0;border-radius:10px;padding:10px 12px;font-size:13px;margin:12px 0}
+.bar{height:9px;background:#e7eaf2;border-radius:6px;overflow:hidden;margin:6px 0 2px}.bar i{display:block;height:100%;background:var(--ok)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.tog{display:flex;gap:8px;align-items:center;font-size:13.5px;font-weight:600;color:var(--navy);margin:12px 0 0}
+.tog input{width:auto}
+.dia{font-weight:700;color:var(--navy);margin:16px 0 4px}
+#toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:#1d2433;color:#fff;padding:10px 16px;border-radius:10px;display:none;z-index:50;max-width:90%}
+</style></head><body>
+<div class="hero"><div class="wrap"><div class="brand">Beccacece Hnos. · Seguridad e Higiene</div><h1>Agenda del día</h1><p id="hoyTxt"></p></div></div>
+<nav><div class="wrap" id="nav"></div></nav>
+<div class="wrap" id="view"></div>
+<div id="toast"></div>
+<script>
+(function(){
+"use strict";
+var KEY="agenda_dia_v1";
+var DEFAULT_URL="https://script.google.com/macros/s/AKfycbzSo4wWcihef2Xnrwkl94mX4mARDSfdMPQtjbbe7Veje67Ij3rVpQ8NZadkiUPSrhpZvg/exec";
+var FER=["2026-12-25","2027-01-01","2027-02-08","2027-02-09","2027-03-24","2027-03-26","2027-04-02","2027-05-01","2027-05-25","2027-07-09","2027-12-08","2027-12-25"];
+var DIAS=["domingo","lunes","martes","miércoles","jueves","viernes","sábado"],DC=["dom","lun","mar","mié","jue","vie","sáb"];
+var MES=["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
+var HECHO=["hecho","listo","ok","cumplido"];
+var S={settings:{url:DEFAULT_URL,clave:""},queue:[],cache:{rows:[],ts:0},solo:false,off:0};
+var ST={msg:"",err:"",busy:false};
+try{var raw=localStorage.getItem(KEY);if(raw){var o=JSON.parse(raw);S.settings=Object.assign(S.settings,o.settings||{});S.queue=o.queue||[];S.cache=o.cache||S.cache;S.solo=!!o.solo;if(!S.settings.url)S.settings.url=DEFAULT_URL;}}catch(e){}
+try{if(!S.settings.clave){var po=JSON.parse(localStorage.getItem("persian"+"as_ctrl_v2")||"null");if(po&&po.settings&&po.settings.clave)S.settings.clave=po.settings.clave;}}catch(e0){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify({settings:S.settings,queue:S.queue,cache:S.cache,solo:S.solo}));}catch(e){toast("No se pudo guardar en este navegador.");}}
+function $(s,r){return (r||document).querySelector(s);}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+function pad(n){return String(n).padStart(2,"0");}
+function iso(d){return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());}
+function pd(s){var q=String(s).slice(0,10).split("-");return new Date(+q[0],+q[1]-1,+q[2]);}
+function dm(s){var q=String(s).slice(0,10).split("-");return q[2]+"/"+q[1];}
+function add(s,n){var d=pd(s);d.setDate(d.getDate()+n);return iso(d);}
+function habil(s){var d=pd(s);return d.getDay()!==0&&FER.indexOf(s)<0;}
+function nextHabil(s){var x=add(s,1);while(!habil(x))x=add(x,1);return x;}
+function toast(m){var t=$("#toast");t.textContent=m;t.style.display="block";clearTimeout(toast._t);toast._t=setTimeout(function(){t.style.display="none";},3200);}
+function hoy(){return iso(new Date());}
+function lbl(s){var d=pd(s);return DIAS[d.getDay()]+" "+pad(d.getDate())+"/"+pad(d.getMonth()+1);}
+function isDone(e){return HECHO.indexOf(String(e||"").trim().toLowerCase())>=0;}
+function isEdu(r){return /edu/i.test(r.resp||"");}
+function isGal(r){return /^GALAXIA 7\.1 - 17:00/.test(r.tarea||"");}
+/* datos: cache + cambios pendientes encima */
+function rows(){
+ var ov={};S.queue.forEach(function(q){(q.changes||[]).forEach(function(c){ov[c.i]=Object.assign(ov[c.i]||{},c);});});
+ return S.cache.rows.map(function(r){var c=ov[r.i];if(!c)return r;var x=Object.assign({},r);if(c.estado!=null)x.estado=c.estado;if(c.fecha)x.fecha=c.fecha;x.pend=true;return x;});
+}
+function porFecha(l){return l.slice().sort(function(a,b){return a.fecha<b.fecha?-1:a.fecha>b.fecha?1:a.i-b.i;});}
+function vis(l){return S.solo?l.filter(isEdu):l;}
+/* sync */
+function configured(){return !!((S.settings.url||"").trim()&&S.settings.clave);}
+function postApi(body){body.clave=S.settings.clave;body.mod="agenda";return fetch(S.settings.url.trim(),{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(body)}).then(function(r){return r.json();});}
+function syncGet(cb){
+ if(!configured()){if(cb)cb(false);return;}
+ var h=hoy();
+ fetch(S.settings.url.trim()+"?clave="+encodeURIComponent(S.settings.clave)+"&mod=agenda&desde="+add(h,-30)+"&hasta="+add(h,90)+"&t="+Date.now()).then(function(r){return r.json();}).then(function(j){
+  if(!j.ok)throw new Error(j.err==="clave"?"Clave incorrecta":(j.err||"error"));
+  S.cache={rows:j.rows||[],ts:Date.now()};ST.err="";ST.msg="Sincronizado "+pad(new Date().getHours())+":"+pad(new Date().getMinutes());save();if(cb)cb(true);
+ }).catch(function(e){ST.err="Sin conexión con el Registro Central ("+e.message+"). Se muestra lo último guardado.";if(cb)cb(false);});
+}
+function flush(cb){
+ if(!configured()||!S.queue.length||ST.busy){if(cb)cb(!S.queue.length);return;}
+ ST.busy=true;var it=S.queue[0];
+ postApi(it).then(function(j){
+  if(!j.ok)throw new Error(j.err||"error");
+  if(j.saltadas&&j.saltadas.length)toast("Hubo "+j.saltadas.length+" tarea(s) que no coincidían con la planilla; sincronizá de nuevo.");
+  S.queue.shift();save();ST.busy=false;syncGet(function(){render();flush(cb);});
+ }).catch(function(e){ST.busy=false;ST.err="No se pudo enviar: "+e.message+". Queda en cola.";if(cb)cb(false);render();});
+}
+function cambiar(r,ch){
+ var c=Object.assign({i:r.i,t:String(r.tarea).slice(0,40)},ch);
+ S.queue.push({action:"agendaSave",changes:[c]});save();render();flush();
+}
+/* vistas */
+function tarea(r,opts){
+ var done=isDone(r.estado),h=hoy();
+ var tags="";
+ if(isEdu(r))tags+='<span class="pill p-edu">Edu</span>';
+ tags+='<span>'+esc(r.resp||"")+'</span>';
+ if(opts&&opts.fecha)tags+='<span>· '+esc(lbl(r.fecha))+'</span>';
+ if(opts&&opts.vence&&r.aviso>0)tags+='<span>· aviso '+r.aviso+' día'+(r.aviso>1?"s":"")+' antes</span>';
+ if(r.pend)tags+='<span class="pill p-warn">sin enviar</span>';
+ var nueva=opts&&opts.mover===false?"":'<button class="more" data-mv="'+r.i+'">Pasar a otro día</button>';
+ return '<div class="t'+(done?" done":"")+'" data-i="'+r.i+'"><button class="chk'+(done?" on":"")+'" data-chk="'+r.i+'" aria-label="Marcar">'+(done?"✓":"")+'</button><div class="tb"><div class="tx">'+esc(r.tarea)+'</div><div class="meta">'+tags+nueva+'</div><div class="mv" id="mv'+r.i+'"><input type="date" id="mvd'+r.i+'" value="'+nextHabil(r.fecha<h?h:r.fecha)+'"><button class="sm" data-mvok="'+r.i+'">Mover</button><button class="sm sec" data-mvx="'+r.i+'">Cancelar</button></div></div></div>';
+}
+function lista(l,opts){
+ if(!l.length)return '<p class="sub" style="margin:10px 0">Sin tareas.</p>';
+ return l.map(function(r){return tarea(r,opts);}).join("");
+}
+function vHoy(v){
+ var h=hoy(),all=rows(),dh=pd(h).getDay();
+ var hab=habil(h),manana=nextHabil(h);
+ var delDia=vis(porFecha(all.filter(function(r){return r.fecha===h&&!isGal(r);})));
+ var gal=all.filter(function(r){return r.fecha===h&&isGal(r);}).length;
+ var arr=vis(porFecha(all.filter(function(r){return r.fecha<h&&r.fecha>=add(h,-14)&&!isDone(r.estado)&&!isGal(r);})));
+ var man=vis(porFecha(all.filter(function(r){return r.fecha===manana&&!isGal(r);})));
+ var prep=vis(porFecha(all.filter(function(r){return r.fecha>manana&&r.aviso>0&&add(r.fecha,-r.aviso)<=h&&!isDone(r.estado)&&!isGal(r);}))).slice(0,8);
+ var hechas=delDia.filter(function(r){return isDone(r.estado);}).length,p=delDia.length?Math.round(hechas*100/delDia.length):0;
+ var s='';
+ if(!configured())s+='<div class="note"><b>Falta conectar con el Registro Central.</b> Cargá la clave en <a href="#/ajustes">Ajustes</a> para ver la agenda.</div>';
+ else if(!S.cache.rows.length)s+='<div class="note">Todavía no hay agenda cargada. Tocá <b>Sincronizar</b> en Ajustes. Si el error sigue, hay que pegar la versión 16 del Apps Script.</div>';
+ if(ST.err)s+='<div class="note">'+esc(ST.err)+'</div>';
+ s+='<label class="tog"><input type="checkbox" id="solo"'+(S.solo?" checked":"")+'> Mostrar solo lo mío (Edu)</label>';
+ s+='<h2>Hoy · '+esc(lbl(h))+(hab?"":' <span class="pill p-gris">no laborable</span>')+'</h2>';
+ if(!hab)s+='<p class="sub">Hoy es domingo o feriado: no se planifica trabajo. Lo que sigue es del próximo día hábil.</p>';
+ s+='<div class="card">'+(delDia.length?'<div style="padding:8px 0 4px"><b>'+hechas+' de '+delDia.length+' hechas</b><div class="bar"><i style="width:'+p+'%"></i></div></div>':'')+lista(delDia)+'</div>';
+ if(gal)s+='<p class="sub">Minuto de seguridad: lo manda la tarea automática (Galaxia 7.1, 17:00).</p>';
+ s+='<h2>Arrastradas <span class="sub" style="font-weight:400">· últimos 14 días, sin tildar</span></h2><div class="card">'+lista(arr,{fecha:true})+'</div>';
+ s+='<h2>Mañana · '+esc(lbl(manana))+'</h2><div class="card">'+lista(man)+'</div>';
+ if(prep.length)s+='<h2>Para ir preparando</h2><div class="card">'+lista(prep,{fecha:true,vence:true})+'</div>';
+ v.innerHTML=s;
+}
+function vSemana(v){
+ var h=hoy(),all=rows(),d=pd(h);
+ var lun=new Date(d);lun.setDate(lun.getDate()-((lun.getDay()+6)%7)+7*S.off);
+ var ini=iso(lun),fin=add(ini,5);
+ var s='<div class="row" style="margin:14px 0 4px"><button class="sm sec" id="prev">‹ Semana anterior</button><b style="flex:1;text-align:center">Semana del '+dm(ini)+' al '+dm(fin)+'</b><button class="sm sec" id="next">Siguiente ›</button></div>';
+ s+='<label class="tog"><input type="checkbox" id="solo"'+(S.solo?" checked":"")+'> Mostrar solo lo mío (Edu)</label>';
+ var any=false;
+ for(var i=0;i<6;i++){
+  var f=add(ini,i);if(!habil(f)){s+='<div class="dia">'+esc(lbl(f))+' <span class="pill p-gris">feriado</span></div>';continue;}
+  var l=vis(porFecha(all.filter(function(r){return r.fecha===f&&!isGal(r);})));
+  var gal=all.filter(function(r){return r.fecha===f&&isGal(r);}).length;
+  any=any||l.length>0;
+  s+='<div class="dia">'+esc(lbl(f))+(f===h?' <span class="pill p-ok">hoy</span>':'')+'</div><div class="card">'+lista(l)+(gal?'<p class="sub" style="margin:4px 0 8px">Minuto de seguridad: lo manda la tarea automática.</p>':'')+'</div>';
+ }
+ var pend=vis(all.filter(function(r){return r.fecha<h&&r.fecha>=add(h,-14)&&!isDone(r.estado)&&!isGal(r);})).length;
+ s+='<p class="sub">Arrastradas sin tildar (últimos 14 días): <b>'+pend+'</b></p>';
+ v.innerHTML=s;
+ $("#prev").onclick=function(){S.off--;render();};$("#next").onclick=function(){S.off++;render();};
+}
+function vAjustes(v){
+ var s='<h2>Conexión</h2><div class="card" style="padding-bottom:14px"><label>Dirección del Registro Central</label><input id="s_url" value="'+esc(S.settings.url)+'"><label>Clave</label><input id="s_clave" type="password" value="'+esc(S.settings.clave)+'" autocomplete="off">';
+ s+='<div class="row" style="margin-top:12px"><button id="s_save">Guardar y sincronizar</button><button class="sec" id="s_sync">Sincronizar</button></div>';
+ s+='<p class="sub" style="margin-top:10px">'+esc(ST.msg||"")+(S.cache.ts?" · última lectura "+new Date(S.cache.ts).toLocaleString("es-AR"):"")+'</p>';
+ s+='<p class="sub">Cambios sin enviar: <b>'+S.queue.length+'</b></p></div>';
+ s+='<div class="note">Lo que tildás o movés se escribe en la planilla de la agenda a través del Registro Central. El aviso de las 16 hs lee esa misma planilla, así que sale actualizado. Sin conexión, los cambios quedan en el celular y se envían solos al reconectar.</div>';
+ v.innerHTML=s;
+ $("#s_save").onclick=function(){S.settings.url=$("#s_url").value.trim()||DEFAULT_URL;S.settings.clave=$("#s_clave").value;save();toast("Guardado");syncGet(function(){flush(function(){render();});render();});};
+ $("#s_sync").onclick=function(){syncGet(function(ok){toast(ok?"Sincronizado":"No se pudo sincronizar");flush(function(){render();});render();});};
+}
+var TABS=[["hoy","Hoy"],["semana","Semana"],["ajustes","Ajustes"]],route="hoy";
+function nav(){$("#nav").innerHTML=TABS.map(function(t){return '<a href="#/'+t[0]+'" class="'+(route===t[0]?"on":"")+'">'+t[1]+(t[0]==="ajustes"&&S.queue.length?" ("+S.queue.length+")":"")+'</a>';}).join("");}
+function render(){
+ var h=(location.hash||"#/hoy").replace("#/","").split("?")[0];route=TABS.some(function(t){return t[0]===h;})?h:"hoy";
+ $("#hoyTxt").textContent=lbl(hoy()).replace(/^./,function(c){return c.toUpperCase();})+" de "+MES[new Date().getMonth()]+" "+new Date().getFullYear();
+ nav();var v=$("#view");
+ if(route==="hoy")vHoy(v);else if(route==="semana")vSemana(v);else vAjustes(v);
+ ligar(v);
+}
+function ligar(v){
+ var so=$("#solo");if(so)so.onchange=function(){S.solo=so.checked;save();render();};
+ Array.prototype.forEach.call(v.querySelectorAll("[data-chk]"),function(b){b.onclick=function(){
+  var i=+b.getAttribute("data-chk"),r=rows().filter(function(x){return x.i===i;})[0];if(!r)return;
+  cambiar(r,{estado:isDone(r.estado)?"Pendiente":"Hecho"});
+ };});
+ Array.prototype.forEach.call(v.querySelectorAll("[data-mv]"),function(b){b.onclick=function(){$("#mv"+b.getAttribute("data-mv")).classList.add("open");};});
+ Array.prototype.forEach.call(v.querySelectorAll("[data-mvx]"),function(b){b.onclick=function(){$("#mv"+b.getAttribute("data-mvx")).classList.remove("open");};});
+ Array.prototype.forEach.call(v.querySelectorAll("[data-mvok]"),function(b){b.onclick=function(){
+  var i=+b.getAttribute("data-mvok"),r=rows().filter(function(x){return x.i===i;})[0],f=$("#mvd"+i).value;
+  if(!r||!f)return;
+  if(!habil(f)){toast("Ese día es domingo o feriado: elegí otro.");return;}
+  cambiar(r,{fecha:f,estado:"Pendiente (pasada del "+dm(r.fecha)+")"});
+  toast("Pasada al "+lbl(f));
+ };});
+}
+window.addEventListener("hashchange",render);
+render();
+if(configured())syncGet(function(){render();flush();});
+document.addEventListener("visibilitychange",function(){if(!document.hidden&&configured())syncGet(function(){render();flush();});});
+})();
+</script></body></html>
